@@ -53,10 +53,21 @@ def session_row(root: Path, sid: str, entry: dict) -> dict | None:
     if not p.scores.exists():
         return None
     s = json.loads(p.scores.read_text())
+    # Value-matching accuracy separated from attribute choice: in oracle mode every gold pair is given, so it is
+    # the answered accuracy; end to end it counts only the items of pairs the session mapped (scores.json's
+    # restricted_to_mapped_pairs), so pairs it never mapped do not count against it.
+    end_to_end = s.get("mode") == "end_to_end"
+    on_mapped = s.get("restricted_to_mapped_pairs") or {}
     cats = {}
     for c, v in (s.get("by_category") or {}).items():
+        vm = (on_mapped.get(c) or {}) if end_to_end else v
         cats[c] = {"n": v.get("n_items"), "strict": v.get("micro"), "answered": v.get("micro_answered"),
-                   "lenient_answered": v.get("micro_lenient_answered"), "coverage": v.get("coverage")}
+                   "lenient_answered": v.get("micro_lenient_answered"), "coverage": v.get("coverage"),
+                   "vm_n": vm.get("n_items"), "vm_answered": vm.get("micro_answered")}
+    mp = s.get("mapped_pairs") or {}
+    pairs = ({"found": mp.get("n_mapped_in_gt"), "gt": mp.get("n_gt_pairs"),
+              "extra": (mp.get("n_mapped") or 0) - (mp.get("n_mapped_in_gt") or 0)} if end_to_end else
+             {"found": None, "gt": None, "extra": None, "given": True})
     cal = (s.get("calibration") or {}).get("all_attempted") or {}
     tools = tool_use(p.server_log)
     n_all = (cats.get("all_but_no_legal_target") or {}).get("n")
@@ -66,10 +77,11 @@ def session_row(root: Path, sid: str, entry: dict) -> dict | None:
     return {
         "run": sid[:8], "session_id": sid, "source": "claude_vm", "start": entry.get("start_time"),
         "study": entry.get("study"), "mode": entry.get("mode"), "status": entry.get("status"),
+        "instructions": entry.get("instructions") or "default",
         "model": ", ".join(entry.get("models_used") or []) or entry.get("model_requested") or "default",
         "sql": bool(entry.get("allow_sql")), "search_only": bool(entry.get("search_only")),
-        "search_top_k": entry.get("search_top_k"), "code": bool(entry.get("allow_code")),
-        "categories": cats,
+        "search_top_k": entry.get("search_top_k"), "code": bool(entry.get("allow_code")), "open": bool(entry.get("open_tools")),
+        "categories": cats, "pairs": pairs,
         "calibration": {"n": cal.get("n"), "brier": cal.get("brier"), "ece": cal.get("ece")},
         "tools": tools,
         "restricted_to_mapped_pairs": s.get("restricted_to_mapped_pairs") or None,
@@ -89,14 +101,14 @@ def e3_rows(study: str | None = None) -> list[dict]:
         fin = vm.get("final") or {}
         rows.append({
             "run": label, "session_id": None, "source": "e3_bdikit", "start": None, "study": "clark",
-            "mode": "end_to_end", "status": r.get("outcome"), "model": r.get("model"),
-            "sql": False, "search_only": False, "search_top_k": None, "code": False,
+            "mode": "end_to_end", "status": r.get("outcome"), "model": r.get("model"), "instructions": None,
+            "sql": False, "search_only": False, "search_top_k": None, "code": False, "open": False,
             "categories": {"categorical": {"n": fin.get("n_items"), "strict": fin.get("micro"), "answered": None,
                                            "lenient_answered": None, "coverage": fin.get("coverage")},
                            "all_but_no_legal_target": {"n": None, "strict": vm.get("all_items_micro"),
                                                        "answered": None, "lenient_answered": None,
                                                        "coverage": None}},
-            "calibration": {}, "tools": {}, "restricted_to_mapped_pairs": None,
+            "pairs": {}, "calibration": {}, "tools": {}, "restricted_to_mapped_pairs": None,
             "note": "BDI-Kit agent on local Qwen (E3); categorical attributes only"})
     return rows
 
@@ -117,8 +129,9 @@ def run_rows(root: Path, study: str | None = None, include_e3: bool = False) -> 
 
 def flatten(row: dict) -> dict:
     """One flat dict per run (for tables and CSV): categories as '<cat>.<metric>', tools and calibration inline."""
-    out = {k: v for k, v in row.items() if k not in ("categories", "calibration", "tools",
+    out = {k: v for k, v in row.items() if k not in ("categories", "pairs", "calibration", "tools",
                                                      "restricted_to_mapped_pairs")}
+    out.update({f"pairs.{k}": v for k, v in (row.get("pairs") or {}).items() if k != "given"})
     for c, v in (row.get("categories") or {}).items():
         for m, x in v.items():
             out[f"{c}.{m}"] = x

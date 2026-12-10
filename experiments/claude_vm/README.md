@@ -43,7 +43,13 @@ experiments/claude_vm/run_eval.sh --study dou --mode oracle --allow-sql --model 
 experiments/claude_vm/run_eval.sh --study clark --mode oracle --headless     # claude -p, no terminal UI
 experiments/claude_vm/run_eval.sh --study clark --mode oracle --search-only  # matching only through searches
 experiments/claude_vm/run_eval.sh --study clark --mode oracle --allow-code   # the model can write and run code
+experiments/claude_vm/run_eval.sh --study clark --mode oracle --open         # Claude Code's own tools, sandboxed
 ```
+
+`--open` sessions all run in `workspaces/open` with the temp folder `/tmp/cvm-open-<uid>`, both emptied before
+each session (the workspace is archived to `runs/<id>/workspace`), so that repeated sessions start from the same
+context; see `verify_lockdown.md`. `--effort <level>` pins Claude Code's effort level (default: Claude Code's
+default, recorded as `effort_requested: null`).
 
 Studies: `cao clark dou gilette huang krug mcdermott satpathy vasaikar wang`. All 10 studies = 10 sessions.
 
@@ -184,9 +190,13 @@ Flags (checked against `claude --help` of Claude Code 2.1.327, and the docs at c
   not loaded; the workspace's `.claude/settings.json` is;
 - `--allowed-tools "mcp__matcher__*,ToolSearch,WaitForMcpServers"`, `--disallowed-tools <every other built-in
   tool>`, `--permission-mode dontAsk`;
-- `CLAUDE_CODE_AUTO_CONNECT_IDE=false` and `CLAUDE_CODE_SSE_PORT` unset: launched from a VS Code terminal,
-  Claude Code otherwise connects to the IDE's MCP server (`mcp__ide__executeCode` runs code in a Jupyter
-  kernel), which `--strict-mcp-config` does not cover.
+- a fixed, minimal environment (`env -i`; see `verify_lockdown.md`, "Launch environment"): a session started from
+  inside another Claude Code session or the VS Code extension would otherwise inherit that session's Claude Code
+  variables (entrypoint, built-in tools, effort level), so runs of one condition would differ by who launched
+  them. It includes `CLAUDE_CODE_AUTO_CONNECT_IDE=false`: launched from a VS Code terminal, Claude Code otherwise
+  connects to the IDE's MCP server (`mcp__ide__executeCode` runs code in a Jupyter kernel), which
+  `--strict-mcp-config` does not cover. `session_index.json` records each session's `entrypoint` and
+  `launch_env`.
 
 The task text is the session's opening message (also saved as `runs/<id>/start_prompt.md`). Claude Code
 2.1.327 does not load the workspace `CLAUDE.md` under `--setting-sources project`, so `CLAUDE.md` is only a

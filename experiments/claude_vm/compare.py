@@ -175,18 +175,24 @@ def main() -> int:
     df = pd.DataFrame(rows).sort_values(["study", "source", "start"])
     if a.csv:
         df.to_csv(a.csv, index=False)
-    meta = ["run", "source", "start", "study", "mode", "model", "sql", "search_only", "code"]
+    if "pairs.found" in df:  # gold attribute pairs the session mapped (end to end); oracle sessions are given all
+        df["pairs"] = [("given" if m == "oracle" else "") if pd.isna(f) else
+                       f"{int(f)}/{int(g)}" + (f" +{int(x)} wrong" if x else "")
+                       for f, g, x, m in zip(df["pairs.found"], df["pairs.gt"], df["pairs.extra"], df["mode"])]
+    meta = ["run", "source", "start", "study", "mode", "instructions", "model", "sql", "search_only", "code", "open"] + (
+        ["pairs"] if "pairs" in df else [])
     pct = lambda x: "" if pd.isna(x) else f"{100 * x:.1f}"  # noqa: E731
     with pd.option_context("display.width", 220, "display.max_columns", None):
         for c in CATS:
-            cols = [f"{c}.{k}" for k in ("n", "strict", "answered", "coverage") if f"{c}.{k}" in df]
+            cols = [f"{c}.{k}" for k in ("n", "strict", "answered", "coverage", "vm_answered") if f"{c}.{k}" in df]
             if not cols or df[cols].isna().all().all():
                 continue
             t = df[meta + cols].copy()
             t[cols[0]] = t[cols[0]].astype("Int64")
             for k in cols[1:]:
                 t[k] = t[k].map(pct)
-            t.columns = meta + [k.split(".", 1)[1] for k in cols]
+            t.columns = meta + [{"vm_answered": "vm_on_pairs"}.get(k.split(".", 1)[1], k.split(".", 1)[1])
+                                for k in cols]
             print(f"\n{c} (% of items)\n" + t.to_string(index=False))
         cal = df[meta + ["brier", "ece"]].dropna(subset=["brier"])
         if len(cal):

@@ -133,7 +133,7 @@ details summary { cursor: pointer; color: var(--ink2); font-size: 12px; margin-t
     <div class="card tablewrap">
       <div class="k" id="cmp-title">Runs</div>
       <table class="cmp-table" id="cmp-table"></table>
-      <p class="note">strict = hbench (an unsubmitted item with an empty gold set counts as correct); answered = correct and submitted. Compare runs only within the same conditions: mode, search-only and its top k, code. Click a run to open its timeline.</p>
+      <p class="note">strict = hbench (an unsubmitted item with an empty gold set counts as correct); answered = correct and submitted. Pairs found = gold attribute pairs an end-to-end session mapped (oracle sessions are given them all). Value acc. (chosen pairs) = answered accuracy on the items of the pairs the session mapped, so it measures value matching alone; in oracle mode it equals Answered. Categorical value acc. is the same measure on categorical items only, whatever category is selected above. Compare runs only within the same conditions: mode, instructions, search-only and its top k, code, open tools. Click a run to open its timeline.</p>
       <p class="note" id="cmp-e3-note" hidden>E3 rows: the BDI-Kit agent on local Qwen (end to end, asked for categorical attributes only). Only its committed numbers exist: categorical strict and coverage, and all-items strict. Compare them with end-to-end Claude runs.</p>
     </div>
     <div class="section-title">All categories, answered accuracy</div>
@@ -184,7 +184,7 @@ async function loadSessions() {
   const r = await fetch("/api/sessions"); const j = await r.json();
   const sel = $("session");
   sel.innerHTML = j.sessions.length ? j.sessions.map(s =>
-    `<option value="${esc(s.session_id)}">${esc((s.start_time || "").replace("T", " ").slice(0, 19))} · ${esc(s.study)} · ${esc(s.mode)}${s.allow_sql ? " · sql" : ""}${s.search_only ? " · search-only" : ""}${s.allow_code ? " · code" : ""} · ${esc(s.status)}</option>`).join("")
+    `<option value="${esc(s.session_id)}">${esc((s.start_time || "").replace("T", " ").slice(0, 19))} · ${esc(s.study)} · ${esc(s.mode)}${s.instructions && s.instructions !== "default" ? " · " + esc(s.instructions) : ""}${s.allow_sql ? " · sql" : ""}${s.search_only ? " · search-only" : ""}${s.allow_code ? " · code" : ""}${s.open_tools ? " · open" : ""} · ${esc(s.status)}</option>`).join("")
     : `<option value="">no sessions in ${esc(j.root)}</option>`;
   const want = location.hash.slice(1);
   if (want && j.sessions.some(s => s.session_id === want)) sel.value = want;
@@ -204,7 +204,7 @@ async function loadSession(sid) {
 
 function summary() {
   const d = state.doc, s = d.summary || {}, ix = d.index || {}, sub = s.submissions || {};
-  $("meta").innerHTML = `session ${esc(d.session_id)} · study <b>${esc(ix.study)}</b> · mode <b>${esc(ix.mode)}</b> · SQL ${ix.allow_sql ? "on" : "off"}${ix.search_only ? ` · <b>search-only</b> (top ${esc(ix.search_top_k)})` : ""}${ix.allow_code ? " · <b>code</b>" : ""} · Claude Code ${esc(ix.claude_version)} · model ${esc((ix.models_used || []).join(", ") || ix.model_requested || "default")} · commit ${esc((ix.repo_commit || "").slice(0, 8))}${ix.repo_dirty ? " (dirty)" : ""}`;
+  $("meta").innerHTML = `session ${esc(d.session_id)} · study <b>${esc(ix.study)}</b> · mode <b>${esc(ix.mode)}</b>${ix.instructions && ix.instructions !== "default" ? ` · instructions <b>${esc(ix.instructions)}</b>` : ""} · SQL ${ix.allow_sql ? "on" : "off"}${ix.search_only ? ` · <b>search-only</b> (top ${esc(ix.search_top_k)})` : ""}${ix.allow_code ? " · <b>code</b>" : ""}${ix.open_tools ? " · <b>open tools (sandboxed)</b>" : ""} · Claude Code ${esc(ix.claude_version)} · model ${esc((ix.models_used || []).join(", ") || ix.model_requested || "default")} · commit ${esc((ix.repo_commit || "").slice(0, 8))}${ix.repo_dirty ? " (dirty)" : ""}`;
   const top = Object.entries(s.tool_calls_by_tool || {}).sort((a, b) => b[1] - a[1]).map(([t, n]) => `${esc(t)} ${n}`).join(" · ");
   const cards = [
     ["Duration", s.duration_s == null ? "–" : (s.duration_s / 60).toFixed(1) + " min", ix.status || ""],
@@ -343,6 +343,8 @@ async function loadCompare() {
 function cond(r) {
   const f = [];
   f.push(`<span class="flag">${esc(r.mode === "end_to_end" ? "end-to-end" : r.mode)}</span>`);
+  if (r.open) f.push(`<span class="flag">open tools</span>`);
+  if (r.instructions && r.instructions !== "default") f.push(`<span class="flag">instructions: ${esc(r.instructions)}</span>`);
   if (r.search_only) f.push(`<span class="flag">search-only k=${esc(r.search_top_k)}</span>`);
   if (r.code) f.push(`<span class="flag">code</span>`);
   if (r.sql) f.push(`<span class="flag">sql</span>`);
@@ -351,18 +353,35 @@ function cond(r) {
 }
 const bar = x => x == null ? "–" : `<div class="barcell"><span class="fill" style="width:${(100 * x).toFixed(1)}%"></span><span class="val">${pct(x)}</span></div>`;
 
+function pairsCell(r) {
+  const p = r.pairs || {};
+  if (p.given) return `<span class="s" title="oracle: every gold attribute pair is given">given</span>`;
+  if (p.gt == null) return "–";
+  const extra = p.extra ? ` <span title="mapped pairs not in the ground truth">+${fmt(p.extra)} wrong</span>` : "";
+  return `<span title="gold attribute pairs the session mapped">${fmt(p.found)}/${fmt(p.gt)}</span>${extra}`;
+}
+
+const catVm = r => (r.categories || {}).categorical || {};
+function catVmCell(r) {
+  const v = catVm(r);
+  return v.vm_answered == null ? "–" : `<span title="${fmt(v.vm_n)} categorical items in the pairs the session mapped">${bar(v.vm_answered)}</span>`;
+}
+
 function cmpColumns(cat) {
   const c = r => (r.categories || {})[cat] || {};
   return [
     ["run", "Run", r => r.session_id ? `<button class="linkbtn" data-open="${esc(r.session_id)}">${esc(r.run)}</button>` : esc(r.run), r => r.run],
     ["start", "Started", r => esc((r.start || "").replace("T", " ").slice(0, 16)), r => r.start || ""],
     ["study", "Study", r => esc(r.study), r => r.study],
-    ["cond", "Conditions", cond, r => `${r.mode}${r.search_only}${r.code}`],
+    ["cond", "Conditions", cond, r => `${r.mode}${r.instructions || ""}${r.search_only}${r.code}${r.open}`],
     ["model", "Model", r => esc(r.model), r => r.model],
     ["n", "Items", r => fmt(c(r).n), r => c(r).n, true],
     ["strict", "Strict (hbench)", r => bar(c(r).strict), r => c(r).strict],
     ["answered", "Answered", r => bar(c(r).answered), r => c(r).answered],
     ["coverage", "Coverage", r => pct(c(r).coverage), r => c(r).coverage, true],
+    ["pairs", "Pairs found", pairsCell, r => r.pairs?.given ? 2 : r.pairs?.gt ? r.pairs.found / r.pairs.gt : null, true],
+    ["vm", "Value acc. (chosen pairs)", r => bar(c(r).vm_answered), r => c(r).vm_answered],
+    ["vm_cat", "Categorical value acc. (chosen pairs)", r => catVmCell(r), r => catVm(r).vm_answered],
     ["brier", "Brier", r => fmt(r.calibration?.brier), r => r.calibration?.brier, true],
     ["ece", "ECE", r => fmt(r.calibration?.ece), r => r.calibration?.ece, true],
     ["calls", "Tool calls", r => fmt(r.tools?.tool_calls), r => r.tools?.tool_calls, true],
@@ -396,7 +415,7 @@ function renderCompare() {
 
 function fillDiffSelects() {
   const opts = cmp.rows.filter(r => r.session_id).map(r =>
-    `<option value="${esc(r.session_id)}">${esc(r.run)} · ${esc(r.study)} · ${esc(r.mode)}${r.search_only ? " · search-only" : ""}${r.code ? " · code" : ""}</option>`).join("");
+    `<option value="${esc(r.session_id)}">${esc(r.run)} · ${esc(r.study)} · ${esc(r.mode)}${r.instructions && r.instructions !== "default" ? " · " + esc(r.instructions) : ""}${r.search_only ? " · search-only" : ""}${r.code ? " · code" : ""}${r.open ? " · open" : ""}</option>`).join("");
   const a = $("diff-a").value, b = $("diff-b").value;
   $("diff-a").innerHTML = opts; $("diff-b").innerHTML = opts;
   const ids = cmp.rows.filter(r => r.session_id).map(r => r.session_id);
