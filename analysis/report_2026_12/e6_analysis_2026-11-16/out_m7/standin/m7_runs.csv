@@ -1,0 +1,5 @@
+study,which,run_id,agent_calls,tool_llm_calls,outcome,sm,claims_sha256,state_sha256,e7_rows,e7_mismatched,audit_matched,audit_calls,audit_foreign,wall_s,step_secs,longest_agent_call_s
+satpathy,new,e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-satpathy-20261116T205220Z-43bd,4,105,final_table,10/12,b8bd91fe57e69c6f,68645f1d0e8727b0,67,14,109,109,0,4753.88,4755.2,471.692
+satpathy,ref,e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-satpathy-20261116T205220Z-43bd,4,105,final_table,10/12,b8bd91fe57e69c6f,68645f1d0e8727b0,67,14,109,109,0,4753.88,4755.2,471.692
+cao,new,e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-cao-20261116T172346Z-f69b,4,50,final_table,28/29,c4b23aa53931296e,b23e68f24f8d410d,39,0,54,54,0,2432.441,2433.5,186.651
+cao,ref,e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-cao-20261116T172346Z-f69b,4,50,final_table,28/29,c4b23aa53931296e,b23e68f24f8d410d,39,0,54,54,0,2432.441,2433.5,186.651

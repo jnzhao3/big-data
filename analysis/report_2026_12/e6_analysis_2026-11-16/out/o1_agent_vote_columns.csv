@@ -1,0 +1,212 @@
+study,arm,source_column,annotated,n_runs,D_single,acc_single,D_vote3,tie3,acc_vote3,D_vote5,tie5,acc_vote5,pass@1,pass^1,pass@3,pass^3,pass@5,pass^5
+clark,D,Age,True,16,0.4,1.0,0.2615384615384616,0.0,1.0,0.12637362637362648,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,D,BMI,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,D,Case_ID,False,16,0.5,,0.4907592407592407,0.0,,0.45854145854145867,0.0,,,,,,,
+clark,D,Ethnicity_Self_Identify,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,D,Gender,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,D,Grade,True,16,0.4,0.75,0.2615384615384615,0.0,0.8642857142857143,0.12637362637362648,0.0,0.9368131868131868,0.75,0.75,0.9928571428571429,0.39285714285714285,1.0,0.1813186813186813
+clark,D,Histologic_Type,True,16,0.42500000000000004,0.0,0.2236263736263736,0.06428571428571428,0.0,0.08104395604395631,0.04532967032967033,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+clark,D,Path_Stage_Primary_Tumor_pT,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,D,Path_Stage_Reg_Lymph_Nodes_pN,True,16,0.7583333333333333,0.6875,0.7638361638361636,0.3857142857142857,0.7357142857142857,0.7671673564530705,0.3543956043956044,0.825206043956044,0.6875,0.6875,0.9821428571428571,0.29464285714285715,0.9997710622710623,0.10576923076923077
+clark,D,Race,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,D,Tumor/Normal,True,16,0.23333333333333328,0.875,0.050000000000000044,0.0,0.9750000000000001,0.0,0.0,1.0,0.875,0.875,1.0,0.65,1.0,0.4583333333333333
+clark,D,Tumor_Focality,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,D,Tumor_Site,True,16,0.6083333333333334,0.0,0.4177655677655677,0.25357142857142856,0.0,0.1495587745587723,0.09432234432234432,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+clark,D,Tumor_Site_Other,False,16,0.525,,0.5622377622377621,0.0,,0.6083916083916083,0.0,,,,,,,
+clark,D,Tumor_Size_cm,True,16,0.45833333333333337,1.0,0.3846153846153846,0.0,1.0,0.2774725274725276,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,D,Tumor_Stage_Pathological,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,T,Age,True,8,0.5714285714285714,1.0,0.7428571428571429,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,T,BMI,True,8,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,T,Case_ID,False,8,0.5357142857142857,,0.5714285714285714,0.0,,,0.0,,,,,,,
+clark,T,Ethnicity_Self_Identify,True,8,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,T,Gender,True,8,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,T,Grade,True,8,0.5357142857142857,0.625,0.5714285714285714,0.0,0.7142857142857143,,0.0,0.8214285714285715,0.625,0.625,0.9821428571428571,0.17857142857142858,1.0,0.017857142857142856
+clark,T,Histologic_Type,True,8,0.25,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+clark,T,Path_Stage_Primary_Tumor_pT,True,8,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,T,Path_Stage_Reg_Lymph_Nodes_pN,True,8,0.5357142857142857,1.0,0.5714285714285714,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,T,Race,True,8,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,T,Tumor/Normal,True,8,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,T,Tumor_Focality,True,8,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,T,Tumor_Site,True,8,0.6428571428571428,0.0,0.3928571428571428,0.28571428571428575,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+clark,T,Tumor_Site_Other,False,8,0.4285714285714286,,0.2142857142857143,0.0,,,0.0,,,,,,,
+clark,T,Tumor_Size_cm,True,8,0.25,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,T,Tumor_Stage_Pathological,True,8,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,A,Age,True,8,0.25,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,A,BMI,True,8,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,A,Case_ID,False,8,0.6071428571428572,,0.45238095238095233,0.17857142857142858,,,0.17857142857142858,,,,,,,
+clark,A,Ethnicity_Self_Identify,True,8,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,A,Gender,True,8,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,A,Grade,True,8,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,A,Histologic_Type,True,8,0.4285714285714286,0.0,0.2142857142857143,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+clark,A,Path_Stage_Primary_Tumor_pT,True,8,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,A,Path_Stage_Reg_Lymph_Nodes_pN,True,8,0.75,0.75,0.8285714285714286,0.32142857142857145,0.7857142857142858,,0.6428571428571429,0.8392857142857142,0.75,0.75,1.0,0.35714285714285715,1.0,0.10714285714285714
+clark,A,Race,True,8,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,A,Tumor/Normal,True,8,0.4285714285714286,0.75,0.2142857142857143,0.0,0.8928571428571428,,0.0,0.9999999999999999,0.75,0.75,1.0,0.35714285714285715,1.0,0.10714285714285714
+clark,A,Tumor_Focality,True,8,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,A,Tumor_Site,True,8,0.5357142857142857,0.0,0.5714285714285714,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+clark,A,Tumor_Site_Other,False,8,0.5714285714285714,,0.7428571428571429,0.0,,,0.0,,,,,,,
+clark,A,Tumor_Size_cm,True,8,0.4285714285714286,1.0,0.2142857142857143,0.0,0.9999999999999999,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,A,Tumor_Stage_Pathological,True,8,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Qp,Age,True,6,0.33333333333333337,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Qp,BMI,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Qp,Case_ID,False,6,0.33333333333333337,,0.0,0.0,,,0.0,,,,,,,
+clark,Qp,Ethnicity_Self_Identify,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Qp,Gender,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Qp,Grade,True,6,0.6,0.5,1.0,0.0,0.5,,0.0,0.5,0.5,0.5,0.95,0.05,1.0,0.0
+clark,Qp,Histologic_Type,True,6,0.0,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+clark,Qp,Path_Stage_Primary_Tumor_pT,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Qp,Path_Stage_Reg_Lymph_Nodes_pN,True,6,0.7333333333333334,0.6666666666666666,0.8,0.3,0.7,,0.5,0.75,0.6666666666666667,0.6666666666666666,1.0,0.2,1.0,0.0
+clark,Qp,Race,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Qp,Tumor/Normal,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Qp,Tumor_Focality,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Qp,Tumor_Site,True,6,0.6,0.0,0.2666666666666667,0.2,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+clark,Qp,Tumor_Site_Other,False,6,0.5333333333333333,,0.4,0.0,,,0.0,,,,,,,
+clark,Qp,Tumor_Size_cm,True,6,0.5333333333333333,1.0,0.4,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Qp,Tumor_Stage_Pathological,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Q,Age,True,6,0.5333333333333333,1.0,0.4,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Q,BMI,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Q,Case_ID,False,6,0.5333333333333333,,0.4,0.0,,,0.0,,,,,,,
+clark,Q,Ethnicity_Self_Identify,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Q,Gender,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Q,Grade,True,6,0.33333333333333337,0.8333333333333334,0.0,0.0,1.0,,0.0,1.0,0.8333333333333334,0.8333333333333334,1.0,0.5,1.0,0.16666666666666666
+clark,Q,Histologic_Type,True,6,0.33333333333333337,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+clark,Q,Path_Stage_Primary_Tumor_pT,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Q,Path_Stage_Reg_Lymph_Nodes_pN,True,6,0.5333333333333333,1.0,0.4,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Q,Race,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Q,Tumor/Normal,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Q,Tumor_Focality,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Q,Tumor_Site,True,6,0.33333333333333337,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+clark,Q,Tumor_Site_Other,False,6,0.0,,0.0,0.0,,,0.0,,,,,,,
+clark,Q,Tumor_Size_cm,True,6,0.33333333333333337,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+clark,Q,Tumor_Stage_Pathological,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+huang,D,CD3_IHC_count,False,2,0.0,,,,,,,,,,,,,
+huang,D,ESTIMATE_immune_score,False,2,0.0,,,,,,,,,,,,,
+huang,D,ESTIMATE_stromal_score,False,2,0.0,,,,,,,,,,,,,
+huang,D,HPV_inference,False,2,0.0,,,,,,,,,,,,,
+huang,D,NAT_pathology_review,False,2,0.0,,,,,,,,,,,,,
+huang,D,P16,False,2,1.0,,,,,,,,,,,,,
+huang,D,age,True,2,1.0,1.0,,,,,,,1.0,1.0,,,,
+huang,D,alcohol_consum,True,2,0.0,1.0,,,,,,,1.0,1.0,,,,
+huang,D,case_id,False,2,0.0,,,,,,,,,,,,,
+huang,D,chr_instability_idx,False,2,0.0,,,,,,,,,,,,,
+huang,D,clinic_staging_dist_metas,True,2,0.0,0.0,,,,,,,0.0,0.0,,,,
+huang,D,country,True,2,0.0,1.0,,,,,,,1.0,1.0,,,,
+huang,D,gender,True,2,0.0,1.0,,,,,,,1.0,1.0,,,,
+huang,D,histologic_grade,True,2,0.0,0.0,,,,,,,0.0,0.0,,,,
+huang,D,histologic_type,True,2,0.0,1.0,,,,,,,1.0,1.0,,,,
+huang,D,integrated_subtype,False,2,0.0,,,,,,,,,,,,,
+huang,D,mutation_count,False,2,0.0,,,,,,,,,,,,,
+huang,D,neoAntigen_count,False,2,1.0,,,,,,,,,,,,,
+huang,D,num_pack_years_sm,True,2,0.0,1.0,,,,,,,1.0,1.0,,,,
+huang,D,num_smoke_per_day,True,2,0.0,1.0,,,,,,,1.0,1.0,,,,
+huang,D,num_yrs_alc_con,False,2,0.0,,,,,,,,,,,,,
+huang,D,patho_staging_pn,True,2,0.0,1.0,,,,,,,1.0,1.0,,,,
+huang,D,patho_staging_pt,True,2,0.0,0.0,,,,,,,0.0,0.0,,,,
+huang,D,smoke_age_start,True,2,0.0,0.0,,,,,,,0.0,0.0,,,,
+huang,D,smoke_age_stop,True,2,0.0,0.0,,,,,,,0.0,0.0,,,,
+huang,D,smoking_history,True,2,0.0,1.0,,,,,,,1.0,1.0,,,,
+huang,D,smoking_inferred,False,2,0.0,,,,,,,,,,,,,
+huang,D,smoking_second_hand,True,2,0.0,1.0,,,,,,,1.0,1.0,,,,
+huang,D,stemness_score,False,2,0.0,,,,,,,,,,,,,
+huang,D,transcriptomic_subtype,False,2,0.0,,,,,,,,,,,,,
+huang,D,tumor_focality,True,2,0.0,1.0,,,,,,,1.0,1.0,,,,
+huang,D,tumor_necrosis,True,2,0.0,1.0,,,,,,,1.0,1.0,,,,
+huang,D,tumor_pathology_review,False,2,0.0,,,,,,,,,,,,,
+huang,D,tumor_site_curated,True,2,0.0,0.0,,,,,,,0.0,0.0,,,,
+huang,D,tumor_site_original,True,2,1.0,0.5,,,,,,,0.5,0.5,,,,
+huang,D,tumor_size_cm,True,2,0.0,1.0,,,,,,,1.0,1.0,,,,
+huang,D,tumor_stage,True,2,0.0,1.0,,,,,,,1.0,1.0,,,,
+mcdermott,D,Age in Months at Time of Tissue Procurement,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,D,Anatomic Lateral Position of Tumor Specimen,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,D,Anatomic site of Tumor Specimen,True,16,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+mcdermott,D,CPTAC Case ID,False,16,0.5916666666666667,,0.6081585081585082,0.1,,0.6375291375291375,0.1346153846153846,,,,,,,
+mcdermott,D,Ethnicity,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,D,Gender,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,D,Histological Subtype,True,16,0.4,0.25,0.2615384615384616,0.0,0.1357142857142857,0.12637362637362648,0.0,0.06318681318681318,0.25,0.25,0.6071428571428572,0.007142857142857143,0.8186813186813187,0.0
+mcdermott,D,History of Hormonal Therapy for Cancer within the Last Five Years?,False,16,0.625,,0.5583916083916085,0.19285714285714287,,0.4564185814185817,0.28434065934065933,,,,,,,
+mcdermott,D,History of Neo-Adjuvant Treatment to Tumor Specimen Submitted for CPTAC,False,16,0.725,,0.7309190809190809,0.3214285714285714,,0.7344619666048239,0.3502747252747253,,,,,,,
+mcdermott,D,History of Other Malignancy?,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,D,History of Systemic Chemotherapy?,False,16,0.2416666666666667,,0.03333333333333344,0.025,,0.0,0.0,,,,,,,
+mcdermott,D,History or Radiation Therapy for Any Prior Malignancy That Involves Treatment to the Abdomen or Pelvis?,False,16,0.43333333333333335,,0.21043956043956047,0.08571428571428572,,0.06593406593406603,0.06318681318681318,,,,,,,
+mcdermott,D,Ischemia Time for Tumor Tissue,True,16,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+mcdermott,D,Jewish Religion/Heritage,False,16,0.23333333333333328,,0.050000000000000044,0.0,,0.0,0.0,,,,,,,
+mcdermott,D,Method of Initial Pathologic Diagnosis,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,D,Normal FT analyzed,False,16,0.0,,0.0,0.0,,0.0,0.0,,,,,,,
+mcdermott,D,Race,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,D,Site of Disease,True,16,0.125,0.0625,0.0,0.0,0.0,0.0,0.0,0.0,0.0625,0.0625,0.1875,0.0,0.3125,0.0
+mcdermott,D,Tumor Grade,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,D,Tumor Residual Disease (for the max diameter of the largest remaining tumor nodule),True,16,0.5333333333333333,0.5,0.5874125874125875,0.0,0.5,0.6666666666666667,0.0,0.5,0.5,0.5,0.9,0.1,0.9871794871794872,0.01282051282051282
+mcdermott,D,Tumor Stage (Pathological) Ovary FIGO Staging System,True,16,0.5166666666666666,0.0625,0.31987179487179496,0.14285714285714285,0.027976190476190474,0.1263736263736268,0.07554945054945054,0.0,0.0625,0.0625,0.1875,0.0,0.3125,0.0
+mcdermott,D,Tumor analyzed,False,16,0.0,,0.0,0.0,,0.0,0.0,,,,,,,
+mcdermott,T,Age in Months at Time of Tissue Procurement,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,T,Anatomic Lateral Position of Tumor Specimen,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,T,Anatomic site of Tumor Specimen,True,6,0.0,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+mcdermott,T,CPTAC Case ID,False,6,0.7333333333333334,,0.8,0.3,,,0.5,,,,,,,
+mcdermott,T,Ethnicity,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,T,Gender,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,T,Histological Subtype,True,6,0.0,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+mcdermott,T,History of Hormonal Therapy for Cancer within the Last Five Years?,False,6,0.7333333333333334,,0.8,0.3,,,0.5,,,,,,,
+mcdermott,T,History of Neo-Adjuvant Treatment to Tumor Specimen Submitted for CPTAC,False,6,0.5333333333333333,,0.4,0.0,,,0.0,,,,,,,
+mcdermott,T,History of Other Malignancy?,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,T,History of Systemic Chemotherapy?,False,6,0.33333333333333337,,0.0,0.0,,,0.0,,,,,,,
+mcdermott,T,History or Radiation Therapy for Any Prior Malignancy That Involves Treatment to the Abdomen or Pelvis?,False,6,0.33333333333333337,,0.0,0.0,,,0.0,,,,,,,
+mcdermott,T,Ischemia Time for Tumor Tissue,True,6,0.0,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+mcdermott,T,Jewish Religion/Heritage,False,6,0.0,,0.0,0.0,,,0.0,,,,,,,
+mcdermott,T,Method of Initial Pathologic Diagnosis,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,T,Normal FT analyzed,False,6,0.0,,0.0,0.0,,,0.0,,,,,,,
+mcdermott,T,Race,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,T,Site of Disease,True,6,0.33333333333333337,0.16666666666666666,0.0,0.0,0.0,,0.0,0.0,0.16666666666666663,0.16666666666666666,0.5,0.0,0.8333333333333334,0.0
+mcdermott,T,Tumor Grade,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,T,Tumor Residual Disease (for the max diameter of the largest remaining tumor nodule),True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,T,Tumor Stage (Pathological) Ovary FIGO Staging System,True,6,0.6,0.0,1.0,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+mcdermott,T,Tumor analyzed,False,6,0.0,,0.0,0.0,,,0.0,,,,,,,
+mcdermott,A,Age in Months at Time of Tissue Procurement,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,A,Anatomic Lateral Position of Tumor Specimen,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,A,Anatomic site of Tumor Specimen,True,6,0.0,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+mcdermott,A,CPTAC Case ID,False,6,0.5333333333333333,,0.4,0.0,,,0.0,,,,,,,
+mcdermott,A,Ethnicity,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,A,Gender,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,A,Histological Subtype,True,6,0.0,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+mcdermott,A,History of Hormonal Therapy for Cancer within the Last Five Years?,False,6,0.5333333333333333,,0.4,0.0,,,0.0,,,,,,,
+mcdermott,A,History of Neo-Adjuvant Treatment to Tumor Specimen Submitted for CPTAC,False,6,0.6,,1.0,0.0,,,0.0,,,,,,,
+mcdermott,A,History of Other Malignancy?,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,A,History of Systemic Chemotherapy?,False,6,0.0,,0.0,0.0,,,0.0,,,,,,,
+mcdermott,A,History or Radiation Therapy for Any Prior Malignancy That Involves Treatment to the Abdomen or Pelvis?,False,6,0.33333333333333337,,0.0,0.0,,,0.0,,,,,,,
+mcdermott,A,Ischemia Time for Tumor Tissue,True,6,0.0,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+mcdermott,A,Jewish Religion/Heritage,False,6,0.0,,0.0,0.0,,,0.0,,,,,,,
+mcdermott,A,Method of Initial Pathologic Diagnosis,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,A,Normal FT analyzed,False,6,0.0,,0.0,0.0,,,0.0,,,,,,,
+mcdermott,A,Race,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,A,Site of Disease,True,6,0.33333333333333337,0.16666666666666666,0.0,0.0,0.0,,0.0,0.0,0.16666666666666663,0.16666666666666666,0.5,0.0,0.8333333333333334,0.0
+mcdermott,A,Tumor Grade,True,6,0.0,1.0,0.0,0.0,1.0,,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+mcdermott,A,Tumor Residual Disease (for the max diameter of the largest remaining tumor nodule),True,6,0.5333333333333333,0.6666666666666666,0.4,0.0,0.8,,0.0,1.0,0.6666666666666667,0.6666666666666666,1.0,0.2,1.0,0.0
+mcdermott,A,Tumor Stage (Pathological) Ovary FIGO Staging System,True,6,0.7333333333333334,0.0,0.8,0.3,0.0,,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+mcdermott,A,Tumor analyzed,False,6,0.0,,0.0,0.0,,,0.0,,,,,,,
+wang,D,age,True,16,0.5,1.0,0.4907592407592407,0.0,1.0,0.45854145854145867,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+wang,D,bmi,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+wang,D,case_id,False,16,0.4916666666666667,,0.34926739926739925,0.07857142857142857,,0.2019230769230771,0.07554945054945054,,,,,,,
+wang,D,cause_of_death,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+wang,D,country_of_origin,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+wang,D,ethnicity,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+wang,D,ethnicity_self_identify,True,16,0.125,0.9375,0.0,0.0,1.0,0.0,0.0,1.0,0.9375,0.9375,1.0,0.8125,1.0,0.6875
+wang,D,excluded_in_downstream_analysis,False,16,0.5666666666666667,,0.4532634032634031,0.14285714285714285,,0.3124375624375625,0.17857142857142858,,,,,,,
+wang,D,exclusion_reason,False,16,0.525,,0.5622377622377621,0.0,,0.6083916083916083,0.0,,,,,,,
+wang,D,expert_path_review,False,16,0.0,,0.0,0.0,,0.0,0.0,,,,,,,
+wang,D,expert_path_review_details,False,16,0.0,,0.0,0.0,,0.0,0.0,,,,,,,
+wang,D,expert_path_review_num_segments,False,16,0.0,,0.0,0.0,,0.0,0.0,,,,,,,
+wang,D,follow_up_period,False,16,0.42500000000000004,,0.2236263736263736,0.06428571428571428,,0.08104395604395631,0.04532967032967033,,,,,,,
+wang,D,gender,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+wang,D,height,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+wang,D,lost_to_follow_up,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+wang,D,path_diag_to_death_days,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+wang,D,path_diag_to_last_contact_days,True,16,0.42500000000000004,0.1875,0.2236263736263736,0.06428571428571428,0.09285714285714283,0.08104395604395631,0.04532967032967033,0.04052197802197802,0.1875,0.1875,0.4892857142857143,0.0017857142857142857,0.7053571428571428,0.0
+wang,D,path_diag_to_tumor_reoccur_days,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+wang,D,race,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+wang,D,secondhand_smoke_exposure,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+wang,D,smoking_history,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+wang,D,tumor_laterality,True,16,0.4,1.0,0.2615384615384616,0.0,1.0,0.12637362637362648,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+wang,D,tumor_reoccur_after_treatment,True,16,0.125,0.9375,0.0,0.0,1.0,0.0,0.0,1.0,0.9375,0.9375,1.0,0.8125,1.0,0.6875
+wang,D,tumor_site_curated,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+wang,D,tumor_site_curation_notes,False,16,0.0,,0.0,0.0,,0.0,0.0,,,,,,,
+wang,D,vital_status,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+wang,D,weight,True,16,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0

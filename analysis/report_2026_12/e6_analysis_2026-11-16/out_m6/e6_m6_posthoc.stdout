@@ -1,0 +1,13 @@
+A: agent T=0 136, M6 137, Magneto k=2 125; agent only 6, M6 only 7, both wrong 22 (p 1.0)
+B: 117 columns, latency median 27.042 -> 68.622 s (x2.5376), wall per column 29.6103 -> 75.4436 s (x2.5479)
+C: history matches 10/14; same prompt {'columns': 4, 'matches': 4}, other sizes {'columns': 10, 'matches': 6, 'list_sizes': [5, 8]}
+D: {"magneto_top1_below_0.9": {"columns": 75, "changed": 30, "gains": 11, "breaks": 2, "wrong_to_other_wrong": 10, "right_to_other_right": 7, "wrong_unchanged": 13}, "magneto_top1_0.9_or_more": {"columns": 90, "changed": 3, "gains": 3, "breaks": 0, "wrong_to_other_wrong": 0, "right_to_other_right": 0, "wrong_unchanged": 3}}
+E: 12 still wrong with gold listed: tied 3, near tie 7, gap >= 0.2 2
+PASS A: agent right = 165 - 29 = ten-study pool (136), per study too
+PASS A: 2x2 sums to 165; M6 right = judge
+PASS B: E2 item 2 T=0 = 117 calls with 2 candidates on the same columns as M6 (7 studies)
+PASS C: 14 history columns, matches = judge's P6
+PASS D: 165 columns; gains and breaks = judge (14, 2); changes split into the four kinds
+PASS E: 149 with gold listed - 137 right = 12 still wrong
+PASS F: break picks are among the 10 candidates
+7 checks, 0 failed

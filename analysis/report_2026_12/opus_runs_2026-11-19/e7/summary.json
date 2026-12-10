@@ -1,0 +1,66 @@
+{
+  "completed_audited": 9,
+  "assessable": 9,
+  "with_detected_mismatch": 5,
+  "mismatch_rows": 44,
+  "unresolved_rows": 12,
+  "skipped": [
+    {
+      "run": "opus-bdikit_agent_claude_opus_5_5_r1-vasaikar-20261120T033549Z-ca8c",
+      "reason": "agent_error"
+    }
+  ],
+  "eligible": {
+    "G3": 5,
+    "W-a": 5
+  },
+  "unpaired_W_b": [
+    "clark:Z1",
+    "mcdermott:Z"
+  ],
+  "W_c": "The original W-c inclusion rule requires measured T=0. Hosted sampling is provider-managed.",
+  "G3": "One corrective turn per eligible source. Its predictions are stored in a separate child run.",
+  "W": "One independent question per eligible W-a/W-b case; no model-requested tool is executed.",
+  "interventions": {
+    "G3-de9b55131accc261af": {
+      "status": "ok",
+      "run_dir": "~/Desktop/Big Data/final project/docs/opus_runs_2026-11-19/e7/interventions/G3-de9b55131accc261af/runs/opus_e7-G3-clark-20261120T034832Z-0d32"
+    },
+    "W-a-c414536519d602ac78": {
+      "status": "ok",
+      "run_dir": "~/Desktop/Big Data/final project/docs/opus_runs_2026-11-19/e7/interventions/W-a-c414536519d602ac78/runs/opus_e7-W_a-clark-20261120T034905Z-e987"
+    },
+    "G3-3c1618492645b160b8": {
+      "status": "ok",
+      "run_dir": "~/Desktop/Big Data/final project/docs/opus_runs_2026-11-19/e7/interventions/G3-3c1618492645b160b8/runs/opus_e7-G3-mcdermott-20261120T034912Z-5b2d"
+    },
+    "W-a-e577594795139aa59c": {
+      "status": "ok",
+      "run_dir": "~/Desktop/Big Data/final project/docs/opus_runs_2026-11-19/e7/interventions/W-a-e577594795139aa59c/runs/opus_e7-W_a-mcdermott-20261120T034937Z-a8cd"
+    },
+    "G3-5289e9bc2de81d6cde": {
+      "status": "ok",
+      "run_dir": "~/Desktop/Big Data/final project/docs/opus_runs_2026-11-19/e7/interventions/G3-5289e9bc2de81d6cde/runs/opus_e7-G3-gillette-20261120T034943Z-b978"
+    },
+    "W-a-0b488255e845ea3a2d": {
+      "status": "ok",
+      "run_dir": "~/Desktop/Big Data/final project/docs/opus_runs_2026-11-19/e7/interventions/W-a-0b488255e845ea3a2d/runs/opus_e7-W_a-gillette-20261120T035039Z-343a"
+    },
+    "G3-fc1e24f28f12e97b0a": {
+      "status": "ok",
+      "run_dir": "~/Desktop/Big Data/final project/docs/opus_runs_2026-11-19/e7/interventions/G3-fc1e24f28f12e97b0a/runs/opus_e7-G3-krug-20261120T035045Z-15dd"
+    },
+    "W-a-932adced7ce376f7c0": {
+      "status": "ok",
+      "run_dir": "~/Desktop/Big Data/final project/docs/opus_runs_2026-11-19/e7/interventions/W-a-932adced7ce376f7c0/runs/opus_e7-W_a-krug-20261120T035156Z-cb6b"
+    },
+    "G3-67040411090b730446": {
+      "status": "ok",
+      "run_dir": "~/Desktop/Big Data/final project/docs/opus_runs_2026-11-19/e7/interventions/G3-67040411090b730446/runs/opus_e7-G3-satpathy-20261120T035202Z-720b"
+    },
+    "W-a-b96e0c0e8a7a080019": {
+      "status": "ok",
+      "run_dir": "~/Desktop/Big Data/final project/docs/opus_runs_2026-11-19/e7/interventions/W-a-b96e0c0e8a7a080019/runs/opus_e7-W_a-satpathy-20261120T035244Z-c537"
+    }
+  }
+}

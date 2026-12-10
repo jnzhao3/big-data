@@ -1,0 +1,385 @@
+{
+ "predictions_sha256": "2a1a5462faa540c6f1d0f746885ab19d6231d6acd6e91e96f59d86333c7c27d9",
+ "plan_sha256": "c20c09ac32618c7913507949c1724a5f9faffab97b7461164c0b5940121fa904",
+ "steps": {
+  "m6:clark": {
+   "status": "ok",
+   "secs": 1020.7
+  },
+  "m6:mcdermott": {
+   "status": "ok",
+   "secs": 1313.8
+  },
+  "m6:dou": {
+   "status": "ok",
+   "secs": 1694.8
+  },
+  "m6:huang": {
+   "status": "ok",
+   "secs": 1689.7
+  },
+  "m6:gillette": {
+   "status": "ok",
+   "secs": 1040.3
+  },
+  "m6:cao": {
+   "status": "ok",
+   "secs": 2085.5
+  },
+  "m6:satpathy": {
+   "status": "ok",
+   "secs": 798.3
+  },
+  "m6:vasaikar": {
+   "status": "ok",
+   "secs": 1131.0
+  },
+  "m6:wang": {
+   "status": "ok",
+   "secs": 1344.4
+  },
+  "m6:krug": {
+   "status": "ok",
+   "secs": 387.3
+  }
+ },
+ "check:m6_lineage": {
+  "status": "ok",
+  "out": "runs 2; reranker calls 28; calls with an E4 counterpart 8; expectations 0; problems 0\nPASS"
+ },
+ "check:m6_all": {
+  "status": "ok",
+  "out": "runs 10; reranker calls 165; calls with an E4 counterpart 8; expectations 0; problems 0\nPASS"
+ },
+ "skipped_steps": [],
+ "lineage": {
+  "hits": 8,
+  "columns": [
+   "clark|Histologic_Type",
+   "clark|Path_Stage_Reg_Lymph_Nodes_pN",
+   "clark|Tumor/Normal",
+   "clark|Tumor_Site",
+   "mcdermott|Histological Subtype",
+   "mcdermott|Ischemia Time for Tumor Tissue",
+   "mcdermott|Tumor Residual Disease (for the max diameter of the largest remaining tumor nodule)",
+   "mcdermott|Tumor Stage (Pathological) Ovary FIGO Staging System"
+  ],
+  "different_outputs": []
+ },
+ "engine_audit": {
+  "runs": 10,
+  "calls": 165,
+  "matched": 165,
+  "foreign": 0,
+  "violations": 0,
+  "truncated": 0,
+  "sampler_mismatches": 0
+ },
+ "P": {
+  "P1": {
+   "value": "137/165 = 0.8303",
+   "held": false
+  },
+  "P2": {
+   "value": "137 (gain +12)",
+   "held": true
+  },
+  "P3": {
+   "value": 137,
+   "held": true
+  },
+  "P4": {
+   "value": "14/24",
+   "held": true
+  },
+  "P5": {
+   "value": "123/125 stay right (2 breaks)",
+   "held": true
+  },
+  "P6": {
+   "value": "10/14 match the T=0 history",
+   "held": false
+  },
+  "P7": {
+   "value": "6/10",
+   "held": true
+  },
+  "P8": {
+   "value": "1/9 right; O16 exceptions right: 0",
+   "held": true
+  },
+  "P9": {
+   "value": {
+    "median_s": 68.622,
+    "driver_hours": 3.4738
+   },
+   "held": true
+  }
+ },
+ "P_summary": {
+  "held": 7,
+  "of": 9,
+  "not_held": [
+   "P1",
+   "P6"
+  ]
+ },
+ "decision": "n2 sentence: widening to 10 candidates recovers x columns",
+ "accuracy": {
+  "m6_right": 137,
+  "of": 165,
+  "acc": 0.8303,
+  "k2_right": 125,
+  "gain": 12,
+  "ceiling_gold_in_10": 149
+ },
+ "by_class": {
+  "Magneto error the agent fixed at T=0": {
+   "columns": 11,
+   "gold_in_10": 11,
+   "m6_right": 7,
+   "right_columns": [
+    "cao|histology_diagnosis",
+    "cao|pathologic_staging_regional_lymph_nodes_pn",
+    "clark|Path_Stage_Reg_Lymph_Nodes_pN",
+    "clark|Tumor/Normal",
+    "huang|tumor_site_original",
+    "vasaikar|Stage",
+    "wang|tumor_reoccur_after_treatment"
+   ],
+   "wrong_columns": [
+    "dou|Treatment_naive",
+    "gillette|Stage",
+    "mcdermott|Histological Subtype",
+    "vasaikar|PT"
+   ]
+  },
+  "Magneto right at k=2": {
+   "columns": 125,
+   "gold_in_10": 125,
+   "m6_right": 123,
+   "right_columns": null,
+   "wrong_columns": [
+    "clark|Grade",
+    "vasaikar|Subsite"
+   ]
+  },
+  "agent: never reranked": {
+   "columns": 14,
+   "gold_in_10": 10,
+   "m6_right": 6,
+   "right_columns": [
+    "dou|Clin_Stage_Dist_Mets-cM",
+    "dou|Histologic_Grade_FIGO",
+    "gillette|Weight.kg",
+    "huang|clinic_staging_dist_metas",
+    "mcdermott|Site of Disease",
+    "mcdermott|Tumor Residual Disease (for the max diameter of the largest remaining tumor nodule)"
+   ],
+   "wrong_columns": [
+    "dou|Proteomics_Tumor_Normal",
+    "dou|Tumor_Site",
+    "gillette|Type",
+    "huang|tumor_site_curated",
+    "krug|Ischemia.Time.in.Minutes",
+    "mcdermott|Anatomic site of Tumor Specimen",
+    "satpathy|Stage",
+    "satpathy|Type"
+   ]
+  },
+  "agent: reranked, gold listed": {
+   "columns": 1,
+   "gold_in_10": 1,
+   "m6_right": 0,
+   "right_columns": [],
+   "wrong_columns": [
+    "dou|Histologic_type"
+   ]
+  },
+  "agent: reranked, gold not among its candidates": {
+   "columns": 14,
+   "gold_in_10": 2,
+   "m6_right": 1,
+   "right_columns": [
+    "dou|Path_Stage_Reg_Lymph_Nodes-pN"
+   ],
+   "wrong_columns": [
+    "cao|tumor_site",
+    "clark|Histologic_Type",
+    "clark|Tumor_Site",
+    "dou|Path_Stage_Dist_Mets-pM",
+    "dou|Path_Stage_Primary_Tumor-pT",
+    "huang|histologic_grade",
+    "huang|histologic_type",
+    "huang|smoke_age_start",
+    "huang|smoke_age_stop",
+    "mcdermott|Ischemia Time for Tumor Tissue",
+    "mcdermott|Tumor Stage (Pathological) Ovary FIGO Staging System",
+    "vasaikar|Tumor.Status",
+    "wang|path_diag_to_last_contact_days"
+   ]
+  }
+ },
+ "gains": [
+  "cao|histology_diagnosis",
+  "cao|pathologic_staging_regional_lymph_nodes_pn",
+  "clark|Path_Stage_Reg_Lymph_Nodes_pN",
+  "clark|Tumor/Normal",
+  "dou|Clin_Stage_Dist_Mets-cM",
+  "dou|Histologic_Grade_FIGO",
+  "dou|Path_Stage_Reg_Lymph_Nodes-pN",
+  "gillette|Weight.kg",
+  "huang|clinic_staging_dist_metas",
+  "huang|tumor_site_original",
+  "mcdermott|Site of Disease",
+  "mcdermott|Tumor Residual Disease (for the max diameter of the largest remaining tumor nodule)",
+  "vasaikar|Stage",
+  "wang|tumor_reoccur_after_treatment"
+ ],
+ "breaks": [
+  {
+   "column": "clark|Grade",
+   "m6": "who_nte_grade",
+   "k2": "tumor_grade"
+  },
+  {
+   "column": "vasaikar|Subsite",
+   "m6": "primary_site",
+   "k2": "biospecimen_anatomic_site"
+  }
+ ],
+ "by_gold_rank": {
+  "0": {
+   "columns": 16,
+   "m6_right": 0
+  },
+  "1": {
+   "columns": 113,
+   "m6_right": 111
+  },
+  "2": {
+   "columns": 14,
+   "m6_right": 13
+  },
+  "3": {
+   "columns": 10,
+   "m6_right": 7
+  },
+  "4": {
+   "columns": 3,
+   "m6_right": 1
+  },
+  "5": {
+   "columns": 2,
+   "m6_right": 1
+  },
+  "6": {
+   "columns": 1,
+   "m6_right": 1
+  },
+  "7": {
+   "columns": 4,
+   "m6_right": 3
+  },
+  "8": {
+   "columns": 2,
+   "m6_right": 0
+  }
+ },
+ "by_study": {
+  "cao": {
+   "columns": 29,
+   "m6_right": 28,
+   "k2_right": 26
+  },
+  "clark": {
+   "columns": 14,
+   "m6_right": 11,
+   "k2_right": 10
+  },
+  "dou": {
+   "columns": 20,
+   "m6_right": 14,
+   "k2_right": 11
+  },
+  "gillette": {
+   "columns": 15,
+   "m6_right": 13,
+   "k2_right": 12
+  },
+  "huang": {
+   "columns": 21,
+   "m6_right": 16,
+   "k2_right": 14
+  },
+  "krug": {
+   "columns": 5,
+   "m6_right": 4,
+   "k2_right": 4
+  },
+  "mcdermott": {
+   "columns": 14,
+   "m6_right": 10,
+   "k2_right": 8
+  },
+  "satpathy": {
+   "columns": 12,
+   "m6_right": 10,
+   "k2_right": 10
+  },
+  "vasaikar": {
+   "columns": 15,
+   "m6_right": 12,
+   "k2_right": 12
+  },
+  "wang": {
+   "columns": 20,
+   "m6_right": 19,
+   "k2_right": 18
+  }
+ },
+ "history_mismatches": [
+  "dou|Treatment_naive",
+  "gillette|Stage",
+  "vasaikar|PT",
+  "vasaikar|Stage"
+ ],
+ "time": {
+  "latency_median_s": 68.622,
+  "latency_mean_s": 74.5383,
+  "latency_p90_s": 105.1754,
+  "llm_hours": 3.4163,
+  "driver_hours": 3.4738,
+  "per_column_wall_s": 75.7927,
+  "k2_e2_per_column_wall_s": "28-33 (E2 item 2)",
+  "by_study_wall_s_per_column": {
+   "clark": 72.9071,
+   "mcdermott": 93.8429,
+   "dou": 84.74,
+   "huang": 80.4619,
+   "gillette": 69.3533,
+   "cao": 71.9138,
+   "satpathy": 66.525,
+   "vasaikar": 75.4,
+   "wang": 67.22,
+   "krug": 77.46
+  }
+ },
+ "checks": {
+  "10 driver steps ok": true,
+  "lineage check in the plan passed": true,
+  "final check in the plan passed": true,
+  "lineage: 8 calls repeat E4 T=0 prompts, all equal": true,
+  "engine audit: every call matched, 0 foreign, no violations": true,
+  "165 columns, each once": true,
+  "columns = the 165 annotated": true,
+  "every call parsed, one per column": "True",
+  "first row = BDI-Kit top-1 of the scores": true,
+  "10 candidates per column = pre-screen k=10 (same order)": true,
+  "references: 125 right at k=2; gold in top 2/10/20 = 127/149/155": true,
+  "references: 24 columns can gain": true,
+  "references: 14 with a T=0 history, 11 right, 3 wrong": true,
+  "references: 29 agent errors (14/14/1); 10 never-reranked with gold in the top 10": true,
+  "references: 9 columns with Magneto top-1 <= 0.2, 1 with gold in the top 10": true
+ }
+}

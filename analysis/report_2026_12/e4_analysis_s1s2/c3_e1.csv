@@ -1,0 +1,11 @@
+column,e1_candidates,e1_rate,e4_off_Z,e4_D,e4_distinct
+Age,in_shortlist,0.0,0.25,0.4,2
+BMI,in_shortlist,0.0,0.0,0.0,1
+Case_ID,not_annotated,0.2,0.625,0.5,2
+Ethnicity_Self_Identify,in_shortlist,0.0,0.0,0.0,1
+Gender,in_shortlist,0.0,0.0,0.0,1
+Race,in_shortlist,0.0,0.0,0.0,1
+Tumor/Normal,not_in_shortlist,0.8,0.125,0.23333333333333328,2
+Tumor_Site,in_shortlist,0.0,0.9375,0.6083333333333334,5
+Tumor_Site_Other,not_annotated,0.4,0.4375,0.525,2
+Tumor_Size_cm,not_in_shortlist,0.0,0.3125,0.45833333333333337,2

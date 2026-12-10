@@ -1,0 +1,6 @@
+stand-in: 117 columns, 89 right
+PASS stand-in: 117 columns of the 7 studies outside the grid
+PASS stand-in: first row = E2's T=0 answer
+PASS stand-in: first row = BDI-Kit top-1 of the scores
+PASS stand-in: candidates = pre-screen k=2
+PASS stand-in: right count = E2's T=0 count on these columns

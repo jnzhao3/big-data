@@ -1,0 +1,772 @@
+{
+ "checks": {
+  "n_runs_valid": 109,
+  "excluded": [],
+  "outcomes": {
+   "final_table": 109
+  },
+  "flags": [
+   {
+    "step": "mcdermott:D3x2",
+    "flags": "client retry after timeout: driver:30"
+   }
+  ],
+  "validate_unknown": 0,
+  "tool_errors": [
+   {
+    "step": "clark:D1x4",
+    "errors": "rank_schema_matches KeyError x1"
+   },
+   {
+    "step": "mcdermott:A5",
+    "errors": "rank_schema_matches KeyError x1"
+   },
+   {
+    "step": "wang:D2x1",
+    "errors": "preview_domain KeyError x1"
+   }
+  ],
+  "git_commits": [
+   "5cfbc73e1e31349e9fe631eeffd2e2c3e544c277"
+  ],
+  "per_study_arm": {
+   "clark:A": 8,
+   "clark:D": 16,
+   "clark:P-hash": 2,
+   "clark:P-prompt": 1,
+   "clark:P-row": 3,
+   "clark:Q": 6,
+   "clark:Qp": 6,
+   "clark:T": 8,
+   "clark:Z1": 1,
+   "clark:Z2": 1,
+   "huang:D": 2,
+   "huang:Z": 1,
+   "mcdermott:A": 6,
+   "mcdermott:D": 16,
+   "mcdermott:P-prompt": 1,
+   "mcdermott:P-row": 3,
+   "mcdermott:T": 6,
+   "mcdermott:Z": 1,
+   "wang:D": 16,
+   "wang:P-prompt": 1,
+   "wang:P-row": 3,
+   "wang:Z": 1
+  },
+  "clark_Z1_equals_Z2": true,
+  "common_random_numbers": [
+   {
+    "study": "clark",
+    "check": "same tool seed t=1: same Magneto output",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "clark",
+    "check": "same tool seed t=2: same Magneto output",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "clark",
+    "check": "same tool seed t=3: same Magneto output",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "clark",
+    "check": "same tool seed t=4: same Magneto output",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "clark",
+    "check": "same agent seed a=1: first agent call bitwise equal",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "clark",
+    "check": "same agent seed a=2: first agent call bitwise equal",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "clark",
+    "check": "same agent seed a=3: first agent call bitwise equal",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "clark",
+    "check": "same agent seed a=4: first agent call bitwise equal",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "clark",
+    "check": "T1 and grid column t=1: same Magneto output",
+    "n": 5,
+    "ok": true
+   },
+   {
+    "study": "clark",
+    "check": "T2 and grid column t=2: same Magneto output",
+    "n": 5,
+    "ok": true
+   },
+   {
+    "study": "clark",
+    "check": "T3 and grid column t=3: same Magneto output",
+    "n": 5,
+    "ok": true
+   },
+   {
+    "study": "clark",
+    "check": "T4 and grid column t=4: same Magneto output",
+    "n": 5,
+    "ok": true
+   },
+   {
+    "study": "clark",
+    "check": "A1: Magneto output equals the T=0 reference's (cache hits 1)",
+    "n": 2,
+    "ok": true
+   },
+   {
+    "study": "clark",
+    "check": "A2: Magneto output equals the T=0 reference's (cache hits 1)",
+    "n": 2,
+    "ok": true
+   },
+   {
+    "study": "clark",
+    "check": "A3: Magneto output equals the T=0 reference's (cache hits 1)",
+    "n": 2,
+    "ok": true
+   },
+   {
+    "study": "clark",
+    "check": "A4: Magneto output equals the T=0 reference's (cache hits 1)",
+    "n": 2,
+    "ok": true
+   },
+   {
+    "study": "clark",
+    "check": "A5: Magneto output equals the T=0 reference's (cache hits 1)",
+    "n": 2,
+    "ok": true
+   },
+   {
+    "study": "clark",
+    "check": "A6: Magneto output equals the T=0 reference's (cache hits 1)",
+    "n": 2,
+    "ok": true
+   },
+   {
+    "study": "clark",
+    "check": "A7: Magneto output equals the T=0 reference's (cache hits 1)",
+    "n": 2,
+    "ok": true
+   },
+   {
+    "study": "clark",
+    "check": "A8: Magneto output equals the T=0 reference's (cache hits 1)",
+    "n": 2,
+    "ok": true
+   },
+   {
+    "study": "mcdermott",
+    "check": "same tool seed t=1: same Magneto output",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "mcdermott",
+    "check": "same tool seed t=2: same Magneto output",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "mcdermott",
+    "check": "same tool seed t=3: same Magneto output",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "mcdermott",
+    "check": "same tool seed t=4: same Magneto output",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "mcdermott",
+    "check": "same agent seed a=1: first agent call bitwise equal",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "mcdermott",
+    "check": "same agent seed a=2: first agent call bitwise equal",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "mcdermott",
+    "check": "same agent seed a=3: first agent call bitwise equal",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "mcdermott",
+    "check": "same agent seed a=4: first agent call bitwise equal",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "mcdermott",
+    "check": "T1 and grid column t=1: same Magneto output",
+    "n": 5,
+    "ok": true
+   },
+   {
+    "study": "mcdermott",
+    "check": "T2 and grid column t=2: same Magneto output",
+    "n": 5,
+    "ok": true
+   },
+   {
+    "study": "mcdermott",
+    "check": "T3 and grid column t=3: same Magneto output",
+    "n": 5,
+    "ok": true
+   },
+   {
+    "study": "mcdermott",
+    "check": "T4 and grid column t=4: same Magneto output",
+    "n": 5,
+    "ok": true
+   },
+   {
+    "study": "mcdermott",
+    "check": "A1: Magneto output equals the T=0 reference's (cache hits 0)",
+    "n": 2,
+    "ok": true
+   },
+   {
+    "study": "mcdermott",
+    "check": "A2: Magneto output equals the T=0 reference's (cache hits 1)",
+    "n": 2,
+    "ok": true
+   },
+   {
+    "study": "mcdermott",
+    "check": "A3: Magneto output equals the T=0 reference's (cache hits 1)",
+    "n": 2,
+    "ok": true
+   },
+   {
+    "study": "mcdermott",
+    "check": "A4: Magneto output equals the T=0 reference's (cache hits 1)",
+    "n": 2,
+    "ok": true
+   },
+   {
+    "study": "mcdermott",
+    "check": "A5: Magneto output equals the T=0 reference's (cache hits 1)",
+    "n": 2,
+    "ok": true
+   },
+   {
+    "study": "mcdermott",
+    "check": "A6: Magneto output equals the T=0 reference's (cache hits 1)",
+    "n": 2,
+    "ok": true
+   },
+   {
+    "study": "wang",
+    "check": "same tool seed t=1: same Magneto output",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "wang",
+    "check": "same tool seed t=2: same Magneto output",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "wang",
+    "check": "same tool seed t=3: same Magneto output",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "wang",
+    "check": "same tool seed t=4: same Magneto output",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "wang",
+    "check": "same agent seed a=1: first agent call bitwise equal",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "wang",
+    "check": "same agent seed a=2: first agent call bitwise equal",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "wang",
+    "check": "same agent seed a=3: first agent call bitwise equal",
+    "n": 4,
+    "ok": true
+   },
+   {
+    "study": "wang",
+    "check": "same agent seed a=4: first agent call bitwise equal",
+    "n": 4,
+    "ok": true
+   }
+  ]
+ },
+ "grid_studies": [
+  "clark",
+  "mcdermott",
+  "wang"
+ ],
+ "c2_info": {
+  "clark": {
+   "n_grid_runs": 16,
+   "complete_grid": true,
+   "pairs": {
+    "B": 72,
+    "A": 24,
+    "T": 24
+   },
+   "n_T": 8,
+   "n_A": 8,
+   "n_Qp": 6,
+   "n_Q": 6
+  },
+  "mcdermott": {
+   "n_grid_runs": 16,
+   "complete_grid": true,
+   "pairs": {
+    "B": 72,
+    "A": 24,
+    "T": 24
+   },
+   "n_T": 6,
+   "n_A": 6,
+   "n_Qp": 0,
+   "n_Q": 0
+  },
+  "wang": {
+   "n_grid_runs": 16,
+   "complete_grid": true,
+   "pairs": {
+    "B": 72,
+    "A": 24,
+    "T": 24
+   },
+   "n_T": 0,
+   "n_A": 0,
+   "n_Qp": 0,
+   "n_Q": 0
+  }
+ },
+ "pooled_studies": [
+  "clark",
+  "mcdermott",
+  "wang"
+ ],
+ "c3_tests": {
+  "hard_vs_easy:D_D": {
+   "diff": 0.2640046296296296,
+   "ratio": 5.162408759124087,
+   "p": 9.999000099990002e-05,
+   "n_true": 24,
+   "n_false": 36,
+   "mean_true": 0.32743055555555556,
+   "mean_false": 0.06342592592592593
+  },
+  "hard_vs_easy:D_off_Z": {
+   "diff": 0.31076388888888884,
+   "ratio": 5.475,
+   "p": 0.00019998000199980003,
+   "n_true": 24,
+   "n_false": 36,
+   "mean_true": 0.3802083333333333,
+   "mean_false": 0.06944444444444445
+  },
+  "not_easy_vs_easy:D_D": {
+   "diff": 0.27101851851851855,
+   "ratio": 5.272992700729928,
+   "p": 9.999000099990002e-05,
+   "n_true": 30,
+   "n_false": 36,
+   "mean_true": 0.3344444444444445,
+   "mean_false": 0.06342592592592593
+  },
+  "not_easy_vs_easy:D_off_Z": {
+   "diff": 0.3076388888888889,
+   "ratio": 5.43,
+   "p": 9.999000099990002e-05,
+   "n_true": 30,
+   "n_false": 36,
+   "mean_true": 0.3770833333333333,
+   "mean_false": 0.06944444444444445
+  }
+ },
+ "c3_e1": {
+  "n_columns": 10,
+  "spearman_rho": 0.3615919554296382,
+  "spearman_p": 0.30457690414157373,
+  "e1_flagged_unstable_in_e4": 3,
+  "e1_flagged_present": 3
+ },
+ "rules": [
+  {
+   "rule": 1,
+   "text": "pooled D_B < 0.03: stage 2 moves to krug and wang, and Q becomes T=1.0, top_p 0.95",
+   "status": "does not fire",
+   "provisional": false,
+   "value": {
+    "estimate": 0.1955,
+    "ci": [
+     0.1211,
+     0.2767
+    ]
+   },
+   "basis": "pooled over clark, mcdermott, wang (3 complete grids)"
+  },
+  {
+   "rule": 2,
+   "text": "tool-dominated, D_A/D_B < 0.5: A arm on mcdermott first; value-matching block earlier",
+   "status": "does not fire",
+   "provisional": false,
+   "value": {
+    "estimate": 0.8105,
+    "ci": [
+     0.5062,
+     1.1485
+    ]
+   },
+   "basis": "pooled over clark, mcdermott, wang (3 complete grids)"
+  },
+  {
+   "rule": 3,
+   "text": "agent-dominated, D_T/D_B < 0.5: T arm on mcdermott first; add the Q arm",
+   "status": "does not fire",
+   "provisional": false,
+   "value": {
+    "estimate": 0.9623,
+    "ci": [
+     0.6958,
+     1.2294
+    ]
+   },
+   "basis": "pooled over clark, mcdermott, wang (3 complete grids)"
+  },
+  {
+   "rule": 4,
+   "text": "a study with >= 2 timeouts or truncations: stop its grid, give the time to wang",
+   "status": "does not fire",
+   "provisional": false,
+   "value": {},
+   "basis": "per study"
+  },
+  {
+   "rule": 5,
+   "text": "every clark P run bitwise equal to Z: mcdermott's P block runs only row x3",
+   "status": "does not fire",
+   "provisional": false,
+   "value": "2/6 bitwise equal",
+   "basis": "per study"
+  },
+  {
+   "rule": "9.5",
+   "text": "clark D_Qp or D_Q < 0.1: run that setting 6 times on mcdermott or wang",
+   "status": "does not fire",
+   "provisional": false,
+   "value": {
+    "D_Qp": 0.2292,
+    "D_Q": 0.1833
+   },
+   "basis": "clark"
+  }
+ ],
+ "predictions": [
+  {
+   "id": "P1",
+   "prediction": "clark Z1 and Z2 bitwise equal",
+   "observed": true,
+   "verdict": "held"
+  },
+  {
+   "id": "P2 clark",
+   "prediction": "D_B in [0.05, 0.25]",
+   "observed": "0.292",
+   "verdict": "not held"
+  },
+  {
+   "id": "P2 clark",
+   "prediction": "25%-50% of columns deviate from Z at least once",
+   "observed": "0.562",
+   "verdict": "not held"
+  },
+  {
+   "id": "P2 clark",
+   "prediction": "mean top-1 within 1 column of Z; run sd <= 1",
+   "observed": "-0.688, sd 0.946",
+   "verdict": "held"
+  },
+  {
+   "id": "P2 clark",
+   "prediction": "Fleiss kappa >= 0.75",
+   "observed": "0.716",
+   "verdict": "not held"
+  },
+  {
+   "id": "P2 mcdermott",
+   "prediction": "D_B in [0.12, 0.3]",
+   "observed": "0.198",
+   "verdict": "held"
+  },
+  {
+   "id": "P2 mcdermott",
+   "prediction": "25%-50% of columns deviate from Z at least once",
+   "observed": "0.500",
+   "verdict": "held"
+  },
+  {
+   "id": "P2 mcdermott",
+   "prediction": "mean top-1 within 1 column of Z; run sd <= 1",
+   "observed": "-0.125, sd 0.806",
+   "verdict": "held"
+  },
+  {
+   "id": "P2 mcdermott",
+   "prediction": "Fleiss kappa >= 0.75",
+   "observed": "0.789",
+   "verdict": "held"
+  },
+  {
+   "id": "P2 wang",
+   "prediction": "D_B in [0.12, 0.3]",
+   "observed": "0.139",
+   "verdict": "held"
+  },
+  {
+   "id": "P2 wang",
+   "prediction": "25%-50% of columns deviate from Z at least once",
+   "observed": "0.357",
+   "verdict": "held"
+  },
+  {
+   "id": "P2 wang",
+   "prediction": "mean top-1 within 1 column of Z; run sd <= 1",
+   "observed": "0.062, sd 0.574",
+   "verdict": "held"
+  },
+  {
+   "id": "P2 wang",
+   "prediction": "Fleiss kappa >= 0.75",
+   "observed": "0.868",
+   "verdict": "held"
+  },
+  {
+   "id": "P3",
+   "prediction": ">= 95% of runs start with match_schema",
+   "observed": "1.000",
+   "verdict": "held"
+  },
+  {
+   "id": "P3",
+   "prediction": ">= 80% of diverging grid pairs diverge before step 3",
+   "observed": "1.000",
+   "verdict": "held"
+  },
+  {
+   "id": "P3",
+   "prediction": "<= 10% of grid pairs have identical trajectories",
+   "observed": "0.000",
+   "verdict": "held"
+  },
+  {
+   "id": "P3",
+   "prediction": "clark: 10%-50% of grid pairs have the same final mapping",
+   "observed": "0.025",
+   "verdict": "not held"
+  },
+  {
+   "id": "P4",
+   "prediction": "change rate of hard columns >= 2x Magneto-top-1 columns",
+   "observed": "ratio 5.47, p 0.000",
+   "verdict": "held"
+  },
+  {
+   "id": "P4",
+   "prediction": ">= 2 of E1's 3 unstable clark columns also unstable",
+   "observed": "3/3",
+   "verdict": "held"
+  },
+  {
+   "id": "P5",
+   "prediction": "D_A >= 0.25 D_B and D_T >= 0.25 D_B",
+   "observed": "D_A/D_B 0.811, D_T/D_B 0.962",
+   "verdict": "held"
+  },
+  {
+   "id": "P5",
+   "prediction": "D_T >= D_A (tools at least as much as the agent)",
+   "observed": "D_T 0.188, D_A 0.159",
+   "verdict": "held"
+  },
+  {
+   "id": "P5",
+   "prediction": "small interaction: D_B <= D_A + D_T",
+   "observed": "0.196 vs 0.347",
+   "verdict": "held"
+  },
+  {
+   "id": "P6",
+   "prediction": "agent greedy (T arm) leaves >= 0.5 D_B",
+   "observed": "0.804",
+   "verdict": "held"
+  },
+  {
+   "id": "P6",
+   "prediction": "tools greedy (A arm) leaves <= 0.7 D_B",
+   "observed": "0.857",
+   "verdict": "not held"
+  },
+  {
+   "id": "P7",
+   "prediction": "P-hash: 2/2 bitwise equal to Z",
+   "observed": "2/2",
+   "verdict": "held"
+  },
+  {
+   "id": "P7",
+   "prediction": "row order: final mapping changes in <= 1 of 3",
+   "observed": "3/3",
+   "verdict": "not held"
+  },
+  {
+   "id": "P7",
+   "prediction": "prompt variant: top-1 within 1 of Z",
+   "observed": 0,
+   "verdict": "held"
+  },
+  {
+   "id": "P8",
+   "prediction": "<= 10% of runs without a final table",
+   "observed": "0.000",
+   "verdict": "held"
+  },
+  {
+   "id": "P8",
+   "prediction": "0 timeouts on clark and mcdermott; <= 1 on the third study",
+   "observed": "{}",
+   "verdict": "held"
+  },
+  {
+   "id": "P9",
+   "prediction": "10%-40% of final-table runs have a claim/state mismatch",
+   "observed": "needs the E7 claims check",
+   "verdict": "pending"
+  },
+  {
+   "id": "P10",
+   "prediction": "clark sampled runs take 24-30 min",
+   "observed": "median 27.0 min",
+   "verdict": "held"
+  },
+  {
+   "id": "P10",
+   "prediction": "mcdermott sampled runs take 27-36 min",
+   "observed": "median 35.0 min",
+   "verdict": "held"
+  },
+  {
+   "id": "P10",
+   "prediction": "huang sampled runs take 35-50 min",
+   "observed": "median 62.2 min",
+   "verdict": "not held"
+  },
+  {
+   "id": "P10",
+   "prediction": "tool LLM >= 60% of a run",
+   "observed": "0.705",
+   "verdict": "held"
+  },
+  {
+   "id": "S2.1",
+   "prediction": "tail sampling is the main cause: Qp (T=1.0, top_p 0.95) brings clark's D below 0.15",
+   "observed": "D_Qp 0.229 [0.062, 0.418]; grid D_B 0.292 [0.125, 0.500]",
+   "verdict": "not held"
+  },
+  {
+   "id": "S2.2",
+   "prediction": "chaos: Q (T=0.6, top_p 0.95) keeps clark's D >= 0.15",
+   "observed": "D_Q 0.183 [0.048, 0.346]",
+   "verdict": "held"
+  },
+  {
+   "id": "S2.3",
+   "prediction": "the 3 fragile clark columns (moved by a T=0 perturbation) still vary across Q runs",
+   "observed": "3/3 vary (Histologic_Type, Path_Stage_Reg_Lymph_Nodes_pN, Tumor_Site)",
+   "verdict": "held"
+  },
+  {
+   "id": "S2.4",
+   "prediction": "mcdermott agent greedy (T arm): D in [0.18, 0.22]",
+   "observed": "0.164 [0.045, 0.311]",
+   "verdict": "not held"
+  },
+  {
+   "id": "P6 mcdermott T",
+   "prediction": "agent greedy (T arm) leaves >= 0.5 D_B",
+   "observed": "0.828 [0.304, 1.543]",
+   "verdict": "held"
+  },
+  {
+   "id": "P6 mcdermott A",
+   "prediction": "tools greedy (A arm) leaves <= 0.7 D_B",
+   "observed": "0.828 [0.305, 1.580]",
+   "verdict": "not held"
+  },
+  {
+   "id": "P7 mcdermott",
+   "prediction": "row order: final mapping changes in <= 1 of 3",
+   "observed": "3/3 changed; first difference is a tool result for the same call in 3/3 (rank_schema_matches 2, match_schema 1)",
+   "verdict": "not held"
+  },
+  {
+   "id": "P7 wang",
+   "prediction": "row order: final mapping changes in <= 1 of 3",
+   "observed": "3/3 changed; first difference is a tool result for the same call in 3/3 (rank_schema_matches 3)",
+   "verdict": "not held"
+  }
+ ],
+ "n_vm_runs": 8,
+ "vm_tool_errors": [
+  {
+   "step": "clark:V1",
+   "errors": "rank_value_matches ValueError x1"
+  },
+  {
+   "step": "clark:V2",
+   "errors": "rank_value_matches ValidationError x1; rank_value_matches ValueError x1"
+  },
+  {
+   "step": "clark:V5",
+   "errors": "rank_value_matches ValueError x1"
+  }
+ ]
+}

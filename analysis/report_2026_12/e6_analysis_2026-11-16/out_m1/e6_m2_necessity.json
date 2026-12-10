@@ -1,0 +1,656 @@
+{
+ "note": "EXPLORATORY: written after the M1 results were seen; not pre-registered.",
+ "N1": {
+  "columns": 145,
+  "reranked": 27,
+  "auc_low_score_predicts_rerank": 0.9308,
+  "auc_small_gap_predicts_rerank": 0.7425,
+  "by_score_band": [
+   {
+    "band": "[0.0, 0.5)",
+    "columns": 15,
+    "reranked": 14,
+    "rerank_rate": 0.9333,
+    "magneto_errors": 14,
+    "magneto_error_rate": 0.9333
+   },
+   {
+    "band": "[0.5, 0.8)",
+    "columns": 23,
+    "reranked": 9,
+    "rerank_rate": 0.3913,
+    "magneto_errors": 5,
+    "magneto_error_rate": 0.2174
+   },
+   {
+    "band": "[0.8, 0.9)",
+    "columns": 26,
+    "reranked": 3,
+    "rerank_rate": 0.1154,
+    "magneto_errors": 7,
+    "magneto_error_rate": 0.2692
+   },
+   {
+    "band": "[0.9, 1.0]",
+    "columns": 81,
+    "reranked": 1,
+    "rerank_rate": 0.0123,
+    "magneto_errors": 5,
+    "magneto_error_rate": 0.0617
+   }
+  ],
+  "magneto_errors": {
+   "n": 31,
+   "reranked": 21,
+   "median_score_reranked": 0.45,
+   "median_score_not_reranked": 0.88,
+   "not_reranked_scores": [
+    0.15,
+    0.82,
+    0.85,
+    0.85,
+    0.88,
+    0.88,
+    0.9,
+    0.9,
+    0.92,
+    0.92
+   ],
+   "reranked_scores": [
+    0.05,
+    0.1,
+    0.1,
+    0.15,
+    0.2,
+    0.2,
+    0.3,
+    0.35,
+    0.4,
+    0.4,
+    0.45,
+    0.45,
+    0.45,
+    0.55,
+    0.55,
+    0.55,
+    0.6,
+    0.72,
+    0.85,
+    0.88,
+    0.95
+   ]
+  },
+  "magneto_correct": {
+   "n": 114,
+   "reranked": 6,
+   "median_score": 0.92
+  }
+ },
+ "N2": {
+  "per_study": [
+   {
+    "study": "cao",
+    "annotated": 29,
+    "agent": 28,
+    "magneto": 26
+   },
+   {
+    "study": "clark",
+    "annotated": 14,
+    "agent": 12,
+    "magneto": 10
+   },
+   {
+    "study": "gillette",
+    "annotated": 15,
+    "agent": 13,
+    "magneto": 12
+   },
+   {
+    "study": "huang",
+    "annotated": 21,
+    "agent": 15,
+    "magneto": 14
+   },
+   {
+    "study": "krug",
+    "annotated": 5,
+    "agent": 4,
+    "magneto": 4
+   },
+   {
+    "study": "mcdermott",
+    "annotated": 14,
+    "agent": 9,
+    "magneto": 8
+   },
+   {
+    "study": "satpathy",
+    "annotated": 12,
+    "agent": 10,
+    "magneto": 10
+   },
+   {
+    "study": "vasaikar",
+    "annotated": 15,
+    "agent": 14,
+    "magneto": 12
+   },
+   {
+    "study": "wang",
+    "annotated": 20,
+    "agent": 19,
+    "magneto": 18
+   }
+  ],
+  "better": 7,
+  "equal": 2,
+  "worse": 0,
+  "study_sign_test_p": 0.0156
+ },
+ "N3": {
+  "grid4": {
+   "magneto_errors": 19,
+   "reranked": 18,
+   "reranked_magneto_errors": 14,
+   "precision_for_magneto_errors": 0.7778,
+   "recall_of_magneto_errors": 0.7368,
+   "reranked_with_gold_in_candidates": 9,
+   "reranked_correct_when_gold_in_candidates": 9,
+   "reranked_correct_when_gold_not_in_candidates": 0
+  },
+  "new5": {
+   "magneto_errors": 12,
+   "reranked": 9,
+   "reranked_magneto_errors": 7,
+   "precision_for_magneto_errors": 0.7778,
+   "recall_of_magneto_errors": 0.5833,
+   "reranked_with_gold_in_candidates": 7,
+   "reranked_correct_when_gold_in_candidates": 7,
+   "reranked_correct_when_gold_not_in_candidates": 0
+  },
+  "all9": {
+   "magneto_errors": 31,
+   "reranked": 27,
+   "reranked_magneto_errors": 21,
+   "precision_for_magneto_errors": 0.7778,
+   "recall_of_magneto_errors": 0.6774,
+   "reranked_with_gold_in_candidates": 16,
+   "reranked_correct_when_gold_in_candidates": 16,
+   "reranked_correct_when_gold_not_in_candidates": 0
+  }
+ },
+ "N4": {
+  "cao": {
+   "annotated": 29,
+   "agent_t0": 28,
+   "errors": [
+    {
+     "source_column": "tumor_site",
+     "reranked": true,
+     "gold_retrieval_rank_k20": null,
+     "e2_sampled_magneto_correct_share": 0.0,
+     "e2_sampled_answers": "tumor_code_id:3; percent_tumor_nuclei:1"
+    }
+   ],
+   "errors_gold_in_retrieval_top10": 0,
+   "errors_ever_right_in_e2_sampled_magneto": 0,
+   "e2_magneto_t0_correct": 26,
+   "e2_magneto_sampled_expected_correct": 26.0
+  },
+  "vasaikar": {
+   "annotated": 15,
+   "agent_t0": 14,
+   "errors": [
+    {
+     "source_column": "Tumor.Status",
+     "reranked": true,
+     "gold_retrieval_rank_k20": 20,
+     "e2_sampled_magneto_correct_share": 0.0,
+     "e2_sampled_answers": "history_of_tumor:4"
+    }
+   ],
+   "errors_gold_in_retrieval_top10": 0,
+   "errors_ever_right_in_e2_sampled_magneto": 0,
+   "e2_magneto_t0_correct": 12,
+   "e2_magneto_sampled_expected_correct": 12.0
+  },
+  "krug": {
+   "annotated": 5,
+   "agent_t0": 4,
+   "errors": [
+    {
+     "source_column": "Ischemia.Time.in.Minutes",
+     "reranked": false,
+     "gold_retrieval_rank_k20": null,
+     "e2_sampled_magneto_correct_share": 0.0,
+     "e2_sampled_answers": "time_between_waking_and_first_smoke:4"
+    }
+   ],
+   "errors_gold_in_retrieval_top10": 0,
+   "errors_ever_right_in_e2_sampled_magneto": 0,
+   "e2_magneto_t0_correct": 4,
+   "e2_magneto_sampled_expected_correct": 4.0
+  },
+  "gillette": {
+   "annotated": 15,
+   "agent_t0": 13,
+   "errors": [
+    {
+     "source_column": "Type",
+     "reranked": false,
+     "gold_retrieval_rank_k20": 8,
+     "e2_sampled_magneto_correct_share": 0.0,
+     "e2_sampled_answers": "type:4"
+    },
+    {
+     "source_column": "Weight.kg",
+     "reranked": false,
+     "gold_retrieval_rank_k20": 3,
+     "e2_sampled_magneto_correct_share": 0.0,
+     "e2_sampled_answers": "current_weight:4"
+    }
+   ],
+   "errors_gold_in_retrieval_top10": 2,
+   "errors_ever_right_in_e2_sampled_magneto": 0,
+   "e2_magneto_t0_correct": 12,
+   "e2_magneto_sampled_expected_correct": 12.0
+  },
+  "satpathy": {
+   "annotated": 12,
+   "agent_t0": 10,
+   "errors": [
+    {
+     "source_column": "Type",
+     "reranked": false,
+     "gold_retrieval_rank_k20": 8,
+     "e2_sampled_magneto_correct_share": 0.0,
+     "e2_sampled_answers": "type:4"
+    },
+    {
+     "source_column": "Stage",
+     "reranked": false,
+     "gold_retrieval_rank_k20": 3,
+     "e2_sampled_magneto_correct_share": 0.0,
+     "e2_sampled_answers": "iss_stage:4"
+    }
+   ],
+   "errors_gold_in_retrieval_top10": 2,
+   "errors_ever_right_in_e2_sampled_magneto": 0,
+   "e2_magneto_t0_correct": 10,
+   "e2_magneto_sampled_expected_correct": 10.0
+  },
+  "m2_planned": {
+   "annotated": 49,
+   "agent_t0": 46,
+   "errors_gold_in_retrieval_top10": 0,
+   "errors_ever_right_in_e2_sampled_magneto": 0,
+   "e2_magneto_t0_correct": 42,
+   "errors": 3,
+   "e2_magneto_sampled_expected_correct": 42.0
+  },
+  "gillette_satpathy": {
+   "annotated": 27,
+   "agent_t0": 23,
+   "errors_gold_in_retrieval_top10": 4,
+   "errors_ever_right_in_e2_sampled_magneto": 0,
+   "e2_magneto_t0_correct": 22,
+   "errors": 4,
+   "e2_magneto_sampled_expected_correct": 22.0
+  },
+  "new5": {
+   "annotated": 76,
+   "agent_t0": 69,
+   "errors_gold_in_retrieval_top10": 4,
+   "errors_ever_right_in_e2_sampled_magneto": 0,
+   "e2_magneto_t0_correct": 64,
+   "errors": 7,
+   "e2_magneto_sampled_expected_correct": 64.0
+  }
+ },
+ "N5": {
+  "clark": {
+   "annotated": 14,
+   "magneto_D": 0.1684,
+   "columns_with_D_gt_0": 6
+  },
+  "huang": {
+   "annotated": 21,
+   "magneto_D": 0.0873,
+   "columns_with_D_gt_0": 3
+  },
+  "mcdermott": {
+   "annotated": 14,
+   "magneto_D": 0.0,
+   "columns_with_D_gt_0": 0
+  },
+  "wang": {
+   "annotated": 20,
+   "magneto_D": 0.0607,
+   "columns_with_D_gt_0": 3
+  },
+  "cao": {
+   "annotated": 29,
+   "magneto_D": 0.0345,
+   "columns_with_D_gt_0": 2
+  },
+  "vasaikar": {
+   "annotated": 15,
+   "magneto_D": 0.0333,
+   "columns_with_D_gt_0": 1
+  },
+  "krug": {
+   "annotated": 5,
+   "magneto_D": 0.1,
+   "columns_with_D_gt_0": 1
+  },
+  "gillette": {
+   "annotated": 15,
+   "magneto_D": 0.1,
+   "columns_with_D_gt_0": 3
+  },
+  "satpathy": {
+   "annotated": 12,
+   "magneto_D": 0.0833,
+   "columns_with_D_gt_0": 2
+  },
+  "dou": {
+   "annotated": 20,
+   "magneto_D": 0.1667,
+   "columns_with_D_gt_0": 6
+  }
+ },
+ "N6": {
+  "clark": {
+   "pairs": 72,
+   "columns": 16,
+   "annotated": {
+    "mean": 0.251,
+    "sd_across_pairs": 0.0974,
+    "min": 0.0714,
+    "max": 0.4286
+   },
+   "unannotated": {
+    "mean": 0.5764,
+    "sd_across_pairs": 0.3425,
+    "min": 0.0,
+    "max": 1.0
+   },
+   "all": {
+    "mean": 0.2917,
+    "sd_across_pairs": 0.0995,
+    "min": 0.0625,
+    "max": 0.5
+   }
+  },
+  "huang": {
+   "pairs": 1,
+   "columns": 37,
+   "annotated": {
+    "mean": 0.0952,
+    "sd_across_pairs": null,
+    "min": 0.0952,
+    "max": 0.0952
+   },
+   "unannotated": {
+    "mean": 0.125,
+    "sd_across_pairs": null,
+    "min": 0.125,
+    "max": 0.125
+   },
+   "all": {
+    "mean": 0.1081,
+    "sd_across_pairs": null,
+    "min": 0.1081,
+    "max": 0.1081
+   }
+  },
+  "mcdermott": {
+   "pairs": 72,
+   "columns": 22,
+   "annotated": {
+    "mean": 0.1091,
+    "sd_across_pairs": 0.0587,
+    "min": 0.0,
+    "max": 0.2143
+   },
+   "unannotated": {
+    "mean": 0.3524,
+    "sd_across_pairs": 0.1349,
+    "min": 0.125,
+    "max": 0.625
+   },
+   "all": {
+    "mean": 0.1976,
+    "sd_across_pairs": 0.0616,
+    "min": 0.0909,
+    "max": 0.3636
+   }
+  },
+  "wang": {
+   "pairs": 72,
+   "columns": 28,
+   "annotated": {
+    "mean": 0.0868,
+    "sd_across_pairs": 0.0517,
+    "min": 0.0,
+    "max": 0.2
+   },
+   "unannotated": {
+    "mean": 0.2691,
+    "sd_across_pairs": 0.1235,
+    "min": 0.0,
+    "max": 0.5
+   },
+   "all": {
+    "mean": 0.1389,
+    "sd_across_pairs": 0.05,
+    "min": 0.0357,
+    "max": 0.25
+   }
+  },
+  "grid_pooled": {
+   "all": 0.1955,
+   "annotated": 0.1412,
+   "unannotated": 0.3403
+  }
+ },
+ "N7": {
+  "grid_D_annotated": 0.1412,
+  "grid_D_unannotated": 0.3403,
+  "studies": {
+   "cao": {
+    "columns": 39,
+    "annotated": 29,
+    "unannotated_share": 0.2564,
+    "implied_raw_D_if_grid_per_type_D": 0.1923
+   },
+   "vasaikar": {
+    "columns": 45,
+    "annotated": 15,
+    "unannotated_share": 0.6667,
+    "implied_raw_D_if_grid_per_type_D": 0.2739
+   },
+   "krug": {
+    "columns": 54,
+    "annotated": 5,
+    "unannotated_share": 0.9074,
+    "implied_raw_D_if_grid_per_type_D": 0.3219
+   },
+   "gillette": {
+    "columns": 67,
+    "annotated": 15,
+    "unannotated_share": 0.7761,
+    "implied_raw_D_if_grid_per_type_D": 0.2957
+   },
+   "satpathy": {
+    "columns": 82,
+    "annotated": 12,
+    "unannotated_share": 0.8537,
+    "implied_raw_D_if_grid_per_type_D": 0.3112
+   },
+   "clark": {
+    "columns": 16,
+    "annotated": 14,
+    "unannotated_share": 0.125,
+    "implied_raw_D_if_grid_per_type_D": 0.1661
+   },
+   "huang": {
+    "columns": 37,
+    "annotated": 21,
+    "unannotated_share": 0.4324,
+    "implied_raw_D_if_grid_per_type_D": 0.2273
+   },
+   "mcdermott": {
+    "columns": 22,
+    "annotated": 14,
+    "unannotated_share": 0.3636,
+    "implied_raw_D_if_grid_per_type_D": 0.2136
+   },
+   "wang": {
+    "columns": 28,
+    "annotated": 20,
+    "unannotated_share": 0.2857,
+    "implied_raw_D_if_grid_per_type_D": 0.1981
+   }
+  }
+ },
+ "N8": {
+  "clark": {
+   "sampled_runs": 16,
+   "t0_wrong": 2,
+   "t0_right": 12,
+   "t0_wrong_cols_sampled_right_share": 0.0,
+   "t0_wrong_cols_sampled_right_sum": 0.0,
+   "t0_right_cols_sampled_wrong_sum": 0.6875,
+   "t0_right_cols_ever_wrong": 3,
+   "t0_wrong_cols_ever_right": 0,
+   "net_sampled_minus_t0": -0.6875
+  },
+  "huang": {
+   "sampled_runs": 2,
+   "t0_wrong": 6,
+   "t0_right": 15,
+   "t0_wrong_cols_sampled_right_share": 0.1667,
+   "t0_wrong_cols_sampled_right_sum": 1.0,
+   "t0_right_cols_sampled_wrong_sum": 1.5,
+   "t0_right_cols_ever_wrong": 2,
+   "t0_wrong_cols_ever_right": 1,
+   "net_sampled_minus_t0": -0.5
+  },
+  "mcdermott": {
+   "sampled_runs": 16,
+   "t0_wrong": 5,
+   "t0_right": 9,
+   "t0_wrong_cols_sampled_right_share": 0.125,
+   "t0_wrong_cols_sampled_right_sum": 0.625,
+   "t0_right_cols_sampled_wrong_sum": 0.75,
+   "t0_right_cols_ever_wrong": 1,
+   "t0_wrong_cols_ever_right": 3,
+   "net_sampled_minus_t0": -0.125
+  },
+  "wang": {
+   "sampled_runs": 16,
+   "t0_wrong": 1,
+   "t0_right": 19,
+   "t0_wrong_cols_sampled_right_share": 0.1875,
+   "t0_wrong_cols_sampled_right_sum": 0.1875,
+   "t0_right_cols_sampled_wrong_sum": 0.125,
+   "t0_right_cols_ever_wrong": 2,
+   "t0_wrong_cols_ever_right": 1,
+   "net_sampled_minus_t0": 0.0625
+  }
+ },
+ "N9": {
+  "annotated": 20,
+  "magneto_t0_correct": 11,
+  "magneto_errors": 9,
+  "errors_gold_in_retrieval_top5": 4,
+  "errors_gold_in_retrieval_top8": 5,
+  "errors_gold_in_retrieval_top20": 5,
+  "expected_fixes_k5": 2.8122,
+  "expected_fixes_k8": 3.2035,
+  "expected_agent_correct": [
+   13.8122,
+   14.2035
+  ],
+  "errors": [
+   {
+    "source_column": "Clin_Stage_Dist_Mets-cM",
+    "magneto_t0_correct": false,
+    "score": 0.9,
+    "gold_retrieval_rank_k20": 3,
+    "p_rerank": 0.0123
+   },
+   {
+    "source_column": "Histologic_Grade_FIGO",
+    "magneto_t0_correct": false,
+    "score": 0.3,
+    "gold_retrieval_rank_k20": 4,
+    "p_rerank": 0.9333
+   },
+   {
+    "source_column": "Histologic_type",
+    "magneto_t0_correct": false,
+    "score": 0.4,
+    "gold_retrieval_rank_k20": 5,
+    "p_rerank": 0.9333
+   },
+   {
+    "source_column": "Path_Stage_Dist_Mets-pM",
+    "magneto_t0_correct": false,
+    "score": 0.45,
+    "gold_retrieval_rank_k20": null,
+    "p_rerank": 0.9333
+   },
+   {
+    "source_column": "Path_Stage_Primary_Tumor-pT",
+    "magneto_t0_correct": false,
+    "score": 0.15,
+    "gold_retrieval_rank_k20": null,
+    "p_rerank": 0.9333
+   },
+   {
+    "source_column": "Path_Stage_Reg_Lymph_Nodes-pN",
+    "magneto_t0_correct": false,
+    "score": 0.55,
+    "gold_retrieval_rank_k20": 7,
+    "p_rerank": 0.3913
+   },
+   {
+    "source_column": "Proteomics_Tumor_Normal",
+    "magneto_t0_correct": false,
+    "score": 0.15,
+    "gold_retrieval_rank_k20": null,
+    "p_rerank": 0.9333
+   },
+   {
+    "source_column": "Treatment_naive",
+    "magneto_t0_correct": false,
+    "score": 0.45,
+    "gold_retrieval_rank_k20": 2,
+    "p_rerank": 0.9333
+   },
+   {
+    "source_column": "Tumor_Site",
+    "magneto_t0_correct": false,
+    "score": 0.85,
+    "gold_retrieval_rank_k20": null,
+    "p_rerank": 0.1154
+   }
+  ],
+  "rerank_rate_by_band": {
+   "[0.0, 0.5)": 0.9333,
+   "[0.5, 0.8)": 0.3913,
+   "[0.8, 0.9)": 0.1154,
+   "[0.9, 1.0]": 0.0123
+  }
+ },
+ "checks": {
+  "N2 totals = 124 vs 114 over 145": true,
+  "N3 all9 reranked = 27, 16/16 right with gold in candidates, 0/11 without": true,
+  "N4 new5 agent = 69/76, Magneto T0 = 64": true,
+  "N6 grid pooled D_all = E4 D_B 0.1955": true,
+  "N6 pairs per grid study = 72": true
+ }
+}

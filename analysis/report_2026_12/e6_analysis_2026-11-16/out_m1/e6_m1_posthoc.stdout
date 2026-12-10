@@ -1,0 +1,136 @@
+{
+ "H1": {
+  "grid4": {
+   "annotated": 69,
+   "agent_t0": 55,
+   "magneto_first": 50,
+   "fixes": 5,
+   "breaks": 0,
+   "sign_test_p": 0.0625,
+   "studies_agent_ge_magneto": 4,
+   "studies": 4
+  },
+  "new5": {
+   "annotated": 76,
+   "agent_t0": 69,
+   "magneto_first": 64,
+   "fixes": 5,
+   "breaks": 0,
+   "sign_test_p": 0.0625,
+   "studies_agent_ge_magneto": 5,
+   "studies": 5
+  },
+  "all9": {
+   "annotated": 145,
+   "agent_t0": 124,
+   "magneto_first": 114,
+   "fixes": 10,
+   "breaks": 0,
+   "sign_test_p": 0.002,
+   "studies_agent_ge_magneto": 9,
+   "studies": 9
+  }
+ },
+ "H2": {
+  "grid4": {
+   "magneto_errors": 19,
+   "magneto_error_not_reranked": 5,
+   "magneto_error_reranked_fixed": 5,
+   "magneto_error_reranked_gold_not_in_candidates": 9,
+   "reranked_columns": 18,
+   "reranked_that_were_magneto_errors": 14,
+   "share_of_magneto_errors_reranked": 0.7368,
+   "fix_rate_when_reranked": 0.3571,
+   "final_errors": 14,
+   "final_errors_not_reranked": 5
+  },
+  "new5": {
+   "magneto_errors": 12,
+   "magneto_error_not_reranked": 5,
+   "magneto_error_reranked_fixed": 5,
+   "magneto_error_reranked_gold_not_in_candidates": 2,
+   "reranked_columns": 9,
+   "reranked_that_were_magneto_errors": 7,
+   "share_of_magneto_errors_reranked": 0.5833,
+   "fix_rate_when_reranked": 0.7143,
+   "final_errors": 7,
+   "final_errors_not_reranked": 5
+  },
+  "all9": {
+   "magneto_errors": 31,
+   "magneto_error_not_reranked": 10,
+   "magneto_error_reranked_fixed": 10,
+   "magneto_error_reranked_gold_not_in_candidates": 11,
+   "reranked_columns": 27,
+   "reranked_that_were_magneto_errors": 21,
+   "share_of_magneto_errors_reranked": 0.6774,
+   "fix_rate_when_reranked": 0.4762,
+   "final_errors": 21,
+   "final_errors_not_reranked": 10
+  }
+ },
+ "H3": {
+  "grid4": {
+   "n": 69,
+   "flagged": 18,
+   "errors": 14,
+   "tp": 9,
+   "precision": 0.5,
+   "recall": 0.6429
+  },
+  "new5": {
+   "n": 76,
+   "flagged": 9,
+   "errors": 7,
+   "tp": 2,
+   "precision": 0.2222,
+   "recall": 0.2857
+  },
+  "all9": {
+   "n": 145,
+   "flagged": 27,
+   "errors": 21,
+   "tp": 11,
+   "precision": 0.4074,
+   "recall": 0.5238
+  }
+ },
+ "H5": {
+  "not_reranked": {
+   "errors": 10,
+   "gold_in_retrieval_top10": 8,
+   "gold_in_retrieval_top20": 9,
+   "ranks": [
+    3,
+    16,
+    3,
+    4,
+    3,
+    null,
+    8,
+    3,
+    8,
+    3
+   ]
+  },
+  "reranked": {
+   "errors": 11,
+   "gold_in_retrieval_top10": 1,
+   "gold_in_retrieval_top20": 6,
+   "ranks": [
+    null,
+    null,
+    null,
+    null,
+    13,
+    17,
+    7,
+    15,
+    19,
+    null,
+    20
+   ]
+  }
+ }
+}
+checks: 8/8 ok

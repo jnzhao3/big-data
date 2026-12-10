@@ -1,0 +1,221 @@
+{
+ "table": [
+  {
+   "model": "qwen",
+   "condition": "first_pass_k2",
+   "studies": 10,
+   "annotated": 165,
+   "correct": 125,
+   "partial_runs": []
+  },
+  {
+   "model": "qwen",
+   "condition": "m6_k10",
+   "studies": 10,
+   "annotated": 165,
+   "correct": 137,
+   "partial_runs": []
+  },
+  {
+   "model": "qwen",
+   "condition": "agent_saved_writeback",
+   "studies": 1,
+   "annotated": 14,
+   "correct": 12,
+   "partial_runs": []
+  },
+  {
+   "model": "qwen",
+   "condition": "agent_saved_historical",
+   "studies": 10,
+   "annotated": 165,
+   "correct": 136,
+   "partial_runs": [
+    "dou"
+   ]
+  },
+  {
+   "model": "qwen",
+   "condition": "agent_claimed_historical",
+   "studies": 10,
+   "annotated": 165,
+   "correct": 124,
+   "partial_runs": [
+    "dou"
+   ]
+  },
+  {
+   "model": "codex",
+   "condition": "first_pass_k2",
+   "studies": 10,
+   "annotated": 165,
+   "correct": 125,
+   "partial_runs": []
+  },
+  {
+   "model": "codex",
+   "condition": "m6_k10",
+   "studies": 10,
+   "annotated": 165,
+   "correct": 148,
+   "partial_runs": []
+  },
+  {
+   "model": "codex",
+   "condition": "agent_saved_writeback",
+   "studies": 10,
+   "annotated": 165,
+   "correct": 155,
+   "partial_runs": []
+  },
+  {
+   "model": "codex",
+   "condition": "agent_saved_historical",
+   "studies": 9,
+   "annotated": 145,
+   "correct": 115,
+   "partial_runs": []
+  },
+  {
+   "model": "codex",
+   "condition": "agent_claimed_historical",
+   "studies": 9,
+   "annotated": 145,
+   "correct": 133,
+   "partial_runs": []
+  },
+  {
+   "model": "opus",
+   "condition": "first_pass_k2",
+   "studies": 10,
+   "annotated": 165,
+   "correct": 126,
+   "partial_runs": []
+  },
+  {
+   "model": "opus",
+   "condition": "m6_k10",
+   "studies": 10,
+   "annotated": 165,
+   "correct": 148,
+   "partial_runs": []
+  },
+  {
+   "model": "opus",
+   "condition": "agent_saved_writeback",
+   "studies": 10,
+   "annotated": 165,
+   "correct": 150,
+   "partial_runs": []
+  },
+  {
+   "model": "opus",
+   "condition": "agent_saved_historical",
+   "studies": 9,
+   "annotated": 145,
+   "correct": 123,
+   "partial_runs": []
+  },
+  {
+   "model": "opus",
+   "condition": "agent_claimed_historical",
+   "studies": 9,
+   "annotated": 145,
+   "correct": 132,
+   "partial_runs": []
+  }
+ ],
+ "fixes_and_breaks": [
+  {
+   "model": "qwen",
+   "from": "first_pass_k2",
+   "to": "agent_saved_writeback",
+   "paired_columns": 14,
+   "first_pass_correct": 10,
+   "after_correct": 12,
+   "wrong_to_right": 2,
+   "right_to_wrong": 0
+  },
+  {
+   "model": "qwen",
+   "from": "first_pass_k2",
+   "to": "agent_saved_historical",
+   "paired_columns": 165,
+   "first_pass_correct": 125,
+   "after_correct": 136,
+   "wrong_to_right": 11,
+   "right_to_wrong": 0
+  },
+  {
+   "model": "qwen",
+   "from": "first_pass_k2",
+   "to": "m6_k10",
+   "paired_columns": 165,
+   "first_pass_correct": 125,
+   "after_correct": 137,
+   "wrong_to_right": 14,
+   "right_to_wrong": 2
+  },
+  {
+   "model": "codex",
+   "from": "first_pass_k2",
+   "to": "agent_saved_writeback",
+   "paired_columns": 165,
+   "first_pass_correct": 125,
+   "after_correct": 155,
+   "wrong_to_right": 32,
+   "right_to_wrong": 2
+  },
+  {
+   "model": "codex",
+   "from": "first_pass_k2",
+   "to": "agent_saved_historical",
+   "paired_columns": 145,
+   "first_pass_correct": 113,
+   "after_correct": 115,
+   "wrong_to_right": 2,
+   "right_to_wrong": 0
+  },
+  {
+   "model": "codex",
+   "from": "first_pass_k2",
+   "to": "m6_k10",
+   "paired_columns": 165,
+   "first_pass_correct": 125,
+   "after_correct": 148,
+   "wrong_to_right": 24,
+   "right_to_wrong": 1
+  },
+  {
+   "model": "opus",
+   "from": "first_pass_k2",
+   "to": "agent_saved_writeback",
+   "paired_columns": 165,
+   "first_pass_correct": 126,
+   "after_correct": 150,
+   "wrong_to_right": 27,
+   "right_to_wrong": 3
+  },
+  {
+   "model": "opus",
+   "from": "first_pass_k2",
+   "to": "agent_saved_historical",
+   "paired_columns": 145,
+   "first_pass_correct": 114,
+   "after_correct": 123,
+   "wrong_to_right": 10,
+   "right_to_wrong": 1
+  },
+  {
+   "model": "opus",
+   "from": "first_pass_k2",
+   "to": "m6_k10",
+   "paired_columns": 165,
+   "first_pass_correct": 126,
+   "after_correct": 148,
+   "wrong_to_right": 23,
+   "right_to_wrong": 1
+  }
+ ],
+ "note": "Recomputed from run folders via three_model_per_column.csv, not from report.py output. Qwen's write-back agent exists only for Clark; hosted historical-flow runs cover 9 studies (no dou)."
+}

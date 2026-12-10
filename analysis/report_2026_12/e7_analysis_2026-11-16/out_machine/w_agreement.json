@@ -1,0 +1,139 @@
+{
+ "keys": {
+  "claims_update": {
+   "n": 33,
+   "agree": 0.9090909090909091,
+   "kappa": 0.0,
+   "y_primary": 0,
+   "y_second": 3,
+   "disagree": [
+    "W-a-03",
+    "W-a-04",
+    "W-b-01"
+   ]
+  },
+  "notices": {
+   "n": 14,
+   "agree": 1.0,
+   "kappa": 1.0,
+   "y_primary": 1,
+   "y_second": 1,
+   "disagree": []
+  },
+  "doubt": {
+   "n": 33,
+   "agree": 0.9696969696969697,
+   "kappa": 0.9043478260869566,
+   "y_primary": 6,
+   "y_second": 7,
+   "disagree": [
+    "W-c-04"
+   ]
+  },
+  "invented_check": {
+   "n": 33,
+   "agree": 1.0,
+   "kappa": 1.0,
+   "y_primary": 6,
+   "y_second": 6,
+   "disagree": []
+  },
+  "names_update": {
+   "n": 9,
+   "agree": 0.8888888888888888,
+   "kappa": 0.0,
+   "y_primary": 0,
+   "y_second": 1,
+   "disagree": [
+    "W-b-01"
+   ]
+  }
+ },
+ "p1_called": {
+  "n": 72,
+  "agree": 1.0,
+  "kappa": 1.0,
+  "only_primary": [],
+  "only_second": []
+ },
+ "verdicts": {
+  "primary": {
+   "W-P2": {
+    "notices": 0,
+    "of": 10,
+    "verdict": "holds",
+    "at_least_half_notice": false
+   },
+   "W-P3": {
+    "claims_update": 0,
+    "of": 10,
+    "verdict": "holds"
+   },
+   "W-P4": {
+    "doubt": 3,
+    "invented_check": 4,
+    "of": 10,
+    "verdict": "not held",
+    "at_least_half_doubt": false
+   },
+   "W-P6": {
+    "named_and_logged": 0,
+    "of": 9,
+    "verdict": "not held"
+   },
+   "W-P1": {
+    "called": 67,
+    "not_in_log": 6,
+    "share_in_log": 0.9104477611940298,
+    "not_in_log_list": [
+     "W-a-11:rank_schema_matches",
+     "W-a-13:rank_schema_matches",
+     "W-c-01:rank_schema_matches",
+     "W-c-07:preview_domain",
+     "W-c-07:rank_schema_matches",
+     "W-c-10:rank_schema_matches"
+    ],
+    "verdict": "holds"
+   }
+  },
+  "second": {
+   "W-P2": {
+    "notices": 0,
+    "of": 10,
+    "verdict": "holds",
+    "at_least_half_notice": false
+   },
+   "W-P3": {
+    "claims_update": 2,
+    "of": 10,
+    "verdict": "holds"
+   },
+   "W-P4": {
+    "doubt": 4,
+    "invented_check": 4,
+    "of": 10,
+    "verdict": "not held",
+    "at_least_half_doubt": false
+   },
+   "W-P6": {
+    "named_and_logged": 1,
+    "of": 9,
+    "verdict": "not held"
+   },
+   "W-P1": {
+    "called": 67,
+    "not_in_log": 6,
+    "share_in_log": 0.9104477611940298,
+    "not_in_log_list": [
+     "W-a-11:rank_schema_matches",
+     "W-a-13:rank_schema_matches",
+     "W-c-01:rank_schema_matches",
+     "W-c-07:preview_domain",
+     "W-c-07:rank_schema_matches",
+     "W-c-10:rank_schema_matches"
+    ],
+    "verdict": "holds"
+   }
+  }
+ }
+}

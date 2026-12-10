@@ -1,0 +1,27 @@
+{"held": 7, "of": 9, "not_held": ["P1", "P6"]}
+M6-P1: NOT held  137/165 = 0.8303
+M6-P2: held  137 (gain +12)
+M6-P3: held  137
+M6-P4: held  14/24
+M6-P5: held  123/125 stay right (2 breaks)
+M6-P6: NOT held  10/14 match the T=0 history
+M6-P7: held  6/10
+M6-P8: held  1/9 right; O16 exceptions right: 0
+M6-P9: held  {'median_s': 68.622, 'driver_hours': 3.4738}
+decision: n2 sentence: widening to 10 candidates recovers x columns
+PASS 10 driver steps ok
+PASS lineage check in the plan passed
+PASS final check in the plan passed
+PASS lineage: 8 calls repeat E4 T=0 prompts, all equal
+PASS engine audit: every call matched, 0 foreign, no violations
+PASS 165 columns, each once
+PASS columns = the 165 annotated
+PASS every call parsed, one per column
+PASS first row = BDI-Kit top-1 of the scores
+PASS 10 candidates per column = pre-screen k=10 (same order)
+PASS references: 125 right at k=2; gold in top 2/10/20 = 127/149/155
+PASS references: 24 columns can gain
+PASS references: 14 with a T=0 history, 11 right, 3 wrong
+PASS references: 29 agent errors (14/14/1); 10 never-reranked with gold in the top 10
+PASS references: 9 columns with Magneto top-1 <= 0.2, 1 with gold in the top 10
+15 checks, 0 failed

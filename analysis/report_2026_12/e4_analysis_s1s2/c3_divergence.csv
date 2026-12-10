@@ -1,0 +1,10 @@
+study,pair_type,n_pairs,identical_trajectory,same_final_mapping,n_action_divergent,first_action_step_median,first_action_before_step3,final_changed_given_divergent,types,differing_args,first_result_call_median
+clark,A,24,0.0,0.125,24,2.0,1.0,0.875,"{""different_tool"": 20, ""same_tools_different_args"": 4}","{""attributes"": 4, ""top_k"": 2}",2.0
+clark,B,72,0.0,0.0,72,2.0,1.0,1.0,"{""different_tool"": 58, ""same_tools_different_args"": 14}","{""attribute"": 2, ""attributes"": 14, ""top_k"": 8}",1.0
+clark,T,24,0.0,0.0,24,2.0,1.0,1.0,"{""different_tool"": 19, ""same_tools_different_args"": 5}","{""attributes"": 5, ""top_k"": 2}",1.0
+mcdermott,A,24,0.0,0.041666666666666664,24,2.0,1.0,0.9583333333333334,"{""same_tools_different_args"": 6, ""different_tool"": 18}","{""attributes"": 6, ""top_k"": 3}",2.0
+mcdermott,B,72,0.0,0.0,72,2.0,1.0,1.0,"{""different_tool"": 58, ""same_tools_different_args"": 14}","{""attributes"": 14, ""top_k"": 10}",1.0
+mcdermott,T,24,0.0,0.0,24,2.0,1.0,1.0,"{""different_tool"": 20, ""same_tools_different_args"": 4}","{""attributes"": 4, ""top_k"": 3}",1.0
+wang,A,24,0.0,0.041666666666666664,24,2.0,1.0,0.9583333333333334,"{""different_tool"": 19, ""same_tools_different_args"": 5}","{""attributes"": 5, ""top_k"": 3}",2.0
+wang,B,72,0.0,0.0,72,2.0,1.0,1.0,"{""same_tools_different_args"": 12, ""different_tool"": 60}","{""attributes"": 12, ""top_k"": 8}",1.0
+wang,T,24,0.0,0.0,24,2.0,1.0,1.0,"{""same_tools_different_args"": 4, ""different_tool"": 20}","{""attributes"": 4, ""top_k"": 3}",1.0

@@ -17,6 +17,13 @@ asked a question, only suggested a step, wrote a tool call as JSON text, or hit 
 waits for a human. The final mapping is the MCP server's last state snapshot (hbench.adapters.bdikit_agent);
 the agent's final text is kept as its claims (claims.md) for E7.
 
+--extra-turns FILE (E7): a JSON list of user messages, sent one by one in the same conversation once the task has
+its final table (never otherwise). The task's own requests are unchanged by it, so a run replayed from its cache
+reproduces the original run up to its final table and then continues. The outcome and claims.md stay the task's;
+the reply to the k-th extra message is claims.extra<k>.md, and the mapping (predictions.jsonl, the score) is the
+MCP state at the end, after the extra turns. An extra turn that fails stops the extra turns, and is recorded in
+the run_end event (extra_turns), not in the outcome.
+
 Usage (repo root, the harmonize env):
   python -s experiments/e3_agent/run_agent.py --study clark --task sm --temperature 0 --top-p 1 --seed 1
 Writes <raw root>/<run_id>/: events.driver.jsonl, events.mcp.<pid>.jsonl, predictions.jsonl, timing.json,
@@ -225,7 +232,11 @@ def parse_args(argv=None):
     ap.add_argument("--data-root", default=None)
     ap.add_argument("--no-lease", action="store_true", help=argparse.SUPPRESS)  # tests: no lease, no audit
     ap.add_argument("--allow-other-clients", action="store_true", help=argparse.SUPPRESS)
+    ap.add_argument("--extra-turns", default=None, metavar="FILE",
+                    help="JSON list of user messages sent after the task's final table (E7's check turns)")
     a = ap.parse_args(argv)
+    if a.extra_turns is not None:
+        a.extra_turns = read_extra_turns(a.extra_turns, ap)
     if a.seed not in (None, "per_replicate"):
         a.seed = int(a.seed)
     if a.row_order == "none":
@@ -312,6 +323,20 @@ def drop_block_ids(message_dicts: list[dict]) -> tuple[list[dict], int]:
     return out, n
 
 
+def read_extra_turns(path: str, ap: argparse.ArgumentParser) -> list[str]:
+    try:
+        turns = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        ap.error(f"--extra-turns must be a JSON list of non-empty strings ({path}: {e})")
+    if not (isinstance(turns, list) and turns and all(isinstance(t, str) and t.strip() for t in turns)):
+        ap.error(f"--extra-turns must be a JSON list of non-empty strings ({path})")
+    return turns
+
+
+def extra_turns_sha256(turns: list[str]) -> str:
+    return hashlib.sha256(json.dumps(turns, ensure_ascii=False).encode()).hexdigest()
+
+
 def tool_seed(a):
     """The tool LLM's base seed: --tool-seed, else the agent's --seed (so a run without it is unchanged)."""
     return a.seed if getattr(a, "tool_seed", None) is None else a.tool_seed
@@ -321,11 +346,15 @@ def build_condition(a, staged: dict | None = None) -> dict:
     tool_t = a.temperature if a.tool_temperature is None else a.tool_temperature
     tool_p = a.top_p if a.tool_top_p is None else a.tool_top_p
     staged = staged or {}
+    method = {"name": "bdikit_agent", "bdikit": "0.11.0", "task": a.task, "prompt_id": TASK_VERSION,
+              "prompt_variant": a.prompt_variant, "recursion_limit": a.recursion_limit, "max_followups": a.max_followups, "tool_output": "raw",
+              "history_clean": False, "history_thinking": a.history_thinking,
+              "content_block_ids": "dropped", "tool_call_ids": "renumbered", "mcp_server": "hbench.runlog.mcp_logged"}
+    extra = getattr(a, "extra_turns", None)
+    if extra:
+        method["extra_turns"] = {"n": len(extra), "sha256": extra_turns_sha256(extra)}
     return make_condition(
-        method={"name": "bdikit_agent", "bdikit": "0.11.0", "task": a.task, "prompt_id": TASK_VERSION,
-                "prompt_variant": a.prompt_variant, "recursion_limit": a.recursion_limit, "max_followups": a.max_followups, "tool_output": "raw",
-                "history_clean": False, "history_thinking": a.history_thinking,
-                "content_block_ids": "dropped", "tool_call_ids": "renumbered", "mcp_server": "hbench.runlog.mcp_logged"},
+        method=method,
         model={"name": a.model, "tool_llm": a.model},
         decoding={"temperature": a.temperature, "top_p": a.top_p, "seed": a.seed,
                   "tool_llm_temperature": tool_t, "tool_llm_top_p": tool_p, "tool_llm_seed": tool_seed(a)},
@@ -420,11 +449,12 @@ async def drive(a, log, prompt: str, task_msg: str, timing: dict) -> dict:
                 agent = create_react_agent(llm, tools, prompt=prompt, checkpointer=InMemorySaver())
                 config = {"configurable": {"thread_id": "1"}, "recursion_limit": a.recursion_limit,
                           "callbacks": [handler]}
-                message, result = task_msg, None
-                for turn in range(a.max_followups + 1):
+                async def play(turn: int, message: str, extra: int | None = None) -> dict:
+                    """One user turn: send the message, run the agent until it answers, log the turn's end."""
                     handler.turn = turn
-                    t0, info = time.perf_counter(), {"turn": turn, "user": message}
-                    log.emit("note", kind="user_turn", turn=turn, text=message)
+                    tag = {} if extra is None else {"extra": extra}
+                    t0, info = time.perf_counter(), {"turn": turn, **tag, "user": message}
+                    log.emit("note", kind="user_turn", turn=turn, text=message, **tag)
                     try:
                         result = await asyncio.wait_for(agent.ainvoke({"messages": message}, config),
                                                         timeout=a.turn_timeout)
@@ -447,6 +477,11 @@ async def drive(a, log, prompt: str, task_msg: str, timing: dict) -> dict:
                     log.emit("note", kind="turn_end", **info)
                     out["turns"].append(info)
                     out["final_text"], out["messages"] = text, messages_to_dict(msgs)
+                    return info
+
+                message = task_msg
+                for turn in range(a.max_followups + 1):
+                    info = await play(turn, message)
                     if info["end"] in ("turn_timeout", "agent_error"):
                         out["outcome"] = info["end"]
                         break
@@ -458,6 +493,17 @@ async def drive(a, log, prompt: str, task_msg: str, timing: dict) -> dict:
                         message = FOLLOWUP
                 else:
                     out["outcome"] = "recursion_limit" if out["turns"][-1]["end"] == "recursion_limit" else "no_final_table"
+                extra_turns = getattr(a, "extra_turns", None) or []
+                if extra_turns:
+                    out["task_final_text"] = out.get("final_text")
+                    out["extra_turns"] = {"sent": 0, "end": "skipped"}
+                    if out["outcome"] != "final_table":
+                        log.emit("note", kind="extra_turns_skipped", outcome=out["outcome"], n=len(extra_turns))
+                    for k, message in enumerate(extra_turns if out["outcome"] == "final_table" else [], 1):
+                        info = await play(len(out["turns"]), message, extra=k)
+                        out["extra_turns"] = {"sent": k, "end": info["end"]}
+                        if info["end"] != "answered":
+                            break
     finally:
         timing["agent_wall_s"] = round(time.perf_counter() - t_start, 3)
         errlog.close()
@@ -522,9 +568,12 @@ def main(argv=None) -> Path:
     cond = build_condition(a, staged)
     timing = {"t0_unix": time.time()}
     t0 = time.perf_counter()
+    extra_task = {"extra_turns": a.extra_turns} if a.extra_turns else {}
+    # the header keeps the sha256 of each prompt text: here, of the JSON list (= the condition's extra_turns.sha256)
+    extra_prompts = {"extra_turns": json.dumps(a.extra_turns, ensure_ascii=False)} if a.extra_turns else {}
     log = start_run(root, "e3", cond, task={"study": a.study, "kind": TASK_KIND[a.task], "mode": "end_to_end",
                                             "task": a.task, "prompt_id": TASK_VERSION, "followup": FOLLOWUP,
-                                            "input_path": str(src), "input": staged},
+                                            "input_path": str(src), "input": staged, **extra_task},
                     models=[] if a.no_lease else [a.model], data=data, lease=not a.no_lease,
                     audit=not a.no_lease, ollama_base=a.ollama_base,
                     llm={"agent_model": f"openai/{a.model}", "api_base": a.ollama_base.rstrip("/") + "/v1",
@@ -537,7 +586,7 @@ def main(argv=None) -> Path:
                     prompts={"system_prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
                              "task_prompt_sha256": hashlib.sha256(task_msg.encode()).hexdigest(),
                              "followup_sha256": hashlib.sha256(FOLLOWUP.encode()).hexdigest(),
-                             "chatbot_py_sha256": chatbot_sha})
+                             "chatbot_py_sha256": chatbot_sha, **extra_prompts})
     timing["start_run_s"] = round(time.perf_counter() - t0, 3)
     status, out = "ok", {}
     try:
@@ -549,8 +598,14 @@ def main(argv=None) -> Path:
         log.emit("prediction_batch", path="predictions.jsonl", n=len(records), sha256=hashlib.sha256(
             (log.run_dir / "predictions.jsonl").read_bytes()).hexdigest(), **info)
         scores = score_into_log(log, records, data, a.study, a.task)
-        log.write_file("claims.md", out.get("final_text") or "")
-        log.emit("note", kind="claims", path="claims.md", text=out.get("final_text"))
+        claims = out["task_final_text"] if "task_final_text" in out else out.get("final_text")
+        log.write_file("claims.md", claims or "")
+        log.emit("note", kind="claims", path="claims.md", text=claims)
+        for done in out.get("turns", []):
+            if done.get("extra") is not None:
+                name = f"claims.extra{done['extra']}.md"
+                log.write_file(name, done.get("last_text") or "")
+                log.emit("note", kind="claims_extra", extra=done["extra"], path=name, text=done.get("last_text"))
         log.write_file("transcript.json", json.dumps({"messages": out.get("messages"), "turns": out.get("turns")},
                                                      ensure_ascii=False, indent=1, default=str))
         timing["adapter_score_s"] = round(time.perf_counter() - t, 3)
@@ -569,7 +624,9 @@ def main(argv=None) -> Path:
                   n_agent_steps=len(steps), text_json_tool_calls=sum(s["text_json_tool_call"] for s in steps),
                   wall_s=round(time.perf_counter() - t0, 3),
                   scores=[{k: s.get(k) for k in ("kind", "gt", "top1_correct", "n_annotated", "mrr")} for s in
-                          (locals().get("scores") or [])])
+                          (locals().get("scores") or [])],
+                  **({"extra_turns": out.get("extra_turns") or {"sent": 0, "end": "not_reached"}}
+                     if a.extra_turns else {}))
     print(log.run_dir)
     return log.run_dir
 

@@ -1,0 +1,15 @@
+study,run,against,bitwise_equal,same_final_mapping,columns_changed,top1_minus_Z,first_driver_call_diff,first_action_step,first_context_step,first_result_call,divergence_type,first_result_tool,first_result_same_args
+clark,clark:P-hash1,clark:Z1,True,True,,0,,,,,,,
+clark,clark:P-hash2,clark:Z1,True,True,,0,,,,,,,
+clark,clark:P-prompt,clark:Z1,False,False,Histologic_Type; Path_Stage_Reg_Lymph_Nodes_pN; Tumor_Site,0,0.0,2.0,1.0,2.0,different_tool,rank_schema_matches,False
+clark,clark:P-row1,clark:Z1,False,False,Histologic_Type; Tumor_Site,0,2.0,3.0,3.0,2.0,different_tool,rank_schema_matches,True
+clark,clark:P-row2,clark:Z1,False,False,Histologic_Type; Path_Stage_Reg_Lymph_Nodes_pN; Tumor_Site,0,1.0,2.0,2.0,1.0,different_tool,match_schema,True
+clark,clark:P-row3,clark:Z1,False,False,Histologic_Type; Path_Stage_Reg_Lymph_Nodes_pN; Tumor_Site,-1,1.0,2.0,2.0,1.0,different_tool,match_schema,True
+mcdermott,mcdermott:P-prompt,mcdermott:Z,False,False,History of Hormonal Therapy for Cancer within the Last Five Years?; History of Neo-Adjuvant Treatment to Tumor Specimen Submitted for CPTAC; History of Systemic Chemotherapy?; History or Radiation Therapy for Any Prior Malignancy That Involves Treatment to the Abdomen or Pelvis?; Tumor Residual Disease (for the max diameter of the largest remaining tumor nodule); Tumor Stage (Pathological) Ovary FIGO Staging System,1,0.0,2.0,1.0,2.0,different_tool,rank_schema_matches,False
+mcdermott,mcdermott:P-row1,mcdermott:Z,False,False,Histological Subtype; History of Hormonal Therapy for Cancer within the Last Five Years?,-1,2.0,3.0,3.0,2.0,different_tool,rank_schema_matches,True
+mcdermott,mcdermott:P-row2,mcdermott:Z,False,False,Histological Subtype,-1,2.0,3.0,3.0,2.0,different_tool,rank_schema_matches,True
+mcdermott,mcdermott:P-row3,mcdermott:Z,False,False,CPTAC Case ID; Histological Subtype; History of Hormonal Therapy for Cancer within the Last Five Years?; History or Radiation Therapy for Any Prior Malignancy That Involves Treatment to the Abdomen or Pelvis?; Ischemia Time for Tumor Tissue; Tumor Residual Disease (for the max diameter of the largest remaining tumor nodule),0,1.0,2.0,2.0,1.0,different_tool,match_schema,True
+wang,wang:P-prompt,wang:Z,False,False,age; case_id,0,0.0,2.0,1.0,2.0,different_tool,,False
+wang,wang:P-row1,wang:Z,False,False,age; case_id; expert_path_review_num_segments; path_diag_to_last_contact_days,1,2.0,3.0,3.0,2.0,different_tool,rank_schema_matches,True
+wang,wang:P-row2,wang:Z,False,False,case_id; expert_path_review_num_segments; path_diag_to_last_contact_days,1,2.0,4.0,3.0,2.0,different_tool,rank_schema_matches,True
+wang,wang:P-row3,wang:Z,False,False,age; case_id; expert_path_review_num_segments; path_diag_to_last_contact_days,1,2.0,3.0,3.0,2.0,different_tool,rank_schema_matches,True

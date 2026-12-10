@@ -1,0 +1,383 @@
+{
+ "note": "EXPLORATORY: written after the M1 results were seen; not pre-registered.",
+ "H1": {
+  "grid4": {
+   "annotated": 69,
+   "agent_t0": 55,
+   "magneto_first": 50,
+   "fixes": 5,
+   "breaks": 0,
+   "sign_test_p": 0.0625,
+   "studies_agent_ge_magneto": 4,
+   "studies": 4
+  },
+  "new5": {
+   "annotated": 76,
+   "agent_t0": 69,
+   "magneto_first": 64,
+   "fixes": 5,
+   "breaks": 0,
+   "sign_test_p": 0.0625,
+   "studies_agent_ge_magneto": 5,
+   "studies": 5
+  },
+  "all9": {
+   "annotated": 145,
+   "agent_t0": 124,
+   "magneto_first": 114,
+   "fixes": 10,
+   "breaks": 0,
+   "sign_test_p": 0.002,
+   "studies_agent_ge_magneto": 9,
+   "studies": 9
+  }
+ },
+ "H2": {
+  "grid4": {
+   "magneto_errors": 19,
+   "magneto_error_not_reranked": 5,
+   "magneto_error_reranked_fixed": 5,
+   "magneto_error_reranked_gold_not_in_candidates": 9,
+   "reranked_columns": 18,
+   "reranked_that_were_magneto_errors": 14,
+   "share_of_magneto_errors_reranked": 0.7368,
+   "fix_rate_when_reranked": 0.3571,
+   "final_errors": 14,
+   "final_errors_not_reranked": 5
+  },
+  "new5": {
+   "magneto_errors": 12,
+   "magneto_error_not_reranked": 5,
+   "magneto_error_reranked_fixed": 5,
+   "magneto_error_reranked_gold_not_in_candidates": 2,
+   "reranked_columns": 9,
+   "reranked_that_were_magneto_errors": 7,
+   "share_of_magneto_errors_reranked": 0.5833,
+   "fix_rate_when_reranked": 0.7143,
+   "final_errors": 7,
+   "final_errors_not_reranked": 5
+  },
+  "all9": {
+   "magneto_errors": 31,
+   "magneto_error_not_reranked": 10,
+   "magneto_error_reranked_fixed": 10,
+   "magneto_error_reranked_gold_not_in_candidates": 11,
+   "reranked_columns": 27,
+   "reranked_that_were_magneto_errors": 21,
+   "share_of_magneto_errors_reranked": 0.6774,
+   "fix_rate_when_reranked": 0.4762,
+   "final_errors": 21,
+   "final_errors_not_reranked": 10
+  }
+ },
+ "H2_not_reranked_errors": [
+  {
+   "study": "mcdermott",
+   "source_column": "Site of Disease",
+   "agent_and_magneto": "treatment_anatomic_site",
+   "gold": "primary_site;tissue_or_organ_of_origin",
+   "gold_retrieval_rank_k20": 3
+  },
+  {
+   "study": "mcdermott",
+   "source_column": "Anatomic site of Tumor Specimen",
+   "agent_and_magneto": "max_tumor_bulk_site",
+   "gold": "biospecimen_anatomic_site;site_of_resection_or_biopsy",
+   "gold_retrieval_rank_k20": 16
+  },
+  {
+   "study": "mcdermott",
+   "source_column": "Tumor Residual Disease (for the max diameter of the largest remaining tumor nodule)",
+   "agent_and_magneto": "tumor_largest_dimension_diameter",
+   "gold": "residual_tumor_measurement",
+   "gold_retrieval_rank_k20": 3
+  },
+  {
+   "study": "huang",
+   "source_column": "tumor_site_curated",
+   "agent_and_magneto": "max_tumor_bulk_site",
+   "gold": "primary_site;site_of_resection_or_biopsy;tissue_or_organ_of_origin",
+   "gold_retrieval_rank_k20": 4
+  },
+  {
+   "study": "huang",
+   "source_column": "clinic_staging_dist_metas",
+   "agent_and_magneto": "ensat_clinical_m",
+   "gold": "ajcc_clinical_m;uicc_clinical_m",
+   "gold_retrieval_rank_k20": 3
+  },
+  {
+   "study": "krug",
+   "source_column": "Ischemia.Time.in.Minutes",
+   "agent_and_magneto": "time_between_waking_and_first_smoke",
+   "gold": "time_between_clamping_and_freezing;time_between_excision_and_freezing",
+   "gold_retrieval_rank_k20": null
+  },
+  {
+   "study": "gillette",
+   "source_column": "Type",
+   "agent_and_magneto": "type",
+   "gold": "tissue_type",
+   "gold_retrieval_rank_k20": 8
+  },
+  {
+   "study": "gillette",
+   "source_column": "Weight.kg",
+   "agent_and_magneto": "current_weight",
+   "gold": "weight",
+   "gold_retrieval_rank_k20": 3
+  },
+  {
+   "study": "satpathy",
+   "source_column": "Type",
+   "agent_and_magneto": "type",
+   "gold": "tissue_type",
+   "gold_retrieval_rank_k20": 8
+  },
+  {
+   "study": "satpathy",
+   "source_column": "Stage",
+   "agent_and_magneto": "iss_stage",
+   "gold": "ajcc_clinical_stage;ajcc_pathologic_stage;figo_stage;uicc_clinical_stage;uicc_pathologic_stage",
+   "gold_retrieval_rank_k20": 3
+  }
+ ],
+ "H2_reranked_errors": [
+  {
+   "study": "clark",
+   "source_column": "Tumor_Site",
+   "agent": "percent_tumor_nuclei",
+   "gold": "primary_site;site_of_resection_or_biopsy;tissue_or_organ_of_origin",
+   "rerank_top_k": 8,
+   "gold_rank_in_rerank": null,
+   "gold_retrieval_rank_k20": null
+  },
+  {
+   "study": "clark",
+   "source_column": "Histologic_Type",
+   "agent": "cog_renal_stage",
+   "gold": "primary_diagnosis",
+   "rerank_top_k": 8,
+   "gold_rank_in_rerank": null,
+   "gold_retrieval_rank_k20": null
+  },
+  {
+   "study": "mcdermott",
+   "source_column": "Tumor Stage (Pathological) Ovary FIGO Staging System",
+   "agent": "ajcc_clinical_stage",
+   "gold": "figo_stage",
+   "rerank_top_k": 5,
+   "gold_rank_in_rerank": null,
+   "gold_retrieval_rank_k20": null
+  },
+  {
+   "study": "mcdermott",
+   "source_column": "Ischemia Time for Tumor Tissue",
+   "agent": "vascular_invasion_present",
+   "gold": "time_between_clamping_and_freezing;time_between_excision_and_freezing",
+   "rerank_top_k": 5,
+   "gold_rank_in_rerank": null,
+   "gold_retrieval_rank_k20": null
+  },
+  {
+   "study": "huang",
+   "source_column": "smoke_age_start",
+   "agent": "age_at_onset",
+   "gold": "tobacco_smoking_onset_year",
+   "rerank_top_k": 5,
+   "gold_rank_in_rerank": null,
+   "gold_retrieval_rank_k20": 13
+  },
+  {
+   "study": "huang",
+   "source_column": "smoke_age_stop",
+   "agent": "years_smoked",
+   "gold": "tobacco_smoking_quit_year",
+   "rerank_top_k": 5,
+   "gold_rank_in_rerank": null,
+   "gold_retrieval_rank_k20": 17
+  },
+  {
+   "study": "huang",
+   "source_column": "histologic_type",
+   "agent": "histologic_progression_type",
+   "gold": "primary_diagnosis",
+   "rerank_top_k": 5,
+   "gold_rank_in_rerank": null,
+   "gold_retrieval_rank_k20": 7
+  },
+  {
+   "study": "huang",
+   "source_column": "histologic_grade",
+   "agent": "inpc_grade",
+   "gold": "tumor_grade",
+   "rerank_top_k": 5,
+   "gold_rank_in_rerank": null,
+   "gold_retrieval_rank_k20": 15
+  },
+  {
+   "study": "wang",
+   "source_column": "path_diag_to_last_contact_days",
+   "agent": "days_to_pathology_detail",
+   "gold": "days_to_last_follow_up",
+   "rerank_top_k": 5,
+   "gold_rank_in_rerank": null,
+   "gold_retrieval_rank_k20": 19
+  },
+  {
+   "study": "cao",
+   "source_column": "tumor_site",
+   "agent": "tumor_code_id",
+   "gold": "site_of_resection_or_biopsy;tissue_or_organ_of_origin",
+   "rerank_top_k": 8,
+   "gold_rank_in_rerank": null,
+   "gold_retrieval_rank_k20": null
+  },
+  {
+   "study": "vasaikar",
+   "source_column": "Tumor.Status",
+   "agent": "history_of_tumor",
+   "gold": "last_known_disease_status",
+   "rerank_top_k": 5,
+   "gold_rank_in_rerank": null,
+   "gold_retrieval_rank_k20": 20
+  }
+ ],
+ "H5": {
+  "not_reranked": {
+   "errors": 10,
+   "gold_in_retrieval_top10": 8,
+   "gold_in_retrieval_top20": 9,
+   "ranks": [
+    3,
+    16,
+    3,
+    4,
+    3,
+    null,
+    8,
+    3,
+    8,
+    3
+   ]
+  },
+  "reranked": {
+   "errors": 11,
+   "gold_in_retrieval_top10": 1,
+   "gold_in_retrieval_top20": 6,
+   "ranks": [
+    null,
+    null,
+    null,
+    null,
+    13,
+    17,
+    7,
+    15,
+    19,
+    null,
+    20
+   ]
+  }
+ },
+ "H3": {
+  "grid4": {
+   "n": 69,
+   "flagged": 18,
+   "errors": 14,
+   "tp": 9,
+   "precision": 0.5,
+   "recall": 0.6429
+  },
+  "new5": {
+   "n": 76,
+   "flagged": 9,
+   "errors": 7,
+   "tp": 2,
+   "precision": 0.2222,
+   "recall": 0.2857
+  },
+  "all9": {
+   "n": 145,
+   "flagged": 27,
+   "errors": 21,
+   "tp": 11,
+   "precision": 0.4074,
+   "recall": 0.5238
+  }
+ },
+ "H4": {
+  "runs": [
+   {
+    "study": "cao",
+    "wall_min": 40.5407,
+    "est_low_min": 48.0,
+    "est_high_min": 78.0,
+    "actual_over_low": 0.8446
+   },
+   {
+    "study": "vasaikar",
+    "wall_min": 54.6025,
+    "est_low_min": 54.0,
+    "est_high_min": 84.0,
+    "actual_over_low": 1.0112
+   },
+   {
+    "study": "krug",
+    "wall_min": 57.9618,
+    "est_low_min": 60.0,
+    "est_high_min": 90.0,
+    "actual_over_low": 0.966
+   },
+   {
+    "study": "gillette",
+    "wall_min": 55.3799,
+    "est_low_min": 72.0,
+    "est_high_min": 102.0,
+    "actual_over_low": 0.7692
+   },
+   {
+    "study": "satpathy",
+    "wall_min": 79.2313,
+    "est_low_min": 84.0,
+    "est_high_min": 114.0,
+    "actual_over_low": 0.9432
+   }
+  ],
+  "new5_actual_over_low_pooled": 0.9048,
+  "queue_wall_h": 5.1508,
+  "queue_estimate_h": [
+   5.9,
+   8.4
+  ],
+  "clark_same_run_E4_vs_M1": {
+   "wall_s": [
+    1777.502,
+    1271.26
+   ],
+   "agent_llm_s": [
+    431.545,
+    345.077
+   ],
+   "tool_llm_s": [
+    1297.026,
+    890.727
+   ],
+   "tool_llm_calls": [
+    22,
+    22
+   ],
+   "M1_over_E4_wall": 0.7152
+  }
+ },
+ "checks": {
+  "new5 totals = A (agent, Magneto, annotated)": true,
+  "grid4 totals = X": true,
+  "new5 reranked flag = F": true,
+  "new5 breaks = C": true,
+  "H2 parts sum to Magneto errors": true,
+  "final errors = Magneto errors - fixes + breaks": true,
+  "all9 = grid4 + new5": true,
+  "every reranked error has rerank candidates": true
+ }
+}

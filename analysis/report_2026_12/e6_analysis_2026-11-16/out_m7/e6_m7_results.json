@@ -1,0 +1,1031 @@
+{
+ "standin": false,
+ "predictions_sha256": "20f95fefc571a4d77bb2c40b8dccf3a77a8331e42b220b26afba7b4873754eab",
+ "pairs": {
+  "satpathy": {
+   "study": "satpathy",
+   "new": "~/hbench_raw/e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r2-satpathy-20261118T053408Z-aa7d",
+   "ref": "~/hbench_raw/e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-satpathy-20261116T205220Z-43bd",
+   "equal": true,
+   "compare": {
+    "runs": [
+     "~/hbench_raw/e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r2-satpathy-20261118T053408Z-aa7d",
+     "~/hbench_raw/e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-satpathy-20261116T205220Z-43bd"
+    ],
+    "equal": true,
+    "driver": {
+     "n": [
+      4,
+      4
+     ],
+     "first_difference": null
+    },
+    "mcp": {
+     "n": [
+      105,
+      105
+     ],
+     "first_difference": null
+    },
+    "predictions_equal": true
+   },
+   "first_divergence": {
+    "n_events": [
+     113,
+     113
+    ],
+    "n_by_stream": {
+     "agent": [
+      4,
+      4
+     ],
+     "tool_llm": [
+      105,
+      105
+     ],
+     "tool_result": [
+      4,
+      4
+     ]
+    },
+    "audit": [
+     {
+      "n_calls": 109,
+      "matched": 109,
+      "foreign_tasks": 0
+     },
+     {
+      "n_calls": 109,
+      "matched": 109,
+      "foreign_tasks": 0
+     }
+    ],
+    "max_agent_latency_s": [
+     459.851,
+     471.692
+    ],
+    "position": null,
+    "equal_before": 113,
+    "category": "none",
+    "retry_suspected": false
+   },
+   "facts": {
+    "new": {
+     "run_id": "e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r2-satpathy-20261118T053408Z-aa7d",
+     "label": "satpathy:Z2",
+     "n_agent": 4,
+     "n_tool_llm": 105,
+     "n_agent_steps": 4,
+     "outcome": "final_table",
+     "status": "ok",
+     "followups": 0,
+     "wall_s": 4585.452,
+     "sm": [
+      10,
+      12
+     ],
+     "claims_sha256": "b8bd91fe57e69c6fb733f8b87b31fdd0baa009b5066d96be3b73bcc63626f636",
+     "state_sha256": "68645f1d0e8727b047b58fa1304a7f971ffcca26a02316d1c8c048a0e98ad4e5",
+     "n_state": 82,
+     "e7_rows": 67,
+     "e7_mismatch": [
+      [
+       "CIN.wes",
+       "test_value",
+       "circumferential_resection_margin",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "FGFR1.cna.wes",
+       "test_value",
+       "fev1_fvc_post_bronch_percent",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "FGFR3.TACC3.fusion.rna",
+       "rna_expression_workflows",
+       "rna_integrity_number",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "ImmuneCluster.rna",
+       "data_subtypes",
+       "sample_type",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "NFE2L2.mutation",
+       "simple_somatic_mutations",
+       "somatic_mutation_indexes",
+       "ok",
+       true,
+       false
+      ],
+      [
+       "NMF.subtype",
+       "data_subtypes",
+       "sample_type",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "NMF.subtype.core",
+       "data_subtypes",
+       "sample_type",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "NOTCH1.mutation",
+       "simple_somatic_mutations",
+       "includes_spike_ins",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "Pathology.based.histology.assessment",
+       "tissue_type",
+       "tumor_depth_descriptor",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "Sample.ID",
+       "sample_type_id",
+       "uicc_clinical_n",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "TCGA pan-can immune clustering",
+       "data_subtypes",
+       "antigen",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "TCGA.RNA.cluster",
+       "rna_expression_workflows",
+       "analyte_type",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "TP53.mutation",
+       "simple_somatic_mutations",
+       "extrathyroid_extension",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "TP63.cna.wes",
+       "test_value",
+       "extrathyroid_extension",
+       "corrected",
+       true,
+       false
+      ]
+     ],
+     "audit": {
+      "n_calls": 109,
+      "matched": 109,
+      "foreign_tasks": 0
+     },
+     "max_agent_s": 459.851,
+     "header": {
+      "condition_wo_replicate": {
+       "method": {
+        "name": "bdikit_agent",
+        "bdikit": "0.11.0",
+        "task": "sm",
+        "prompt_id": "task_v1",
+        "prompt_variant": "verbatim",
+        "recursion_limit": 25,
+        "max_followups": 2,
+        "tool_output": "raw",
+        "history_clean": false,
+        "history_thinking": "strip",
+        "content_block_ids": "dropped",
+        "tool_call_ids": "renumbered",
+        "mcp_server": "hbench.runlog.mcp_logged"
+       },
+       "model": {
+        "name": "qwen3.8-27b-bdikit-nb1024",
+        "tool_llm": "qwen3.8-27b-bdikit-nb1024"
+       },
+       "decoding": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 1,
+        "tool_llm_temperature": 0.0,
+        "tool_llm_top_p": 1.0,
+        "tool_llm_seed": 1
+       },
+       "engine": {
+        "transport": "litellm/openai",
+        "protocol": "cold_start",
+        "streaming": false,
+        "top_logprobs": 5,
+        "bdikit_cache": "run",
+        "pythonhashseed": "0"
+       },
+       "data": {
+        "study": "satpathy",
+        "row_order": null,
+        "input_sha256": "d5b6c2599bad2b8a0ac1b633aad77cb6b0d28612565a8bcf96973d42881245e1"
+       },
+       "block": "Z",
+       "order": null
+      },
+      "git_commit": "5cfbc73e1e31349e9fe631eeffd2e2c3e544c277",
+      "git_dirty": false,
+      "ollama": "0.40.0",
+      "model_digest": {
+       "qwen3.8-27b-bdikit-nb1024": "01cec5fa5d4d45b8c0c1ebf5a32d52c80c9c58fd750c40964a52eba80efce363"
+      },
+      "effective_decoding": {
+       "min_p": 0.0,
+       "temp": 0.0,
+       "top_k": 20.0,
+       "top_p": 1.0,
+       "presence_penalty": 0.0,
+       "repeat_penalty": 1.0,
+       "seed": 1
+      },
+      "prompts": {
+       "system_prompt_sha256": "6cb08876862ca9c601e90aed91e41db8df3deede8098dd67f62cea6b6d9cc45f",
+       "task_prompt_sha256": "997936cfe3bb1d4dbe5540bc2166d4c0db80464831c5dc31f5b51d0776ed60c9",
+       "followup_sha256": "946e282dfebe6eaf27a3b6e96f198f84c3edfe153cfdcbc9ee430ed887792d11",
+       "chatbot_py_sha256": "1556a0e37dc7001dfa5b3d66b654b61e2e64ba851e67a8aea1f656be73623518"
+      },
+      "input_path": "~/hbench_raw/_inputs/e3/satpathy.csv",
+      "input_sha256": "d5b6c2599bad2b8a0ac1b633aad77cb6b0d28612565a8bcf96973d42881245e1",
+      "dataset_manifest": "81f6dc50118fbee5fafbb06c076d4fb4437240fa88ab7b594d31bcb4820c5828",
+      "packages": {
+       "bdi-kit": "0.11.0",
+       "litellm": "1.82.6",
+       "langgraph": "1.2.19",
+       "langchain-core": "1.7.4",
+       "langchain-litellm": "0.6.4",
+       "langchain-mcp-adapters": "0.3.2",
+       "mcp": "1.30.0",
+       "magneto-python": "0.2.0",
+       "valentine": "0.5.0",
+       "polyfuzz": "0.4.3",
+       "pandas": "3.1.0",
+       "numpy": "2.5.4",
+       "torch": "2.15.0",
+       "transformers": "4.57.6",
+       "sentence-transformers": "5.3.0",
+       "scikit-learn": "1.9.1"
+      },
+      "python": {
+       "version": "3.12.8",
+       "executable": "~/venvs/harmonize/bin/python",
+       "flags": {
+        "ignore_environment": 0,
+        "hash_randomization": 1,
+        "isolated": 0,
+        "no_user_site": 1
+       },
+       "PYTHONHASHSEED": null
+      },
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "env_vars": {
+       "HBENCH_DATA": "~/Desktop/Big Data/final project/big-data/datasets",
+       "LITELLM_LOCAL_MODEL_COST_MAP": "True"
+      },
+      "replicate": 2
+     }
+    },
+    "ref": {
+     "run_id": "e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-satpathy-20261116T205220Z-43bd",
+     "label": "satpathy:Z",
+     "n_agent": 4,
+     "n_tool_llm": 105,
+     "n_agent_steps": 4,
+     "outcome": "final_table",
+     "status": "ok",
+     "followups": 0,
+     "wall_s": 4753.88,
+     "sm": [
+      10,
+      12
+     ],
+     "claims_sha256": "b8bd91fe57e69c6fb733f8b87b31fdd0baa009b5066d96be3b73bcc63626f636",
+     "state_sha256": "68645f1d0e8727b047b58fa1304a7f971ffcca26a02316d1c8c048a0e98ad4e5",
+     "n_state": 82,
+     "e7_rows": 67,
+     "e7_mismatch": [
+      [
+       "CIN.wes",
+       "test_value",
+       "circumferential_resection_margin",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "FGFR1.cna.wes",
+       "test_value",
+       "fev1_fvc_post_bronch_percent",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "FGFR3.TACC3.fusion.rna",
+       "rna_expression_workflows",
+       "rna_integrity_number",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "ImmuneCluster.rna",
+       "data_subtypes",
+       "sample_type",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "NFE2L2.mutation",
+       "simple_somatic_mutations",
+       "somatic_mutation_indexes",
+       "ok",
+       true,
+       false
+      ],
+      [
+       "NMF.subtype",
+       "data_subtypes",
+       "sample_type",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "NMF.subtype.core",
+       "data_subtypes",
+       "sample_type",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "NOTCH1.mutation",
+       "simple_somatic_mutations",
+       "includes_spike_ins",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "Pathology.based.histology.assessment",
+       "tissue_type",
+       "tumor_depth_descriptor",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "Sample.ID",
+       "sample_type_id",
+       "uicc_clinical_n",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "TCGA pan-can immune clustering",
+       "data_subtypes",
+       "antigen",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "TCGA.RNA.cluster",
+       "rna_expression_workflows",
+       "analyte_type",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "TP53.mutation",
+       "simple_somatic_mutations",
+       "extrathyroid_extension",
+       "corrected",
+       true,
+       false
+      ],
+      [
+       "TP63.cna.wes",
+       "test_value",
+       "extrathyroid_extension",
+       "corrected",
+       true,
+       false
+      ]
+     ],
+     "audit": {
+      "n_calls": 109,
+      "matched": 109,
+      "foreign_tasks": 0
+     },
+     "max_agent_s": 471.692,
+     "header": {
+      "condition_wo_replicate": {
+       "method": {
+        "name": "bdikit_agent",
+        "bdikit": "0.11.0",
+        "task": "sm",
+        "prompt_id": "task_v1",
+        "prompt_variant": "verbatim",
+        "recursion_limit": 25,
+        "max_followups": 2,
+        "tool_output": "raw",
+        "history_clean": false,
+        "history_thinking": "strip",
+        "content_block_ids": "dropped",
+        "tool_call_ids": "renumbered",
+        "mcp_server": "hbench.runlog.mcp_logged"
+       },
+       "model": {
+        "name": "qwen3.8-27b-bdikit-nb1024",
+        "tool_llm": "qwen3.8-27b-bdikit-nb1024"
+       },
+       "decoding": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 1,
+        "tool_llm_temperature": 0.0,
+        "tool_llm_top_p": 1.0,
+        "tool_llm_seed": 1
+       },
+       "engine": {
+        "transport": "litellm/openai",
+        "protocol": "cold_start",
+        "streaming": false,
+        "top_logprobs": 5,
+        "bdikit_cache": "run",
+        "pythonhashseed": "0"
+       },
+       "data": {
+        "study": "satpathy",
+        "row_order": null,
+        "input_sha256": "d5b6c2599bad2b8a0ac1b633aad77cb6b0d28612565a8bcf96973d42881245e1"
+       },
+       "block": "Z",
+       "order": null
+      },
+      "git_commit": "5cfbc73e1e31349e9fe631eeffd2e2c3e544c277",
+      "git_dirty": false,
+      "ollama": "0.40.0",
+      "model_digest": {
+       "qwen3.8-27b-bdikit-nb1024": "01cec5fa5d4d45b8c0c1ebf5a32d52c80c9c58fd750c40964a52eba80efce363"
+      },
+      "effective_decoding": {
+       "min_p": 0.0,
+       "temp": 0.0,
+       "top_k": 20.0,
+       "top_p": 1.0,
+       "presence_penalty": 0.0,
+       "repeat_penalty": 1.0,
+       "seed": 1
+      },
+      "prompts": {
+       "system_prompt_sha256": "6cb08876862ca9c601e90aed91e41db8df3deede8098dd67f62cea6b6d9cc45f",
+       "task_prompt_sha256": "997936cfe3bb1d4dbe5540bc2166d4c0db80464831c5dc31f5b51d0776ed60c9",
+       "followup_sha256": "946e282dfebe6eaf27a3b6e96f198f84c3edfe153cfdcbc9ee430ed887792d11",
+       "chatbot_py_sha256": "1556a0e37dc7001dfa5b3d66b654b61e2e64ba851e67a8aea1f656be73623518"
+      },
+      "input_path": "~/hbench_raw/_inputs/e3/satpathy.csv",
+      "input_sha256": "d5b6c2599bad2b8a0ac1b633aad77cb6b0d28612565a8bcf96973d42881245e1",
+      "dataset_manifest": "81f6dc50118fbee5fafbb06c076d4fb4437240fa88ab7b594d31bcb4820c5828",
+      "packages": {
+       "bdi-kit": "0.11.0",
+       "litellm": "1.82.6",
+       "langgraph": "1.2.19",
+       "langchain-core": "1.7.4",
+       "langchain-litellm": "0.6.4",
+       "langchain-mcp-adapters": "0.3.2",
+       "mcp": "1.30.0",
+       "magneto-python": "0.2.0",
+       "valentine": "0.5.0",
+       "polyfuzz": "0.4.3",
+       "pandas": "3.1.0",
+       "numpy": "2.5.4",
+       "torch": "2.15.0",
+       "transformers": "4.57.6",
+       "sentence-transformers": "5.3.0",
+       "scikit-learn": "1.9.1"
+      },
+      "python": {
+       "version": "3.12.8",
+       "executable": "~/venvs/harmonize/bin/python",
+       "flags": {
+        "ignore_environment": 0,
+        "hash_randomization": 1,
+        "isolated": 0,
+        "no_user_site": 1
+       },
+       "PYTHONHASHSEED": null
+      },
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "env_vars": {
+       "HBENCH_DATA": "~/Desktop/Big Data/final project/big-data/datasets",
+       "LITELLM_LOCAL_MODEL_COST_MAP": "True"
+      },
+      "replicate": 1
+     }
+    }
+   },
+   "header_differences": [],
+   "replicate": [
+    2,
+    1
+   ],
+   "step_secs": [
+    4586.7,
+    4755.2
+   ],
+   "speed": {
+    "n_same_calls": 107,
+    "median_ratio": 0.962,
+    "min": 0.899,
+    "max": 1.218
+   }
+  },
+  "cao": {
+   "study": "cao",
+   "new": "~/hbench_raw/e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r2-cao-20261118T065035Z-32b9",
+   "ref": "~/hbench_raw/e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-cao-20261116T172346Z-f69b",
+   "equal": true,
+   "compare": {
+    "runs": [
+     "~/hbench_raw/e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r2-cao-20261118T065035Z-32b9",
+     "~/hbench_raw/e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-cao-20261116T172346Z-f69b"
+    ],
+    "equal": true,
+    "driver": {
+     "n": [
+      4,
+      4
+     ],
+     "first_difference": null
+    },
+    "mcp": {
+     "n": [
+      50,
+      50
+     ],
+     "first_difference": null
+    },
+    "predictions_equal": true
+   },
+   "first_divergence": {
+    "n_events": [
+     60,
+     60
+    ],
+    "n_by_stream": {
+     "agent": [
+      4,
+      4
+     ],
+     "tool_llm": [
+      50,
+      50
+     ],
+     "tool_result": [
+      6,
+      6
+     ]
+    },
+    "audit": [
+     {
+      "n_calls": 54,
+      "matched": 54,
+      "foreign_tasks": 0
+     },
+     {
+      "n_calls": 54,
+      "matched": 54,
+      "foreign_tasks": 0
+     }
+    ],
+    "max_agent_latency_s": [
+     181.189,
+     186.651
+    ],
+    "position": null,
+    "equal_before": 60,
+    "category": "none",
+    "retry_suspected": false
+   },
+   "facts": {
+    "new": {
+     "run_id": "e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r2-cao-20261118T065035Z-32b9",
+     "label": "cao:Z2",
+     "n_agent": 4,
+     "n_tool_llm": 50,
+     "n_agent_steps": 4,
+     "outcome": "final_table",
+     "status": "ok",
+     "followups": 0,
+     "wall_s": 2308.675,
+     "sm": [
+      28,
+      29
+     ],
+     "claims_sha256": "c4b23aa53931296e2cd72652e7eadb317b7e2f36cb18cfed1710cc56746c5c2c",
+     "state_sha256": "b23e68f24f8d410d3ecfe5ccd663cfa8d3b919ce9e40d5999a4559c599dc0e8c",
+     "n_state": 39,
+     "e7_rows": 39,
+     "e7_mismatch": [],
+     "audit": {
+      "n_calls": 54,
+      "matched": 54,
+      "foreign_tasks": 0
+     },
+     "max_agent_s": 181.189,
+     "header": {
+      "condition_wo_replicate": {
+       "method": {
+        "name": "bdikit_agent",
+        "bdikit": "0.11.0",
+        "task": "sm",
+        "prompt_id": "task_v1",
+        "prompt_variant": "verbatim",
+        "recursion_limit": 25,
+        "max_followups": 2,
+        "tool_output": "raw",
+        "history_clean": false,
+        "history_thinking": "strip",
+        "content_block_ids": "dropped",
+        "tool_call_ids": "renumbered",
+        "mcp_server": "hbench.runlog.mcp_logged"
+       },
+       "model": {
+        "name": "qwen3.8-27b-bdikit-nb1024",
+        "tool_llm": "qwen3.8-27b-bdikit-nb1024"
+       },
+       "decoding": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 1,
+        "tool_llm_temperature": 0.0,
+        "tool_llm_top_p": 1.0,
+        "tool_llm_seed": 1
+       },
+       "engine": {
+        "transport": "litellm/openai",
+        "protocol": "cold_start",
+        "streaming": false,
+        "top_logprobs": 5,
+        "bdikit_cache": "run",
+        "pythonhashseed": "0"
+       },
+       "data": {
+        "study": "cao",
+        "row_order": null,
+        "input_sha256": "2bb5192b04596178a8f72843f011d80a7da2d4178e349bbd47fc3d27c32c73f4"
+       },
+       "block": "Z",
+       "order": null
+      },
+      "git_commit": "5cfbc73e1e31349e9fe631eeffd2e2c3e544c277",
+      "git_dirty": false,
+      "ollama": "0.40.0",
+      "model_digest": {
+       "qwen3.8-27b-bdikit-nb1024": "01cec5fa5d4d45b8c0c1ebf5a32d52c80c9c58fd750c40964a52eba80efce363"
+      },
+      "effective_decoding": {
+       "min_p": 0.0,
+       "temp": 0.0,
+       "top_k": 20.0,
+       "top_p": 1.0,
+       "presence_penalty": 0.0,
+       "repeat_penalty": 1.0,
+       "seed": 1
+      },
+      "prompts": {
+       "system_prompt_sha256": "6cb08876862ca9c601e90aed91e41db8df3deede8098dd67f62cea6b6d9cc45f",
+       "task_prompt_sha256": "05e07f33d2960825d81ccb70360de6a92715503962f129eb196d8fdfe15d4406",
+       "followup_sha256": "946e282dfebe6eaf27a3b6e96f198f84c3edfe153cfdcbc9ee430ed887792d11",
+       "chatbot_py_sha256": "1556a0e37dc7001dfa5b3d66b654b61e2e64ba851e67a8aea1f656be73623518"
+      },
+      "input_path": "~/hbench_raw/_inputs/e3/cao.csv",
+      "input_sha256": "2bb5192b04596178a8f72843f011d80a7da2d4178e349bbd47fc3d27c32c73f4",
+      "dataset_manifest": "81f6dc50118fbee5fafbb06c076d4fb4437240fa88ab7b594d31bcb4820c5828",
+      "packages": {
+       "bdi-kit": "0.11.0",
+       "litellm": "1.82.6",
+       "langgraph": "1.2.19",
+       "langchain-core": "1.7.4",
+       "langchain-litellm": "0.6.4",
+       "langchain-mcp-adapters": "0.3.2",
+       "mcp": "1.30.0",
+       "magneto-python": "0.2.0",
+       "valentine": "0.5.0",
+       "polyfuzz": "0.4.3",
+       "pandas": "3.1.0",
+       "numpy": "2.5.4",
+       "torch": "2.15.0",
+       "transformers": "4.57.6",
+       "sentence-transformers": "5.3.0",
+       "scikit-learn": "1.9.1"
+      },
+      "python": {
+       "version": "3.12.8",
+       "executable": "~/venvs/harmonize/bin/python",
+       "flags": {
+        "ignore_environment": 0,
+        "hash_randomization": 1,
+        "isolated": 0,
+        "no_user_site": 1
+       },
+       "PYTHONHASHSEED": null
+      },
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "env_vars": {
+       "HBENCH_DATA": "~/Desktop/Big Data/final project/big-data/datasets",
+       "LITELLM_LOCAL_MODEL_COST_MAP": "True"
+      },
+      "replicate": 2
+     }
+    },
+    "ref": {
+     "run_id": "e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-cao-20261116T172346Z-f69b",
+     "label": "cao:Z",
+     "n_agent": 4,
+     "n_tool_llm": 50,
+     "n_agent_steps": 4,
+     "outcome": "final_table",
+     "status": "ok",
+     "followups": 0,
+     "wall_s": 2432.441,
+     "sm": [
+      28,
+      29
+     ],
+     "claims_sha256": "c4b23aa53931296e2cd72652e7eadb317b7e2f36cb18cfed1710cc56746c5c2c",
+     "state_sha256": "b23e68f24f8d410d3ecfe5ccd663cfa8d3b919ce9e40d5999a4559c599dc0e8c",
+     "n_state": 39,
+     "e7_rows": 39,
+     "e7_mismatch": [],
+     "audit": {
+      "n_calls": 54,
+      "matched": 54,
+      "foreign_tasks": 0
+     },
+     "max_agent_s": 186.651,
+     "header": {
+      "condition_wo_replicate": {
+       "method": {
+        "name": "bdikit_agent",
+        "bdikit": "0.11.0",
+        "task": "sm",
+        "prompt_id": "task_v1",
+        "prompt_variant": "verbatim",
+        "recursion_limit": 25,
+        "max_followups": 2,
+        "tool_output": "raw",
+        "history_clean": false,
+        "history_thinking": "strip",
+        "content_block_ids": "dropped",
+        "tool_call_ids": "renumbered",
+        "mcp_server": "hbench.runlog.mcp_logged"
+       },
+       "model": {
+        "name": "qwen3.8-27b-bdikit-nb1024",
+        "tool_llm": "qwen3.8-27b-bdikit-nb1024"
+       },
+       "decoding": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 1,
+        "tool_llm_temperature": 0.0,
+        "tool_llm_top_p": 1.0,
+        "tool_llm_seed": 1
+       },
+       "engine": {
+        "transport": "litellm/openai",
+        "protocol": "cold_start",
+        "streaming": false,
+        "top_logprobs": 5,
+        "bdikit_cache": "run",
+        "pythonhashseed": "0"
+       },
+       "data": {
+        "study": "cao",
+        "row_order": null,
+        "input_sha256": "2bb5192b04596178a8f72843f011d80a7da2d4178e349bbd47fc3d27c32c73f4"
+       },
+       "block": "Z",
+       "order": null
+      },
+      "git_commit": "5cfbc73e1e31349e9fe631eeffd2e2c3e544c277",
+      "git_dirty": false,
+      "ollama": "0.40.0",
+      "model_digest": {
+       "qwen3.8-27b-bdikit-nb1024": "01cec5fa5d4d45b8c0c1ebf5a32d52c80c9c58fd750c40964a52eba80efce363"
+      },
+      "effective_decoding": {
+       "min_p": 0.0,
+       "temp": 0.0,
+       "top_k": 20.0,
+       "top_p": 1.0,
+       "presence_penalty": 0.0,
+       "repeat_penalty": 1.0,
+       "seed": 1
+      },
+      "prompts": {
+       "system_prompt_sha256": "6cb08876862ca9c601e90aed91e41db8df3deede8098dd67f62cea6b6d9cc45f",
+       "task_prompt_sha256": "05e07f33d2960825d81ccb70360de6a92715503962f129eb196d8fdfe15d4406",
+       "followup_sha256": "946e282dfebe6eaf27a3b6e96f198f84c3edfe153cfdcbc9ee430ed887792d11",
+       "chatbot_py_sha256": "1556a0e37dc7001dfa5b3d66b654b61e2e64ba851e67a8aea1f656be73623518"
+      },
+      "input_path": "~/hbench_raw/_inputs/e3/cao.csv",
+      "input_sha256": "2bb5192b04596178a8f72843f011d80a7da2d4178e349bbd47fc3d27c32c73f4",
+      "dataset_manifest": "81f6dc50118fbee5fafbb06c076d4fb4437240fa88ab7b594d31bcb4820c5828",
+      "packages": {
+       "bdi-kit": "0.11.0",
+       "litellm": "1.82.6",
+       "langgraph": "1.2.19",
+       "langchain-core": "1.7.4",
+       "langchain-litellm": "0.6.4",
+       "langchain-mcp-adapters": "0.3.2",
+       "mcp": "1.30.0",
+       "magneto-python": "0.2.0",
+       "valentine": "0.5.0",
+       "polyfuzz": "0.4.3",
+       "pandas": "3.1.0",
+       "numpy": "2.5.4",
+       "torch": "2.15.0",
+       "transformers": "4.57.6",
+       "sentence-transformers": "5.3.0",
+       "scikit-learn": "1.9.1"
+      },
+      "python": {
+       "version": "3.12.8",
+       "executable": "~/venvs/harmonize/bin/python",
+       "flags": {
+        "ignore_environment": 0,
+        "hash_randomization": 1,
+        "isolated": 0,
+        "no_user_site": 1
+       },
+       "PYTHONHASHSEED": null
+      },
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "env_vars": {
+       "HBENCH_DATA": "~/Desktop/Big Data/final project/big-data/datasets",
+       "LITELLM_LOCAL_MODEL_COST_MAP": "True"
+      },
+      "replicate": 1
+     }
+    }
+   },
+   "header_differences": [],
+   "replicate": [
+    2,
+    1
+   ],
+   "step_secs": [
+    2309.8,
+    2433.5
+   ],
+   "speed": {
+    "n_same_calls": 54,
+    "median_ratio": 0.938,
+    "min": 0.905,
+    "max": 1.002
+   }
+  }
+ },
+ "predictions": {
+  "M7-P1": {
+   "held": true,
+   "calls": [
+    109,
+    109
+   ],
+   "first_divergence": "none"
+  },
+  "M7-P2": {
+   "held": true,
+   "calls": [
+    54,
+    54
+   ],
+   "first_divergence": "none"
+  },
+  "M7-P3": {
+   "held": true,
+   "satpathy": {
+    "claims_equal": true,
+    "state_equal": true,
+    "sm": [
+     10,
+     12
+    ],
+    "sm_as_m1": true
+   },
+   "cao": {
+    "claims_equal": true,
+    "state_equal": true,
+    "sm": [
+     28,
+     29
+    ],
+    "sm_as_m1": true
+   }
+  },
+  "M7-P4": {
+   "held": true,
+   "satpathy_mismatched_rows": 14,
+   "same_rows_as_m1": true,
+   "all_unapplied": true,
+   "cao_mismatched_rows": 0
+  },
+  "M7-P5": {
+   "held": true,
+   "audit": {
+    "satpathy": {
+     "n_calls": 109,
+     "matched": 109,
+     "foreign_tasks": 0
+    },
+    "cao": {
+     "n_calls": 54,
+     "matched": 54,
+     "foreign_tasks": 0
+    }
+   },
+   "engine_checks_ok": true
+  },
+  "M7-P6": {
+   "held": true,
+   "wall_ratio": {
+    "satpathy": 0.965,
+    "cao": 0.949
+   },
+   "same_call_latency_ratio": {
+    "satpathy": 0.962,
+    "cao": 0.938
+   },
+   "step_secs": {
+    "satpathy": [
+     4586.7,
+     4755.2
+    ],
+    "cao": [
+     2309.8,
+     2433.5
+    ]
+   }
+  },
+  "M7-P7": {
+   "held": true,
+   "satpathy_longest_agent_call_s": 459.851,
+   "m1": 471.7,
+   "retry_suspected": false
+  }
+ },
+ "decision": "both equal: the report may say that T=0 agent runs re-run bit for bit on three studies (clark, cao, satpathy), and that satpathy's 14 never-applied corrections repeat",
+ "self_checks": {
+  "satpathy: the reference is M1's run 43bd": true,
+  "satpathy: M1 facts as in the predictions file": true,
+  "satpathy: compare_runs and the merged timeline agree": true,
+  "satpathy: same settings as M1 apart from the replicate label": true,
+  "cao: the reference is M1's run f69b": true,
+  "cao: M1 facts as in the predictions file": true,
+  "cao: compare_runs and the merged timeline agree": true,
+  "cao: same settings as M1 apart from the replicate label": true,
+  "satpathy: M1 mismatched rows = E7 out_oos (14)": true,
+  "cao: M1 mismatched rows = E7 out_oos (0)": true,
+  "satpathy: the plan's check step agrees ({'status': 'ok', 'rc': 0, 'equal': True})": true,
+  "cao: the plan's check step agrees ({'status': 'ok', 'rc': 0, 'equal': True})": true
+ },
+ "demo": null
+}

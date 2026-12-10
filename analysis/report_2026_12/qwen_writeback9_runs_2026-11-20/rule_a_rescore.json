@@ -1,0 +1,217 @@
+{
+ "rule": "Rule A: if the agent's first final reply is not a valid bare-JSON plan, but contains exactly one fenced JSON block\nthat passes the unchanged saved_result.parse_plan validation, that block is the plan. Otherwise the run keeps its\ncurrent outcome (plan repair as in writeback_v1).",
+ "totals": {
+  "studies_saved": 8,
+  "official_top1": 118,
+  "rule_a_top1": 118,
+  "n_annotated": 133,
+  "targets_changed_by_repair": 8,
+  "changed_annotated": 1
+ },
+ "runs": [
+  {
+   "study": "clark",
+   "run_id": "qwenwb-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-clark-20261119T143526Z-8fac",
+   "repair_calls": 1,
+   "official_status": "saved",
+   "official_top1": 12,
+   "n_annotated": 14,
+   "draft_source": "claims_raw.md",
+   "first_reply_bare_json": false,
+   "fenced_json_blocks": 1,
+   "rule_a": "fenced plan used",
+   "rule_a_top1": 12,
+   "targets_changed_by_repair": []
+  },
+  {
+   "study": "dou",
+   "run_id": "qwenwb-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-dou-20261120T051147Z-2cc8",
+   "repair_calls": 0,
+   "official_status": "failed",
+   "official_top1": null,
+   "n_annotated": 20,
+   "draft_source": "none",
+   "rule_a": "not applicable: no plan reply",
+   "rule_a_top1": null,
+   "first_reply_bare_json": false
+  },
+  {
+   "study": "mcdermott",
+   "run_id": "qwenwb-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-mcdermott-20261120T080356Z-a52f",
+   "repair_calls": 1,
+   "official_status": "saved",
+   "official_top1": 11,
+   "n_annotated": 14,
+   "draft_source": "claims_raw.md",
+   "first_reply_bare_json": false,
+   "fenced_json_blocks": 1,
+   "rule_a": "fenced plan used",
+   "rule_a_top1": 11,
+   "targets_changed_by_repair": []
+  },
+  {
+   "study": "wang",
+   "run_id": "qwenwb-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-wang-20261120T084809Z-95ea",
+   "repair_calls": 1,
+   "official_status": "saved",
+   "official_top1": 19,
+   "n_annotated": 20,
+   "draft_source": "claims_raw.md",
+   "first_reply_bare_json": false,
+   "fenced_json_blocks": 1,
+   "rule_a": "fenced plan used",
+   "rule_a_top1": 19,
+   "targets_changed_by_repair": []
+  },
+  {
+   "study": "huang",
+   "run_id": "qwenwb-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-huang-20261120T092248Z-0fe6",
+   "repair_calls": 1,
+   "official_status": "saved",
+   "official_top1": 17,
+   "n_annotated": 21,
+   "draft_source": "claims_raw.md",
+   "first_reply_bare_json": false,
+   "fenced_json_blocks": 1,
+   "rule_a": "fenced plan used",
+   "rule_a_top1": 17,
+   "targets_changed_by_repair": [
+    {
+     "source": "mutation_count",
+     "draft": "somatic_mutation_indexes",
+     "written": null,
+     "annotated": false,
+     "draft_correct": null,
+     "written_correct": null
+    },
+    {
+     "source": "smoke_age_start",
+     "draft": "age_at_onset",
+     "written": null,
+     "annotated": true,
+     "draft_correct": false,
+     "written_correct": false
+    }
+   ]
+  },
+  {
+   "study": "cao",
+   "run_id": "qwenwb-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-cao-20261120T101000Z-5f99",
+   "repair_calls": 1,
+   "official_status": "saved",
+   "official_top1": 28,
+   "n_annotated": 29,
+   "draft_source": "claims_raw.md",
+   "first_reply_bare_json": false,
+   "fenced_json_blocks": 1,
+   "rule_a": "fenced plan used",
+   "rule_a_top1": 28,
+   "targets_changed_by_repair": []
+  },
+  {
+   "study": "vasaikar",
+   "run_id": "qwenwb-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-vasaikar-20261120T105314Z-d733",
+   "repair_calls": 1,
+   "official_status": "saved",
+   "official_top1": 14,
+   "n_annotated": 15,
+   "draft_source": "claims_raw.md",
+   "first_reply_bare_json": false,
+   "fenced_json_blocks": 1,
+   "rule_a": "fenced plan used",
+   "rule_a_top1": 14,
+   "targets_changed_by_repair": [
+    {
+     "source": "ESTIMATEScore",
+     "draft": "copy_number_estimates",
+     "written": null,
+     "annotated": false,
+     "draft_correct": null,
+     "written_correct": null
+    },
+    {
+     "source": "Hypermutation_status",
+     "draft": "somatic_mutation_indexes",
+     "written": null,
+     "annotated": false,
+     "draft_correct": null,
+     "written_correct": null
+    },
+    {
+     "source": "Mucinous",
+     "draft": "columnar_mucosa_present",
+     "written": null,
+     "annotated": false,
+     "draft_correct": null,
+     "written_correct": null
+    },
+    {
+     "source": "Polyps_History",
+     "draft": "prior_treatment",
+     "written": null,
+     "annotated": false,
+     "draft_correct": null,
+     "written_correct": null
+    },
+    {
+     "source": "mRNA-seq",
+     "draft": "test_analyte_type",
+     "written": "gene_expressions",
+     "annotated": false,
+     "draft_correct": null,
+     "written_correct": null
+    }
+   ]
+  },
+  {
+   "study": "krug",
+   "run_id": "qwenwb-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-krug-20261120T120534Z-cc71",
+   "repair_calls": 1,
+   "official_status": "saved",
+   "official_top1": 4,
+   "n_annotated": 5,
+   "draft_source": "claims_raw.md",
+   "first_reply_bare_json": false,
+   "fenced_json_blocks": 1,
+   "rule_a": "fenced plan used",
+   "rule_a_top1": 4,
+   "targets_changed_by_repair": [
+    {
+     "source": "ESTIMATE.Stromal.Score",
+     "draft": null,
+     "written": "percent_stromal_cells",
+     "annotated": false,
+     "draft_correct": null,
+     "written_correct": null
+    }
+   ]
+  },
+  {
+   "study": "gillette",
+   "run_id": "qwenwb-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-gillette-20261120T130405Z-925f",
+   "repair_calls": 1,
+   "official_status": "saved",
+   "official_top1": 13,
+   "n_annotated": 15,
+   "draft_source": "claims_raw.md",
+   "first_reply_bare_json": false,
+   "fenced_json_blocks": 1,
+   "rule_a": "fenced plan used",
+   "rule_a_top1": 13,
+   "targets_changed_by_repair": []
+  },
+  {
+   "study": "satpathy",
+   "run_id": "qwenwb-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-satpathy-20261120T141117Z-d0da",
+   "repair_calls": 1,
+   "official_status": "failed",
+   "official_top1": null,
+   "n_annotated": 12,
+   "draft_source": "repair request previous_draft (cut at 60000 chars)",
+   "first_reply_bare_json": false,
+   "fenced_json_blocks": 1,
+   "rule_a": "not applicable: fenced plan invalid (Unknown GDC target for 'Pathology.based.histology.assessment': 'histologic_type'. Use an exact GDC name or null.); repair as before",
+   "rule_a_top1": null
+  }
+ ]
+}

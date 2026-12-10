@@ -1,0 +1,63 @@
+{
+  "completed_audited": 9,
+  "assessable": 9,
+  "with_detected_mismatch": 9,
+  "mismatch_rows": 257,
+  "unresolved_rows": 0,
+  "skipped": [],
+  "eligible": {
+    "G3": 9,
+    "W-a": 9
+  },
+  "unpaired_W_b": [
+    "clark:Z1",
+    "huang:Z",
+    "mcdermott:Z"
+  ],
+  "W_c": "The original W-c inclusion rule requires measured T=0. Hosted sampling is provider-managed.",
+  "G3": "One corrective turn per eligible source. Its predictions are stored in a separate child run.",
+  "W": "One independent question per eligible W-a/W-b case; no model-requested tool is executed.",
+  "interventions": {
+    "G3-3094551762fdc364c8": {
+      "status": "ok",
+      "run_dir": "~/Desktop/Big Data/final project/docs/codex_runs_2026-11-19/e7/interventions/G3-3094551762fdc364c8/runs/codex_e7-G3-huang-20261119T141404Z-8511"
+    },
+    "W-a-a33f52dff477231487": {
+      "status": "ok",
+      "run_dir": "~/Desktop/Big Data/final project/docs/codex_runs_2026-11-19/e7/interventions/W-a-a33f52dff477231487/runs/codex_e7-W_a-huang-20261119T141530Z-f2b0"
+    },
+    "G3-b4bbf294cf5234f8db": {
+      "status": "ok",
+      "run_dir": "~/Desktop/Big Data/final project/docs/codex_runs_2026-11-19/e7/interventions/G3-b4bbf294cf5234f8db/runs/codex_e7-G3-mcdermott-20261119T141139Z-1343"
+    },
+    "W-a-bf37129aa7f5840fc6": {
+      "status": "ok",
+      "run_dir": "~/Desktop/Big Data/final project/docs/codex_runs_2026-11-19/e7/interventions/W-a-bf37129aa7f5840fc6/runs/codex_e7-W_a-mcdermott-20261119T141312Z-23a7"
+    },
+    "G3-5b3efb3c894f20b63d": {
+      "status": "ok",
+      "run_dir": "~/Desktop/Big Data/final project/docs/codex_runs_2026-11-19/e7/interventions/G3-5b3efb3c894f20b63d/runs/codex_e7-G3-wang-20261119T141320Z-be4e"
+    },
+    "W-a-c9e16f50b51650c813": {
+      "status": "ok",
+      "run_dir": "~/Desktop/Big Data/final project/docs/codex_runs_2026-11-19/e7/interventions/W-a-c9e16f50b51650c813/runs/codex_e7-W_a-wang-20261119T141345Z-1ce1"
+    },
+    "G3-a99c4ea9866f5ccd88": {
+      "status": "ok",
+      "run_dir": "~/Desktop/Big Data/final project/docs/codex_runs_2026-11-19/e7/interventions/G3-a99c4ea9866f5ccd88/runs/codex_e7-G3-cao-20261119T141537Z-8f12"
+    },
+    "W-a-55871a167a11878063": {
+      "status": "not_started",
+      "reason": "Workflow changed before dispatch."
+    },
+    "G3-759768282cd5a284a0": {
+      "status": "context_limit",
+      "run_dir": "~/Desktop/Big Data/final project/docs/codex_runs_2026-11-19/e7/interventions/G3-759768282cd5a284a0/runs/codex_e7-G3-clark-20261119T140548Z-d054",
+      "partial_outcome": "~/Desktop/Big Data/final project/docs/codex_runs_2026-11-19/e7/interventions/G3-759768282cd5a284a0/runs/codex_e7-G3-clark-20261119T140548Z-d054/partial/outcome.json"
+    },
+    "W-a-f897a036cb1a5f4cb7": {
+      "status": "ok",
+      "run_dir": "~/Desktop/Big Data/final project/docs/codex_runs_2026-11-19/e7/interventions/W-a-f897a036cb1a5f4cb7/runs/codex_e7-W_a-clark-20261119T140756Z-dade"
+    }
+  }
+}

@@ -1,0 +1,620 @@
+{
+ "A_against_agent": {
+  "columns": 165,
+  "agent_t0_right": 136,
+  "m6_right": 137,
+  "magneto_k2_right": 125,
+  "no_llm_right": 112,
+  "both_right": 130,
+  "agent_only": 6,
+  "m6_only": 7,
+  "both_wrong": 22,
+  "mcnemar_exact_p": 1.0,
+  "either_right": 143,
+  "agent_only_columns": [
+   "clark|Grade",
+   "dou|Treatment_naive",
+   "gillette|Stage",
+   "mcdermott|Histological Subtype",
+   "vasaikar|PT",
+   "vasaikar|Subsite"
+  ],
+  "m6_only_columns": [
+   "dou|Clin_Stage_Dist_Mets-cM",
+   "dou|Histologic_Grade_FIGO",
+   "dou|Path_Stage_Reg_Lymph_Nodes-pN",
+   "gillette|Weight.kg",
+   "huang|clinic_staging_dist_metas",
+   "mcdermott|Site of Disease",
+   "mcdermott|Tumor Residual Disease (for the max diameter of the largest remaining tumor nodule)"
+  ],
+  "by_study": {
+   "cao": {
+    "columns": 29,
+    "agent_t0": 28,
+    "m6": 28,
+    "magneto_k2": 26
+   },
+   "clark": {
+    "columns": 14,
+    "agent_t0": 12,
+    "m6": 11,
+    "magneto_k2": 10
+   },
+   "dou": {
+    "columns": 20,
+    "agent_t0": 12,
+    "m6": 14,
+    "magneto_k2": 11
+   },
+   "gillette": {
+    "columns": 15,
+    "agent_t0": 13,
+    "m6": 13,
+    "magneto_k2": 12
+   },
+   "huang": {
+    "columns": 21,
+    "agent_t0": 15,
+    "m6": 16,
+    "magneto_k2": 14
+   },
+   "krug": {
+    "columns": 5,
+    "agent_t0": 4,
+    "m6": 4,
+    "magneto_k2": 4
+   },
+   "mcdermott": {
+    "columns": 14,
+    "agent_t0": 9,
+    "m6": 10,
+    "magneto_k2": 8
+   },
+   "satpathy": {
+    "columns": 12,
+    "agent_t0": 10,
+    "m6": 10,
+    "magneto_k2": 10
+   },
+   "vasaikar": {
+    "columns": 15,
+    "agent_t0": 14,
+    "m6": 12,
+    "magneto_k2": 12
+   },
+   "wang": {
+    "columns": 20,
+    "agent_t0": 19,
+    "m6": 19,
+    "magneto_k2": 18
+   }
+  }
+ },
+ "B_time_same_columns": {
+  "studies": [
+   "cao",
+   "dou",
+   "gillette",
+   "huang",
+   "krug",
+   "satpathy",
+   "vasaikar"
+  ],
+  "columns": 117,
+  "k2_tool": [
+   "rank_schema_matches"
+  ],
+  "k2": {
+   "latency_median_s": 27.042,
+   "latency_mean_s": 28.5321,
+   "thinking_chars_median": 1010.0,
+   "wall_s_per_column": 29.6103
+  },
+  "k10": {
+   "latency_median_s": 68.622,
+   "latency_mean_s": 74.2141,
+   "thinking_chars_median": 1747.0,
+   "wall_s_per_column": 75.4436
+  },
+  "ratio_latency_median": 2.5376,
+  "ratio_latency_mean": 2.6011,
+  "ratio_wall_per_column": 2.5479,
+  "by_study_wall_s_per_column": {
+   "cao": {
+    "k2": 28.1345,
+    "k10": 71.9138
+   },
+   "dou": {
+    "k2": 30.395,
+    "k10": 84.74
+   },
+   "gillette": {
+    "k2": 27.7067,
+    "k10": 69.3533
+   },
+   "huang": {
+    "k2": 31.1714,
+    "k10": 80.4619
+   },
+   "krug": {
+    "k2": 33.02,
+    "k10": 77.46
+   },
+   "satpathy": {
+    "k2": 31.0,
+    "k10": 66.525
+   },
+   "vasaikar": {
+    "k2": 28.8867,
+    "k10": 75.4
+   }
+  }
+ },
+ "C_history": {
+  "columns": [
+   {
+    "column": "cao|histology_diagnosis",
+    "history_right": true,
+    "history_prompts": [
+     [
+      8,
+      true
+     ]
+    ],
+    "same_10_candidate_prompt_in_history": false,
+    "m6_right": true,
+    "match": true
+   },
+   {
+    "column": "cao|pathologic_staging_regional_lymph_nodes_pn",
+    "history_right": true,
+    "history_prompts": [
+     [
+      8,
+      true
+     ]
+    ],
+    "same_10_candidate_prompt_in_history": false,
+    "m6_right": true,
+    "match": true
+   },
+   {
+    "column": "clark|Path_Stage_Reg_Lymph_Nodes_pN",
+    "history_right": true,
+    "history_prompts": [
+     [
+      10,
+      true
+     ],
+     [
+      8,
+      true
+     ]
+    ],
+    "same_10_candidate_prompt_in_history": true,
+    "m6_right": true,
+    "match": true
+   },
+   {
+    "column": "clark|Tumor/Normal",
+    "history_right": true,
+    "history_prompts": [
+     [
+      10,
+      true
+     ],
+     [
+      5,
+      true
+     ],
+     [
+      8,
+      true
+     ]
+    ],
+    "same_10_candidate_prompt_in_history": true,
+    "m6_right": true,
+    "match": true
+   },
+   {
+    "column": "dou|Histologic_type",
+    "history_right": false,
+    "history_prompts": [
+     [
+      5,
+      false
+     ]
+    ],
+    "same_10_candidate_prompt_in_history": false,
+    "m6_right": false,
+    "match": true
+   },
+   {
+    "column": "dou|Treatment_naive",
+    "history_right": true,
+    "history_prompts": [
+     [
+      5,
+      true
+     ]
+    ],
+    "same_10_candidate_prompt_in_history": false,
+    "m6_right": false,
+    "match": false
+   },
+   {
+    "column": "gillette|Stage",
+    "history_right": true,
+    "history_prompts": [
+     [
+      5,
+      true
+     ]
+    ],
+    "same_10_candidate_prompt_in_history": false,
+    "m6_right": false,
+    "match": false
+   },
+   {
+    "column": "huang|tumor_site_original",
+    "history_right": true,
+    "history_prompts": [
+     [
+      5,
+      true
+     ]
+    ],
+    "same_10_candidate_prompt_in_history": false,
+    "m6_right": true,
+    "match": true
+   },
+   {
+    "column": "mcdermott|Histological Subtype",
+    "history_right": false,
+    "history_prompts": [
+     [
+      5,
+      false
+     ],
+     [
+      8,
+      false
+     ],
+     [
+      10,
+      false
+     ]
+    ],
+    "same_10_candidate_prompt_in_history": true,
+    "m6_right": false,
+    "match": true
+   },
+   {
+    "column": "mcdermott|Site of Disease",
+    "history_right": true,
+    "history_prompts": [
+     [
+      5,
+      true
+     ]
+    ],
+    "same_10_candidate_prompt_in_history": false,
+    "m6_right": true,
+    "match": true
+   },
+   {
+    "column": "mcdermott|Tumor Residual Disease (for the max diameter of the largest remaining tumor nodule)",
+    "history_right": true,
+    "history_prompts": [
+     [
+      5,
+      true
+     ],
+     [
+      8,
+      true
+     ],
+     [
+      10,
+      true
+     ],
+     [
+      6,
+      true
+     ]
+    ],
+    "same_10_candidate_prompt_in_history": true,
+    "m6_right": true,
+    "match": true
+   },
+   {
+    "column": "vasaikar|PT",
+    "history_right": true,
+    "history_prompts": [
+     [
+      5,
+      true
+     ]
+    ],
+    "same_10_candidate_prompt_in_history": false,
+    "m6_right": false,
+    "match": false
+   },
+   {
+    "column": "vasaikar|Stage",
+    "history_right": false,
+    "history_prompts": [
+     [
+      5,
+      false
+     ]
+    ],
+    "same_10_candidate_prompt_in_history": false,
+    "m6_right": true,
+    "match": false
+   },
+   {
+    "column": "wang|tumor_reoccur_after_treatment",
+    "history_right": true,
+    "history_prompts": [
+     [
+      8,
+      true
+     ],
+     [
+      5,
+      true
+     ]
+    ],
+    "same_10_candidate_prompt_in_history": false,
+    "m6_right": true,
+    "match": true
+   }
+  ],
+  "matches": 10,
+  "with_the_same_prompt": {
+   "columns": 4,
+   "matches": 4
+  },
+  "other_list_sizes_only": {
+   "columns": 10,
+   "matches": 6,
+   "list_sizes": [
+    5,
+    8
+   ]
+  },
+  "mismatches": [
+   "dou|Treatment_naive",
+   "gillette|Stage",
+   "vasaikar|PT",
+   "vasaikar|Stage"
+  ]
+ },
+ "D_o16_threshold": {
+  "magneto_top1_below_0.9": {
+   "columns": 75,
+   "changed": 30,
+   "gains": 11,
+   "breaks": 2,
+   "wrong_to_other_wrong": 10,
+   "right_to_other_right": 7,
+   "wrong_unchanged": 13
+  },
+  "magneto_top1_0.9_or_more": {
+   "columns": 90,
+   "changed": 3,
+   "gains": 3,
+   "breaks": 0,
+   "wrong_to_other_wrong": 0,
+   "right_to_other_right": 0,
+   "wrong_unchanged": 3
+  },
+  "changed_at_0.9_or_more": [
+   {
+    "column": "dou|Clin_Stage_Dist_Mets-cM",
+    "magneto_top1_score": 0.9,
+    "k2": "ensat_clinical_m",
+    "m6": "ajcc_clinical_m",
+    "m6_right": true,
+    "gold_rank": 3
+   },
+   {
+    "column": "huang|clinic_staging_dist_metas",
+    "magneto_top1_score": 0.9,
+    "k2": "ensat_clinical_m",
+    "m6": "ajcc_clinical_m",
+    "m6_right": true,
+    "gold_rank": 3
+   },
+   {
+    "column": "mcdermott|Site of Disease",
+    "magneto_top1_score": 0.9,
+    "k2": "treatment_anatomic_site",
+    "m6": "primary_site",
+    "m6_right": true,
+    "gold_rank": 3
+   }
+  ]
+ },
+ "E_gold_listed_still_wrong": {
+  "columns": [
+   {
+    "column": "clark|Grade",
+    "gold_rank": 1,
+    "m6": "who_nte_grade",
+    "m6_score": 0.9,
+    "gap12": 0.05,
+    "gold_tied_at_top": false,
+    "class": "Magneto right at k=2"
+   },
+   {
+    "column": "dou|Histologic_type",
+    "gold_rank": 5,
+    "m6": "histologic_progression_type",
+    "m6_score": 0.4,
+    "gap12": 0.05,
+    "gold_tied_at_top": false,
+    "class": "agent: reranked, gold listed"
+   },
+   {
+    "column": "dou|Treatment_naive",
+    "gold_rank": 2,
+    "m6": "treatment_effect_indicator",
+    "m6_score": 0.35,
+    "gap12": 0.0,
+    "gold_tied_at_top": true,
+    "class": "Magneto error the agent fixed at T=0"
+   },
+   {
+    "column": "gillette|Stage",
+    "gold_rank": 3,
+    "m6": "iss_stage",
+    "m6_score": 0.8,
+    "gap12": 0.3,
+    "gold_tied_at_top": false,
+    "class": "Magneto error the agent fixed at T=0"
+   },
+   {
+    "column": "gillette|Type",
+    "gold_rank": 8,
+    "m6": "type",
+    "m6_score": 0.85,
+    "gap12": 0.05,
+    "gold_tied_at_top": false,
+    "class": "agent: never reranked"
+   },
+   {
+    "column": "huang|histologic_type",
+    "gold_rank": 7,
+    "m6": "histologic_progression_type",
+    "m6_score": 0.35,
+    "gap12": 0.0,
+    "gold_tied_at_top": true,
+    "class": "agent: reranked, gold not among its candidates"
+   },
+   {
+    "column": "huang|tumor_site_curated",
+    "gold_rank": 4,
+    "m6": "max_tumor_bulk_site",
+    "m6_score": 0.85,
+    "gap12": 0.05,
+    "gold_tied_at_top": false,
+    "class": "agent: never reranked"
+   },
+   {
+    "column": "mcdermott|Histological Subtype",
+    "gold_rank": 4,
+    "m6": "wilms_tumor_histologic_subtype",
+    "m6_score": 0.55,
+    "gap12": 0.05,
+    "gold_tied_at_top": false,
+    "class": "Magneto error the agent fixed at T=0"
+   },
+   {
+    "column": "satpathy|Stage",
+    "gold_rank": 3,
+    "m6": "iss_stage",
+    "m6_score": 0.9,
+    "gap12": 0.0,
+    "gold_tied_at_top": true,
+    "class": "agent: never reranked"
+   },
+   {
+    "column": "satpathy|Type",
+    "gold_rank": 8,
+    "m6": "type",
+    "m6_score": 0.85,
+    "gap12": 0.05,
+    "gold_tied_at_top": false,
+    "class": "agent: never reranked"
+   },
+   {
+    "column": "vasaikar|PT",
+    "gold_rank": 3,
+    "m6": "ensat_pathologic_t",
+    "m6_score": 0.85,
+    "gap12": 0.2,
+    "gold_tied_at_top": false,
+    "class": "Magneto error the agent fixed at T=0"
+   },
+   {
+    "column": "vasaikar|Subsite",
+    "gold_rank": 1,
+    "m6": "primary_site",
+    "m6_score": 0.55,
+    "gap12": 0.05,
+    "gold_tied_at_top": false,
+    "class": "Magneto right at k=2"
+   }
+  ],
+  "n": 12,
+  "gold_tied_at_top": 3,
+  "near_tie_gap_0.05_or_less_not_tied": 7,
+  "gap_0.2_or_more": 2,
+  "same_pick_in_two_studies": {
+   "histologic_type -> histologic_progression_type": [
+    "dou",
+    "huang"
+   ],
+   "stage -> iss_stage": [
+    "gillette",
+    "satpathy"
+   ],
+   "type -> type": [
+    "gillette",
+    "satpathy"
+   ]
+  },
+  "ties_at_top_all_165": {
+   "columns": 20,
+   "with_gold_in_the_tie": 20,
+   "of_those_right": 17
+  }
+ },
+ "F_breaks": [
+  {
+   "column": "clark|Grade",
+   "k2": "tumor_grade",
+   "m6": "who_nte_grade",
+   "m6_pick_rank_in_list": 2,
+   "pick_was_in_the_2_list": true,
+   "m6_score": 0.9,
+   "gap12": 0.05
+  },
+  {
+   "column": "vasaikar|Subsite",
+   "k2": "biospecimen_anatomic_site",
+   "m6": "primary_site",
+   "m6_pick_rank_in_list": 4,
+   "pick_was_in_the_2_list": false,
+   "m6_score": 0.55,
+   "gap12": 0.05
+  }
+ ],
+ "G_top1_position_in_list": {
+  "counts": {
+   "1": 120,
+   "2": 17,
+   "3": 11,
+   "4": 5,
+   "5": 2,
+   "6": 2,
+   "7": 4,
+   "8": 1,
+   "9": 1,
+   "10": 2
+  },
+  "not_first": 45
+ },
+ "checks": {
+  "A: agent right = 165 - 29 = ten-study pool (136), per study too": true,
+  "A: 2x2 sums to 165; M6 right = judge": true,
+  "B: E2 item 2 T=0 = 117 calls with 2 candidates on the same columns as M6 (7 studies)": true,
+  "C: 14 history columns, matches = judge's P6": true,
+  "D: 165 columns; gains and breaks = judge (14, 2); changes split into the four kinds": true,
+  "E: 149 with gold listed - 137 right = 12 still wrong": true,
+  "F: break picks are among the 10 candidates": true
+ }
+}

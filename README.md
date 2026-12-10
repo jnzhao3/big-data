@@ -62,6 +62,12 @@ The task has two parts, and every result in the repo belongs to one of them:
 | [`hbench/`](hbench/README.md) | The shared library: prediction format, scoring, run logging and checks. `tests/` holds its tests | SM, VM |
 | [`experiments/qwen_local/`](experiments/qwen_local/README.md) | Two methods on local Qwen, `clark_match` and Magneto, with the feasibility study's results | SM |
 | [`experiments/e1_noise_floor/`](experiments/e1_noise_floor/README.md) | E1: the engine's noise floor. Stage 1 results, the synthetic tool loop, the run-plan executor and the analyses | SM |
+| [`experiments/e2_magneto/`](experiments/e2_magneto/README.md) | E2: Magneto on local Qwen without the agent, with two or ten candidates | SM |
+| `experiments/e7_claims/` | E7: the agent's final report against its saved mapping, and the "why?" probe | SM |
+| `experiments/codex_agent/` | The BDI-Kit agent and tool driven by Codex, with the write-back flow | SM |
+| `experiments/opus_agent/` | The same runs with Claude Opus through the Claude CLI | SM |
+| `experiments/qwen_writeback/` | The write-back flow on local Qwen | SM |
+| [`analysis/report_2026_12/`](analysis/report_2026_12/README.md) | Derived tables and scripts behind the final report's audit results and figures | SM |
 | `notebooks/` | Exploration notebooks and draft scripts | |
 
 The planned experiments, which the run logs are built for:

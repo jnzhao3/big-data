@@ -1,0 +1,49 @@
+scored columns: 48 | missing from m6: []
+T=1 errors: 140 of 768
+always right (0/16)    columns=34  T=1 errors=  0  T=0 wrong=0
+mixed (1-15/16)        columns=10  T=1 errors= 76  T=0 wrong=4
+always wrong (16/16)   columns= 4  T=1 errors= 64  T=0 wrong=4
+columns wrong in >=12 of 16 runs: 8 errors on them: 119
+distribution of wrong-run counts: [(0, 34), (1, 2), (2, 1), (4, 1), (5, 1), (8, 1), (12, 1), (13, 1), (15, 2), (16, 4)]
+changed pairs: 488 of 3456 {'always right (0/16)': 147, 'mixed (1-15/16)': 267, 'always wrong (16/16)': 74}
+majority of 16 right: 40 | T=0 right: 40 | T=0 answer == T=1 majority: 41 of 48
+
+Gold rank in Magneto's list, by T=1 bucket:
+  always right (0/16)    {'in top 2': 34}
+  mixed (1-15/16)        {'in top 2': 2, 'rank 3-10': 6, 'not in top 10': 2}
+  always wrong (16/16)   {'not in top 10': 4}
+Gold rank for the T=0 wrong columns: {'not in top 10': 6, 'rank 3-10': 2}
+Gold rank for all 48: {'in top 2': 36, 'not in top 10': 6, 'rank 3-10': 6}
+T=1 errors by gold rank: {'in top 2': 5, 'not in top 10': 92, 'rank 3-10': 43}
+
+T=0 wrong columns:
+  clark     Histologic_Type                  T=1 wrong 16/16  gold rank  0  class=agent: reranked, gold not among its candidates  gold=primary_diagnosis  T0 pred=cog_renal_stage
+  clark     Tumor_Site                       T=1 wrong 16/16  gold rank  0  class=agent: reranked, gold not among its candidates  gold=primary_site|site_of_resection_or_biopsy|tissue_or_organ_of_origin  T0 pred=percent_tumor_nuclei
+  mcdermott Anatomic site of Tumor Specimen  T=1 wrong 16/16  gold rank  0  class=agent: never reranked  gold=biospecimen_anatomic_site|site_of_resection_or_biopsy  T0 pred=max_tumor_bulk_site
+  mcdermott Ischemia Time for Tumor Tissue   T=1 wrong 16/16  gold rank  0  class=agent: reranked, gold not among its candidates  gold=time_between_clamping_and_freezing|time_between_excision_and_freezing  T0 pred=vascular_invasion_present
+  mcdermott Site of Disease                  T=1 wrong 15/16  gold rank  3  class=agent: never reranked  gold=primary_site|tissue_or_organ_of_origin  T0 pred=treatment_anatomic_site
+  mcdermott Tumor Residual Disease (for the max diameter of the largest remaining tumor nodule) T=1 wrong  8/16  gold rank  3  class=agent: never reranked  gold=residual_tumor_measurement  T0 pred=tumor_largest_dimension_diameter
+  mcdermott Tumor Stage (Pathological) Ovary FIGO Staging System T=1 wrong 15/16  gold rank  0  class=agent: reranked, gold not among its candidates  gold=figo_stage  T0 pred=ajcc_clinical_stage
+  wang      path_diag_to_last_contact_days   T=1 wrong 13/16  gold rank  0  class=agent: reranked, gold not among its candidates  gold=days_to_last_follow_up  T0 pred=days_to_pathology_detail
+
+Always-wrong or mostly-wrong columns (>=12/16):
+  clark     Histologic_Type                  T=1 wrong 16/16  distinct=3  gold rank  0  T0 wrong=True  class=agent: reranked, gold not among its candidates
+  clark     Tumor_Site                       T=1 wrong 16/16  distinct=5  gold rank  0  T0 wrong=True  class=agent: reranked, gold not among its candidates
+  mcdermott Anatomic site of Tumor Specimen  T=1 wrong 16/16  distinct=1  gold rank  0  T0 wrong=True  class=agent: never reranked
+  mcdermott Ischemia Time for Tumor Tissue   T=1 wrong 16/16  distinct=1  gold rank  0  T0 wrong=True  class=agent: reranked, gold not among its candidates
+  mcdermott Site of Disease                  T=1 wrong 15/16  distinct=2  gold rank  3  T0 wrong=True  class=agent: never reranked
+  mcdermott Tumor Stage (Pathological) Ovary FIGO Staging System T=1 wrong 15/16  distinct=4  gold rank  0  T0 wrong=True  class=agent: reranked, gold not among its candidates
+  wang      path_diag_to_last_contact_days   T=1 wrong 13/16  distinct=3  gold rank  0  T0 wrong=True  class=agent: reranked, gold not among its candidates
+  mcdermott Histological Subtype             T=1 wrong 12/16  distinct=2  gold rank  4  T0 wrong=False  class=Magneto error the agent fixed at T=0
+
+Mixed columns:
+  mcdermott Site of Disease                  T=1 wrong 15/16  distinct=2  gold rank  3  T0 wrong=True  class=agent: never reranked
+  mcdermott Tumor Stage (Pathological) Ovary FIGO Staging System T=1 wrong 15/16  distinct=4  gold rank  0  T0 wrong=True  class=agent: reranked, gold not among its candidates
+  wang      path_diag_to_last_contact_days   T=1 wrong 13/16  distinct=3  gold rank  0  T0 wrong=True  class=agent: reranked, gold not among its candidates
+  mcdermott Histological Subtype             T=1 wrong 12/16  distinct=2  gold rank  4  T0 wrong=False  class=Magneto error the agent fixed at T=0
+  mcdermott Tumor Residual Disease (for the max diameter of the largest remaining tumor nodule) T=1 wrong  8/16  distinct=2  gold rank  3  T0 wrong=True  class=agent: never reranked
+  clark     Path_Stage_Reg_Lymph_Nodes_pN    T=1 wrong  5/16  distinct=4  gold rank  7  T0 wrong=False  class=Magneto error the agent fixed at T=0
+  clark     Grade                            T=1 wrong  4/16  distinct=2  gold rank  1  T0 wrong=False  class=Magneto right at k=2
+  clark     Tumor/Normal                     T=1 wrong  2/16  distinct=2  gold rank  3  T0 wrong=False  class=Magneto error the agent fixed at T=0
+  wang      ethnicity_self_identify          T=1 wrong  1/16  distinct=2  gold rank  2  T0 wrong=False  class=Magneto right at k=2
+  wang      tumor_reoccur_after_treatment    T=1 wrong  1/16  distinct=2  gold rank  5  T0 wrong=False  class=Magneto error the agent fixed at T=0

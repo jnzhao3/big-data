@@ -1,0 +1,25 @@
+M7-P1: held  {"calls": [109, 109], "first_divergence": "none"}
+M7-P2: held  {"calls": [54, 54], "first_divergence": "none"}
+M7-P3: held  {"satpathy": {"claims_equal": true, "state_equal": true, "sm": [10, 12], "sm_as_m1": true}, "cao": {"claims_equal": true, "state_equal": true, "sm": [28, 29], "sm_as_m1": true}}
+M7-P4: held  {"satpathy_mismatched_rows": 14, "same_rows_as_m1": true, "all_unapplied": true, "cao_mismatched_rows": 0}
+M7-P5: held  {"audit": {"satpathy": {"n_calls": 109, "matched": 109, "foreign_tasks": 0}, "cao": {"n_calls": 54, "matched": 54, "foreign_tasks": 0}}, "engine_checks_ok": true}
+M7-P6: held  {"wall_ratio": {"satpathy": 1.0, "cao": 1.0}, "same_call_latency_ratio": {"satpathy": 1.0, "cao": 1.0}, "step_secs": {"satpathy": [4755.2, 4755.2], "cao": [2433.5, 2433.5]}}
+M7-P7: held  {"satpathy_longest_agent_call_s": 471.692, "m1": 471.7, "retry_suspected": false}
+decision: both equal: the report may say that T=0 agent runs re-run bit for bit on three studies (clark, cao, satpathy), and that satpathy's 14 never-applied corrections repeat
+demo ae41 vs 7dde: none at None (position None), expected ['none', None]: ok
+demo 2307 vs 7dde: none at None (position None), expected ['none', None]: ok
+demo 7d70 vs 0ac8: llm_seed at agent (position 0), expected ['llm_seed', 'agent']: ok
+demo b7b9 vs 0ac8: llm_seed at tool_llm (position 1), expected ['llm_seed', 'tool_llm']: ok
+demo 0924 vs 7dde: llm_request at tool_llm (position 8), expected ['llm_request', 'tool_llm']: ok
+PASS satpathy: the reference is M1's run 43bd
+PASS satpathy: M1 facts as in the predictions file
+PASS satpathy: compare_runs and the merged timeline agree
+PASS satpathy: same settings as M1 apart from the replicate label
+PASS cao: the reference is M1's run f69b
+PASS cao: M1 facts as in the predictions file
+PASS cao: compare_runs and the merged timeline agree
+PASS cao: same settings as M1 apart from the replicate label
+PASS satpathy: M1 mismatched rows = E7 out_oos (14)
+PASS cao: M1 mismatched rows = E7 out_oos (0)
+PASS rerun_diff on E4 pairs gives the known first divergence (5 pairs)
+11 checks, 0 failed

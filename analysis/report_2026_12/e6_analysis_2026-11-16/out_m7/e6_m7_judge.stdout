@@ -1,0 +1,21 @@
+M7-P1: held  {"calls": [109, 109], "first_divergence": "none"}
+M7-P2: held  {"calls": [54, 54], "first_divergence": "none"}
+M7-P3: held  {"satpathy": {"claims_equal": true, "state_equal": true, "sm": [10, 12], "sm_as_m1": true}, "cao": {"claims_equal": true, "state_equal": true, "sm": [28, 29], "sm_as_m1": true}}
+M7-P4: held  {"satpathy_mismatched_rows": 14, "same_rows_as_m1": true, "all_unapplied": true, "cao_mismatched_rows": 0}
+M7-P5: held  {"audit": {"satpathy": {"n_calls": 109, "matched": 109, "foreign_tasks": 0}, "cao": {"n_calls": 54, "matched": 54, "foreign_tasks": 0}}, "engine_checks_ok": true}
+M7-P6: held  {"wall_ratio": {"satpathy": 0.965, "cao": 0.949}, "same_call_latency_ratio": {"satpathy": 0.962, "cao": 0.938}, "step_secs": {"satpathy": [4586.7, 4755.2], "cao": [2309.8, 2433.5]}}
+M7-P7: held  {"satpathy_longest_agent_call_s": 459.851, "m1": 471.7, "retry_suspected": false}
+decision: both equal: the report may say that T=0 agent runs re-run bit for bit on three studies (clark, cao, satpathy), and that satpathy's 14 never-applied corrections repeat
+PASS satpathy: the reference is M1's run 43bd
+PASS satpathy: M1 facts as in the predictions file
+PASS satpathy: compare_runs and the merged timeline agree
+PASS satpathy: same settings as M1 apart from the replicate label
+PASS cao: the reference is M1's run f69b
+PASS cao: M1 facts as in the predictions file
+PASS cao: compare_runs and the merged timeline agree
+PASS cao: same settings as M1 apart from the replicate label
+PASS satpathy: M1 mismatched rows = E7 out_oos (14)
+PASS cao: M1 mismatched rows = E7 out_oos (0)
+PASS satpathy: the plan's check step agrees ({'status': 'ok', 'rc': 0, 'equal': True})
+PASS cao: the plan's check step agrees ({'status': 'ok', 'rc': 0, 'equal': True})
+12 checks, 0 failed

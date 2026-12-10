@@ -3,6 +3,7 @@ logger, the agent adapter, and the headless driver end to end against a scripted
 stands in for both the agent model and BDI-Kit's LLM matcher. The MCP server is BDI-Kit's real one."""
 
 import asyncio
+import hashlib
 import json
 import uuid
 import os
@@ -43,6 +44,11 @@ class ScriptedOpenAI(BaseHTTPRequestHandler):
             msg = ScriptedOpenAI.script.pop(0) if ScriptedOpenAI.script else {"content": "| a | b |\n|---|---|\n| x | y |"}
         else:
             msg = {"content": '{"term": "male", "score": 0.9}'}
+        if msg.get("http_status"):
+            self.send_response(msg["http_status"])
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         # random ids, as Ollama gives them: a later request echoes them back
         tcs = [{"id": f"call_{uuid.uuid4().hex[:8]}", "type": "function",
                 "function": {"name": n, "arguments": json.dumps(a)}} for i, (n, a) in enumerate(msg.get("tool_calls", []))]
@@ -631,3 +637,115 @@ def test_other_clients_live_under_a_run_plan_parent(tmp_path):
     out = subprocess.run([sys.executable, "-s", str(fake), str(E3)], capture_output=True, text=True,
                          env={**os.environ, "PYTHONPATH": str(REPO_ROOT)}).stdout
     assert str(fake) not in out, out
+
+
+# ------------------------------------------------------------------------------- extra user turns (E7's G3 check)
+
+def _table(title):
+    return f"{title}\n\n| Source | Target | Status |\n|---|---|---|\n| A | b | ✅ OK |"
+
+
+def _extra_file(tmp_path, turns, name="extra.json"):
+    f = tmp_path / name
+    f.write_text(json.dumps(turns), encoding="utf-8")
+    return str(f)
+
+
+def _sm_run(tmp_path, scripted, script, *extra, temperature="0"):
+    """An sm run on clark against the scripted mock; returns (run dir, the agent's request bodies in order)."""
+    ScriptedOpenAI.seen.clear()
+    ScriptedOpenAI.script = list(script)
+    rd = run_agent.main(["--study", "clark", "--task", "sm", "--model", MODEL, "--temperature", temperature,
+                         "--top-p", "1", "--seed", "5", "--engine-protocol", "natural", "--ollama-base", scripted,
+                         "--raw-dir", str(tmp_path / "raw"), "--bdikit-shared", str(tmp_path / "shared"),
+                         "--no-lease", "--allow-other-clients", *extra])
+    return rd, [b for p, b in ScriptedOpenAI.seen if p == "/v1/chat/completions" and b.get("tools")]
+
+
+def _driver_end(rd):
+    return next(e for e in read_events(rd) if e["type"] == "run_end" and e["proc"] == "driver")
+
+
+def test_extra_turns_are_sent_after_the_final_table(tmp_path, scripted, data):
+    """--extra-turns: once the task has its final table, each scripted message is sent as one more user turn, in
+    the same conversation. The task's outcome and claims.md stay the task's; each extra reply has its own file."""
+    turns = ["Check before we finish: row A differs from the current result.", "Show the final table again."]
+    script = [{"reasoning": "Present the table.", "content": _table("Final matches:")},
+              {"reasoning": "I never applied it.", "content": "I will apply it now."},
+              {"content": _table("Fixed matches:")}]
+    rd, bodies = _sm_run(tmp_path, scripted, script, "--extra-turns", _extra_file(tmp_path, turns))
+    ev = read_events(rd)
+    users = [e for e in ev if e["type"] == "note" and e.get("kind") == "user_turn"]
+    assert [u["text"] for u in users[1:]] == turns and [u.get("extra") for u in users] == [None, 1, 2]
+    ends = [e for e in ev if e["type"] == "note" and e.get("kind") == "turn_end"]
+    assert [e["turn"] for e in ends] == [0, 1, 2] and [e.get("extra") for e in ends] == [None, 1, 2]
+    end = _driver_end(rd)
+    assert end["outcome"] == "final_table" and end["followups"] == 0 and end["n_agent_steps"] == 3
+    assert end["extra_turns"] == {"sent": 2, "end": "answered"}
+    assert (rd / "claims.md").read_text(encoding="utf-8").startswith("Final matches:")
+    assert (rd / "claims.extra1.md").read_text(encoding="utf-8") == "I will apply it now."
+    assert (rd / "claims.extra2.md").read_text(encoding="utf-8").startswith("Fixed matches:")
+    sha = hashlib.sha256(json.dumps(turns, ensure_ascii=False).encode()).hexdigest()
+    h = _header(rd)
+    assert h["condition"]["method"]["extra_turns"] == {"n": 2, "sha256": sha}
+    assert h["task"]["extra_turns"] == turns and h["prompts"]["extra_turns"] == sha  # the header hashes prompt texts
+    # an extra request is the request before it, plus the agent's visible reply and the new user message
+    assert len(bodies) == 3
+    assert bodies[1]["messages"] == bodies[0]["messages"] + [
+        {"role": "assistant", "content": _table("Final matches:")}, {"role": "user", "content": turns[0]}]
+    assert check_run(rd)["problems"] == []
+
+
+def test_extra_turns_leave_every_request_of_the_task_unchanged(tmp_path, scripted, data):
+    """A sampled run with a follow-up: with --extra-turns, the task's requests are byte-identical to the run
+    without it, per-call seeds included; the extra request comes after them and gets its own seed."""
+    script = [{"content": "Which file do you mean?"}, {"content": _table("Final matches:")}]
+    rd0, b0 = _sm_run(tmp_path, scripted, script, temperature="0.7")
+    rd1, b1 = _sm_run(tmp_path, scripted, script + [{"content": "Because its values say so."}],
+                      "--extra-turns", _extra_file(tmp_path, ["Why did you keep A?"]), temperature="0.7")
+    assert len(b0) == 2 and len(b1) == 3
+    assert [json.dumps(b, sort_keys=True) for b in b1[:2]] == [json.dumps(b, sort_keys=True) for b in b0]
+    assert b1[2]["seed"] not in {b["seed"] for b in b0}
+    e0, e1 = _driver_end(rd0), _driver_end(rd1)
+    assert e0["outcome"] == e1["outcome"] == "final_table" and e0["followups"] == e1["followups"] == 1
+    assert "extra_turns" not in e0 and "extra_turns" not in _header(rd0)["condition"]["method"]
+    assert (rd0 / "claims.md").read_text(encoding="utf-8") == (rd1 / "claims.md").read_text(encoding="utf-8")
+
+
+def test_extra_turns_are_not_sent_without_a_final_table(tmp_path, scripted, data):
+    rd, bodies = _sm_run(tmp_path, scripted, [{"content": "Which file do you mean?"}] * 2,
+                         "--extra-turns", _extra_file(tmp_path, ["Check."]), "--max-followups", "1")
+    ev = read_events(rd)
+    assert not [e for e in ev if e["type"] == "note" and e.get("kind") == "user_turn" and e.get("extra")]
+    end = _driver_end(rd)
+    assert end["outcome"] == "no_final_table" and end["extra_turns"] == {"sent": 0, "end": "skipped"}
+    assert len(bodies) == 2 and not (rd / "claims.extra1.md").exists()
+    assert check_run(rd)["problems"] == []
+
+
+def test_an_extra_turn_error_stops_the_extra_turns_but_keeps_the_outcome(tmp_path, scripted, data):
+    # 400: the OpenAI client retries a 500 by itself (and would get the mock's default table)
+    script = [{"content": _table("Final matches:")}] + [{"http_status": 400}] * 4
+    rd, bodies = _sm_run(tmp_path, scripted, script, "--extra-turns",
+                         _extra_file(tmp_path, ["Check.", "Show the table again."]))
+    end = _driver_end(rd)
+    assert end["outcome"] == "final_table" and end["status"] == "ok"
+    assert end["extra_turns"]["sent"] == 1 and end["extra_turns"]["end"] == "agent_error"
+    assert (rd / "claims.md").read_text(encoding="utf-8").startswith("Final matches:")
+
+
+@pytest.mark.parametrize("content", ['"one message"', "[]", '["ok", ""]', "[1]", '{"turns": ["a"]}', "not json"])
+def test_extra_turns_file_must_be_a_list_of_messages(tmp_path, content, capsys):
+    f = tmp_path / "x.json"
+    f.write_text(content, encoding="utf-8")
+    with pytest.raises(SystemExit):
+        run_agent.parse_args(["--temperature", "0", "--top-p", "1", "--extra-turns", str(f)])
+    assert "--extra-turns must be a JSON list of non-empty strings" in capsys.readouterr().err
+
+
+def test_extra_turns_file_is_read_into_the_args(tmp_path):
+    a = run_agent.parse_args(["--temperature", "0", "--top-p", "1", "--extra-turns",
+                              _extra_file(tmp_path, ["Check.", "Again."])])
+    assert a.extra_turns == ["Check.", "Again."]
+    assert run_agent.parse_args(["--temperature", "0", "--top-p", "1"]).extra_turns is None
+

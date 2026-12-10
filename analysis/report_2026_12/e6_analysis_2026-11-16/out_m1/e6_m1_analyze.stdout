@@ -1,0 +1,16 @@
+{
+ "L": {
+  "check_step_status": "ok",
+  "final_mapping_equal_to_E4_Z1": true,
+  "wall_min": 21.1877
+ },
+ "P": {
+  "M1-P1": "held",
+  "M1-P2": "held",
+  "M1-P3": "held",
+  "M1-P4": "held",
+  "M1-P5": "held",
+  "M1-P6": "not held",
+  "M1-P7": "held"
+ }
+}

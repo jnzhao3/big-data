@@ -1,0 +1,354 @@
+{
+ "predictions_sha256": "9e63dcfde076b890f76f4a23c9a63f65511b35f421e7bb99c041d20539627e9f",
+ "studies": [
+  "cao",
+  "vasaikar",
+  "krug",
+  "gillette",
+  "satpathy"
+ ],
+ "L": {
+  "check_step_status": "ok",
+  "final_mapping_equal_to_E4_Z1": true,
+  "wall_min": 21.1877
+ },
+ "R": [
+  {
+   "study": "cao",
+   "run_id": "e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-cao-20261116T172346Z-f69b",
+   "outcome": "final_table",
+   "validity": "final_table",
+   "flags": null,
+   "wall_min": 40.5407,
+   "estimate_h": [
+    0.8,
+    1.3
+   ],
+   "agent_steps": 4,
+   "followups": 0,
+   "tool_errors": null,
+   "top1_correct": 28,
+   "n_annotated": 29,
+   "n_columns": 39
+  },
+  {
+   "study": "vasaikar",
+   "run_id": "e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-vasaikar-20261116T180419Z-2e2d",
+   "outcome": "final_table",
+   "validity": "final_table",
+   "flags": null,
+   "wall_min": 54.6025,
+   "estimate_h": [
+    0.9,
+    1.4
+   ],
+   "agent_steps": 4,
+   "followups": 0,
+   "tool_errors": null,
+   "top1_correct": 14,
+   "n_annotated": 15,
+   "n_columns": 45
+  },
+  {
+   "study": "krug",
+   "run_id": "e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-krug-20261116T185857Z-ea60",
+   "outcome": "final_table",
+   "validity": "final_table",
+   "flags": null,
+   "wall_min": 57.9618,
+   "estimate_h": [
+    1.0,
+    1.5
+   ],
+   "agent_steps": 5,
+   "followups": 0,
+   "tool_errors": null,
+   "top1_correct": 4,
+   "n_annotated": 5,
+   "n_columns": 54
+  },
+  {
+   "study": "gillette",
+   "run_id": "e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-gillette-20261116T195656Z-627c",
+   "outcome": "final_table",
+   "validity": "final_table",
+   "flags": null,
+   "wall_min": 55.3799,
+   "estimate_h": [
+    1.2,
+    1.7
+   ],
+   "agent_steps": 5,
+   "followups": 0,
+   "tool_errors": null,
+   "top1_correct": 13,
+   "n_annotated": 15,
+   "n_columns": 67
+  },
+  {
+   "study": "satpathy",
+   "run_id": "e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-satpathy-20261116T205220Z-43bd",
+   "outcome": "final_table",
+   "validity": "final_table",
+   "flags": null,
+   "wall_min": 79.2313,
+   "estimate_h": [
+    1.4,
+    1.9
+   ],
+   "agent_steps": 4,
+   "followups": 0,
+   "tool_errors": null,
+   "top1_correct": 10,
+   "n_annotated": 12,
+   "n_columns": 82
+  }
+ ],
+ "A": {
+  "by_study": {
+   "cao": {
+    "annotated": 29,
+    "agent_t0": 28,
+    "agent_initial": 26,
+    "magneto_t0_e2": 26,
+    "noLLM": 22,
+    "gold_in_top2": 26
+   },
+   "gillette": {
+    "annotated": 15,
+    "agent_t0": 13,
+    "agent_initial": 12,
+    "magneto_t0_e2": 12,
+    "noLLM": 11,
+    "gold_in_top2": 12
+   },
+   "krug": {
+    "annotated": 5,
+    "agent_t0": 4,
+    "agent_initial": 4,
+    "magneto_t0_e2": 4,
+    "noLLM": 4,
+    "gold_in_top2": 4
+   },
+   "satpathy": {
+    "annotated": 12,
+    "agent_t0": 10,
+    "agent_initial": 10,
+    "magneto_t0_e2": 10,
+    "noLLM": 9,
+    "gold_in_top2": 10
+   },
+   "vasaikar": {
+    "annotated": 15,
+    "agent_t0": 14,
+    "agent_initial": 12,
+    "magneto_t0_e2": 12,
+    "noLLM": 10,
+    "gold_in_top2": 12
+   }
+  },
+  "total": {
+   "annotated": 76,
+   "agent_t0": 69,
+   "agent_initial": 64,
+   "magneto_t0_e2": 64,
+   "noLLM": 56,
+   "gold_in_top2": 64
+  },
+  "initial_equals_magneto_t0": {
+   "annotated": 76,
+   "of": 76
+  },
+  "initial_differs_columns": []
+ },
+ "C": {
+  "changes": {
+   "unchanged": 272,
+   "changed_unannotated": 10,
+   "fixed": 5
+  },
+  "broken": 0,
+  "changed_without_rerank": 0,
+  "changed": 15
+ },
+ "F": {
+  "reranked": {
+   "n": 76,
+   "flagged": 9,
+   "errors": 7,
+   "tp": 2,
+   "precision": 0.2222,
+   "recall": 0.2857
+  },
+  "changed": {
+   "n": 76,
+   "flagged": 5,
+   "errors": 7,
+   "tp": 0,
+   "precision": 0.0,
+   "recall": 0.0
+  },
+  "magneto_t0": {
+   "n": 76,
+   "flagged": 5,
+   "errors": 7,
+   "tp": 1,
+   "precision": 0.2,
+   "recall": 0.1429
+  },
+  "reranked_or_magneto": {
+   "n": 76,
+   "flagged": 14,
+   "errors": 7,
+   "tp": 3,
+   "precision": 0.2143,
+   "recall": 0.4286
+  }
+ },
+ "U": {
+  "unannotated": 211,
+  "answered_with_target": 211,
+  "share": 1.0
+ },
+ "X": {
+  "clark": {
+   "annotated": 14,
+   "agent_t0": 12,
+   "magneto_t0_e2": 10,
+   "noLLM": 10
+  },
+  "huang": {
+   "annotated": 21,
+   "agent_t0": 15,
+   "magneto_t0_e2": 14,
+   "noLLM": 12
+  },
+  "mcdermott": {
+   "annotated": 14,
+   "agent_t0": 9,
+   "magneto_t0_e2": 8,
+   "noLLM": 7
+  },
+  "wang": {
+   "annotated": 20,
+   "agent_t0": 19,
+   "magneto_t0_e2": 18,
+   "noLLM": 17
+  },
+  "cao": {
+   "annotated": 29,
+   "agent_t0": 28,
+   "magneto_t0_e2": 26,
+   "noLLM": 22
+  },
+  "gillette": {
+   "annotated": 15,
+   "agent_t0": 13,
+   "magneto_t0_e2": 12,
+   "noLLM": 11
+  },
+  "krug": {
+   "annotated": 5,
+   "agent_t0": 4,
+   "magneto_t0_e2": 4,
+   "noLLM": 4
+  },
+  "satpathy": {
+   "annotated": 12,
+   "agent_t0": 10,
+   "magneto_t0_e2": 10,
+   "noLLM": 9
+  },
+  "vasaikar": {
+   "annotated": 15,
+   "agent_t0": 14,
+   "magneto_t0_e2": 12,
+   "noLLM": 10
+  },
+  "total": {
+   "annotated": 145,
+   "agent_t0": 124,
+   "magneto_t0_e2": 114,
+   "noLLM": 102
+  },
+  "studies": [
+   "cao",
+   "clark",
+   "gillette",
+   "huang",
+   "krug",
+   "mcdermott",
+   "satpathy",
+   "vasaikar",
+   "wang"
+  ]
+ },
+ "P": {
+  "M1-P1": {
+   "observed": "ok",
+   "held": true
+  },
+  "M1-P2": {
+   "observed": {
+    "runs": 5,
+    "final_table": 5,
+    "turn_timeout": 0
+   },
+   "held": true
+  },
+  "M1-P3": {
+   "observed": {
+    "agent_t0": 69,
+    "magneto_t0": 64,
+    "annotated": 76
+   },
+   "held": true
+  },
+  "M1-P4": {
+   "observed": 0,
+   "held": true
+  },
+  "M1-P5": {
+   "observed": 0,
+   "held": true
+  },
+  "M1-P6": {
+   "observed": {
+    "reranked": {
+     "n": 76,
+     "flagged": 9,
+     "errors": 7,
+     "tp": 2,
+     "precision": 0.2222,
+     "recall": 0.2857
+    },
+    "magneto": {
+     "n": 76,
+     "flagged": 5,
+     "errors": 7,
+     "tp": 1,
+     "precision": 0.2,
+     "recall": 0.1429
+    }
+   },
+   "held": false
+  },
+  "M1-P7": {
+   "observed": {
+    "unannotated": 211,
+    "answered_with_target": 211,
+    "share": 1.0
+   },
+   "held": true
+  }
+ },
+ "P_summary": {
+  "M1-P1": "held",
+  "M1-P2": "held",
+  "M1-P3": "held",
+  "M1-P4": "held",
+  "M1-P5": "held",
+  "M1-P6": "not held",
+  "M1-P7": "held"
+ }
+}

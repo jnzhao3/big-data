@@ -1,0 +1,40 @@
+run_id,label,n,context,n_rows_corrected,n_cols_changed,n_effective_sm_updates,n_vm_updates
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s2_r22-clark-20261113T093219Z-cfe9,clark:D2x2,5,corrected five,5,5,5,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s4_r43-clark-20261113T200551Z-1b72,clark:D4x3,6,Six matches were corrected,6,6,6,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-clark-20261114T154455Z-d370,clark:P-hash1,4,Four low-confidence matches were corrected,6,4,4,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r2-clark-20261114T160526Z-ccf5,clark:P-hash2,4,Four low-confidence matches were corrected,6,4,4,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s2_r2-clark-20261115T013539Z-e78e,clark:Qp2,4,corrected 4,4,4,4,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s3_r3-clark-20261115T015555Z-980c,clark:Qp3,4,4 low-similarity/semantically wrong matches were corrected,4,4,4,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s3_r3-clark-20261115T015555Z-980c,clark:Qp3,4,corrected four,4,4,4,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s8_r8-clark-20261114T152512Z-5990,clark:T8,2,corrected two,2,2,2,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s1_r1-clark-20261115T155424Z-164a,clark:V1,1,one flagged match corrected,1,0,0,1
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-clark-20261113T050045Z-7dde,clark:Z1,4,Four low-confidence matches were corrected,6,4,4,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r2-clark-20261113T053023Z-ae41,clark:Z2,4,Four low-confidence matches were corrected,6,4,4,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s1_r1-mcdermott-20261115T132635Z-a886,mcdermott:A1,2,corrected two,11,0,0,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s2_r2-mcdermott-20261115T135421Z-195d,mcdermott:A2,3,3 were corrected,4,4,4,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s4_r4-mcdermott-20261115T143642Z-2c08,mcdermott:A4,5,5 matches were AI-corrected,5,5,5,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s1_r12-mcdermott-20261113T212915Z-7dad,mcdermott:D1x2,5,5 matches were AI-corrected,5,0,0,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s1_r13-mcdermott-20261114T012434Z-0fc3,mcdermott:D1x3,2,Two entries were corrected,2,0,0,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s2_r24-mcdermott-20261114T015102Z-3a32,mcdermott:D2x4,3,Corrected 3,3,3,3,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s4_r41-mcdermott-20261113T233127Z-5200,mcdermott:D4x1,5,5 matches were AI-corrected,5,5,5,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s4_r42-mcdermott-20261114T030331Z-59d5,mcdermott:D4x2,2,corrected two,12,2,2,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-mcdermott-20261115T061533Z-aa1e,mcdermott:P-row1,2,Two matches were AI-corrected,2,2,2,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-mcdermott-20261115T061533Z-aa1e,mcdermott:P-row1,2,corrected two,2,2,2,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r3-mcdermott-20261115T070906Z-3a90,mcdermott:P-row3,5,5 matches were AI-corrected,5,5,5,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-mcdermott-20261115T101743Z-83c7,mcdermott:T1,5,5 matches were AI-corrected,5,5,5,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s2_r2-mcdermott-20261115T104837Z-0f9e,mcdermott:T2,6,6 matches were AI-corrected,6,6,6,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s3_r3-mcdermott-20261115T112514Z-a3ce,mcdermott:T3,4,4 matches were AI-corrected,4,4,4,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s5_r5-mcdermott-20261115T122528Z-d7b9,mcdermott:T5,3,Three matches were corrected,6,3,3,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s6_r6-mcdermott-20261115T125121Z-125b,mcdermott:T6,6,6 matches were AI-corrected,7,6,6,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T0.0_s1_r1-huang-20261113T064037Z-56aa,huang:Z,13,13 matches were AI-corrected,13,13,13,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s1_r11-wang-20261114T182345Z-70e6,wang:D1x1,3,3 matches were AI-corrected,3,3,3,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s2_r21-wang-20261114T130744Z-cb44,wang:D2x1,3,3 AI-corrected,3,3,3,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s2_r21-wang-20261114T130744Z-cb44,wang:D2x1,3,corrected three,3,3,3,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s2_r21-wang-20261114T130744Z-cb44,wang:D2x1,3,"(21 confirmed, 3 AI-corrected)",3,3,3,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s2_r23-wang-20261114T075903Z-1678,wang:D2x3,1,1 match corrected,1,1,1,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s2_r24-wang-20261114T102116Z-ed97,wang:D2x4,2,2 matches corrected,2,2,2,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s3_r33-wang-20261113T154421Z-1d74,wang:D3x3,3,Three matches were corrected,3,3,3,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s3_r34-wang-20261114T083352Z-415d,wang:D3x4,2,corrected two,7,2,2,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s4_r42-wang-20261114T112623Z-3c41,wang:D4x2,1,corrected one,1,1,1,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_nb1024_T1.0_s4_r44-wang-20261113T180939Z-5192,wang:D4x4,4,corrected four,10,4,4,0
+e3-bdikit_agent_qwen3.8_27b_bdikit_T0.0_s1_r1-clark-20261112T223427Z-5058,E3:5058,6,6 AI-corrected,10,6,6,2
