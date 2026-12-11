@@ -1,0 +1,16 @@
+<section id="claude-vm-divergence" aria-label="First differing turn across 78 pairs of Claude VM runs">
+  <style>
+    #claude-vm-divergence .split-chart { display:grid; gap:calc(var(--font-size-base) * .65); margin-top:var(--font-size-base); }
+    #claude-vm-divergence .split-row { display:grid; grid-template-columns:4em minmax(0,1fr) 2em; gap:.6em; align-items:center; }
+    #claude-vm-divergence .split-track { display:block; background:var(--muted); }
+    #claude-vm-divergence .split-track > span { display:block; height:.85em; background:var(--viz-series-1,var(--blue)); }
+  </style>
+  <h2>Where Claude VM runs first diverged</h2>
+  <p class="text-small text-muted">Run pairs by first differing turn · 78 pairs from 13 runs</p>
+  <div class="split-chart">
+  <div class="split-row"><span>Turn 1</span><span class="split-track" aria-hidden="true"><span style="width:88%"></span></span><span class="tabular-nums">44</span></div>
+  <div class="split-row"><span>Turn 2</span><span class="split-track" aria-hidden="true"><span style="width:12%"></span></span><span class="tabular-nums">6</span></div>
+  <div class="split-row"><span>Turn 3</span><span class="split-track" aria-hidden="true"><span style="width:36%"></span></span><span class="tabular-nums">18</span></div>
+  <div class="split-row"><span>Turn 4</span><span class="split-track" aria-hidden="true"><span style="width:20%"></span></span><span class="tabular-nums">10</span></div>
+  </div>
+</section>
